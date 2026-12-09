@@ -1,0 +1,1 @@
+import LinearQuerySynthesis.Consistency.SubcubicWriter.W5j.G0Table

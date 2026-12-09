@@ -1,0 +1,2 @@
+import LinearQuerySynthesis.Consistency.TerminalRows.TwinLX.P_TW19DispC
+import LinearQuerySynthesis.Consistency.UniformQGen.TwinLX.P_TW19PassC

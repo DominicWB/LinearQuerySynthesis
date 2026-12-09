@@ -1,0 +1,2 @@
+import LinearQuerySynthesis.Consistency.TerminalRows.W5s.Mid3
+import LinearQuerySynthesis.Consistency.SubcubicWriter.W5s.Mid2

@@ -1,0 +1,3 @@
+import LinearQuerySynthesis.Consistency.Candidates.TW5.Point2
+import LinearQuerySynthesis.Consistency.TerminalRows.TW5.Point2
+import LinearQuerySynthesis.Consistency.UniformQGen.TW5.Point

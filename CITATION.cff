@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "To cite the Lean formalisation, please use the following metadata."
+type: software
+title: "LinearQuerySynthesis: Lean formalisation of linear-query unitary synthesis with a classically computable Boolean oracle"
+authors:
+  - family-names: Berry
+    given-names: Dominic W.
+  - family-names: Rawat
+    given-names: Abhishek S.
+version: "0.1.0"
+license: Apache-2.0

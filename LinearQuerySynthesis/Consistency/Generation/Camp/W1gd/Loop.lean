@@ -1,0 +1,150 @@
+import LinearQuerySynthesis.Consistency.Generation.Camp.W1j.TabW
+
+set_option autoImplicit false
+
+/-! Supporting definitions and lemmas (`wrLoopI_spec`). -/
+
+namespace LinearQuerySynthesis
+
+namespace IBC
+
+namespace W1gd
+
+open Exec Gen W1jB
+
+/--
+ **The table writer with an indexed invariant**: the body of iteration `k` may change any state component
+except register `jr` and array `A`; the invariant `I k` is carried over the write of `f k` and the increment.
+Same explicit time as `wrLoop_spec`.
+-/
+theorem wrLoopI_spec (A jr v cnt : ℕ) (body : Prog) (len Zi D cE : ℕ) (f : ℕ → ℤ) (I : ℕ → St → Prop)
+    (hcj : cnt ≠ jr) (hA : A < 2 ^ Zi) (hjr : jr < 2 ^ Zi) (hv : v < 2 ^ Zi) (hcnt : cnt < 2 ^ Zi)
+    (hlen : len < 2 ^ Zi) (hZ : 1 ≤ Zi) (hf : ∀ k < len, (f k).natAbs < 2 ^ D)
+    (hbody : ∀ k < len, Triple (fun s => I k s ∧ s.reg jr = k) body
+      (fun s s' => s'.reg jr = k ∧ s'.reg v = f k ∧ s'.arr A = s.arr A ∧
+        I (k + 1) ((s'.setArr A k (f k)).setReg jr ((k : ℤ) + 1))) cE) :
+    Triple (fun s => I 0 (s.setReg jr 0) ∧ s.reg cnt = len ∧ ∀ i, s.arr A i = 0) (wrLoop A jr v cnt body)
+      (fun _ s' => I len s' ∧ ∀ i, s'.arr A i = if i < len then f i else 0)
+      ((3 * Zi + 4) + len * (3 * cB Zi + cE + 10 * Zi + 2 * D + 8)) := by
+  intro s ⟨hJ, hc, h0⟩
+  -- the invariant with `m` iterations left
+  let Inv : ℕ → St → Prop := fun m t => m ≤ len ∧ I (len - m) t ∧ t.reg jr = ((len - m : ℕ) : ℤ) ∧
+    (∀ i < len - m, t.arr A i = f i) ∧ ∀ i, len - m ≤ i → t.arr A i = 0
+  have hstep : ∀ m t, Inv (m + 1) t → Inv m ((wrStep A jr v body).run t).val ∧
+      ((wrStep A jr v body).run t).cost ≤ cE + (2 * cB Zi + 10 * Zi + 2 * D + 8) := by
+    intro m t ⟨hm, hJt, hjt, hlt, hge⟩
+    have hk : len - (m + 1) < len := by omega
+    obtain ⟨⟨hj1, hv1, ha1, hJ1⟩, hc1⟩ := hbody (len - (m + 1)) hk t ⟨hJt, hjt⟩
+    set t1 := (body.run t).val with ht1
+    set k := len - (m + 1) with hkdef
+    have hkZ : k < 2 ^ Zi := by omega
+    have hk1Z : k + 1 < 2 ^ Zi := by omega
+    have hfk := hf k hk
+    have htoN : (t1.reg jr).toNat = k := by rw [hj1]; simp
+    -- the two instructions
+    set t2 := t1.setArr A k (f k) with ht2
+    set t3 := t2.setReg jr ((k : ℤ) + 1) with ht3
+    have hrun : ((wrStep A jr v body).run t).val = t3 := by
+      show (Prog.run (.ins (.op .add (.reg jr) (.reg jr) (.imm 1)))
+        (Prog.run (.ins (.mov (.idx A jr) (.reg v))) t1).val).val = t3
+      show ((t1.setArr A (t1.reg jr).toNat (t1.reg v)).setReg jr
+        ((t1.setArr A (t1.reg jr).toNat (t1.reg v)).reg jr + 1)) = t3
+      rw [htoN, hv1]
+      show t2.setReg jr (t2.reg jr + 1) = t3
+      have : t2.reg jr = t1.reg jr := rfl
+      rw [this, hj1]
+    have hcost : ((wrStep A jr v body).run t).cost =
+        (body.run t).cost + ((acc v (t1.reg v) + (acc jr (t1.reg jr) + (A.size +
+          acc (t1.reg jr).toNat (t1.reg v)))) +
+          (acc jr (t2.reg jr) + ((1 : ℤ).natAbs.size + 1) + cI (t2.reg jr) 1 +
+            acc jr (t2.reg jr + 1))) := by
+      show (body.run t).cost + ((acc v (t1.reg v) + (acc jr (t1.reg jr) + (A.size +
+          acc (t1.reg jr).toNat (t1.reg v)))) +
+          (acc jr ((t1.setArr A (t1.reg jr).toNat (t1.reg v)).reg jr) + ((1 : ℤ).natAbs.size + 1) +
+            cI ((t1.setArr A (t1.reg jr).toNat (t1.reg v)).reg jr) 1 +
+            acc jr ((t1.setArr A (t1.reg jr).toNat (t1.reg v)).reg jr + 1))) = _
+      rw [htoN, hv1]
+    have ht2j : t2.reg jr = (k : ℤ) := hj1
+    refine ⟨?_, ?_⟩
+    · rw [hrun]
+      refine ⟨by omega, by rw [show len - m = k + 1 by omega]; exact hJ1, ?_, ?_, ?_⟩
+      · show (Function.update t2.reg jr ((k : ℤ) + 1)) jr = _
+        rw [Function.update_self]
+        omega
+      · intro i hi
+        show (Function.update t1.arr A (Function.update (t1.arr A) k (f k))) A i = f i
+        rw [Function.update_self, ha1]
+        by_cases hik : i = k
+        · subst hik; rw [Function.update_self]
+        · rw [Function.update_of_ne hik]; exact hlt i (by omega)
+      · intro i hi
+        show (Function.update t1.arr A (Function.update (t1.arr A) k (f k))) A i = 0
+        rw [Function.update_self, ha1, Function.update_of_ne (by omega)]
+        exact hge i (by omega)
+    · have e1 : acc v (t1.reg v) ≤ Zi + D + 1 := by rw [hv1]; exact acc_le hv hfk
+      have e2 : acc jr (t1.reg jr) ≤ Zi + Zi + 1 := by rw [hj1]; exact acc_le hjr (by simpa using hkZ)
+      have e3 : A.size ≤ Zi := size_lt hA
+      have e4 : acc (t1.reg jr).toNat (t1.reg v) ≤ Zi + D + 1 := by rw [htoN, hv1]; exact acc_le hkZ hfk
+      have e5 : (1 : ℤ).natAbs.size + 1 = 2 := by decide
+      have e6 : cI (t2.reg jr) 1 ≤ cB Zi := by
+        rw [ht2j]
+        exact cI_le_cB (by simpa using hkZ)
+          (by simpa using (Nat.one_lt_two_pow_iff.2 (by omega) : 1 < 2 ^ Zi))
+      have e7 : acc jr (t2.reg jr) ≤ Zi + Zi + 1 := by rw [ht2j]; exact acc_le hjr (by simpa using hkZ)
+      have e8 : acc jr (t2.reg jr + 1) ≤ Zi + Zi + 1 := by
+        rw [ht2j, show ((k : ℤ) + 1) = ((k + 1 : ℕ) : ℤ) by push_cast; ring]
+        exact acc_le hjr (by rw [Int.natAbs_natCast]; exact hk1Z)
+      have hc0 : (body.run t).cost ≤ cE := hc1
+      have := hcost
+      omega
+  -- the initial move and the repetition
+  set s1 := s.setReg jr 0 with hs1
+  have hs1c : s1.reg cnt = len := by
+    show Function.update s.reg jr 0 cnt = _
+    rw [Function.update_of_ne hcj, hc]
+  have hI : Inv len s1 := by
+    refine ⟨le_rfl, by rw [Nat.sub_self]; exact hJ, ?_, ?_, ?_⟩
+    · show Function.update s.reg jr 0 jr = _
+      rw [Function.update_self]; simp
+    · intro i hi; omega
+    · intro i _; exact h0 i
+  have hit := iter_rule (wrStep A jr v body).run (cN len 1)
+    (cE + (2 * cB Zi + 10 * Zi + 2 * D + 8)) Inv hstep len s1 hI
+  have hcnt' : (Arg.val s1 (.reg cnt)).toNat = len := by
+    show (s1.reg cnt).toNat = len
+    rw [hs1c]; simp
+  have hrunv : ((wrLoop A jr v cnt body).run s).val =
+      (iter (wrStep A jr v body).run (cN len 1) len s1).val := by
+    show ((Prog.rep (.reg cnt) (wrStep A jr v body)).run s1).val = _
+    rw [run_rep_val, hcnt']
+  have hrunc : ((wrLoop A jr v cnt body).run s).cost =
+      ((0 : ℤ).natAbs.size + 1 + acc jr 0) +
+        (acc cnt (s1.reg cnt) + 1 + (iter (wrStep A jr v body).run (cN len 1) len s1).cost) := by
+    show ((0 : ℤ).natAbs.size + 1 + acc jr 0) + ((Prog.rep (.reg cnt) (wrStep A jr v body)).run s1).cost = _
+    rw [run_rep_cost, hcnt']
+    rfl
+  obtain ⟨⟨_, hJf, _, hltf, hgef⟩, hcf⟩ := hit
+  refine ⟨?_, ?_⟩
+  · rw [hrunv]
+    refine ⟨by rw [Nat.sub_zero] at hJf; exact hJf, fun i => ?_⟩
+    split_ifs with hi
+    · exact hltf i (by omega)
+    · exact hgef i (by omega)
+  · rw [hrunc, hs1c]
+    have e1 : acc jr (0 : ℤ) ≤ Zi + 0 + 1 := acc_le (x := 0) (Z := 0) hjr (by norm_num)
+    have e0 : (0 : ℤ).natAbs.size + 1 = 1 := by decide
+    have e2 : acc cnt (len : ℤ) ≤ Zi + Zi + 1 := acc_le hcnt (by simpa using hlen)
+    have e3 : cN len 1 ≤ cB Zi := cN_le_cB hlen (Nat.one_lt_two_pow_iff.2 (by omega))
+    have e4 : len * (cN len 1 + (cE + (2 * cB Zi + 10 * Zi + 2 * D + 8))) ≤
+        len * (3 * cB Zi + cE + 10 * Zi + 2 * D + 8) :=
+      Nat.mul_le_mul le_rfl (by omega)
+    generalize len * (cN len 1 + (cE + (2 * cB Zi + 10 * Zi + 2 * D + 8))) = Q at hcf e4
+    generalize len * (3 * cB Zi + cE + 10 * Zi + 2 * D + 8) = R at e4 ⊢
+    omega
+
+end W1gd
+
+end IBC
+
+end LinearQuerySynthesis
+

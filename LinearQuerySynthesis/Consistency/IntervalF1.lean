@@ -23,7 +23,7 @@ theorem treeNodes_nonempty (I : treeNodes m) : (I : Finset (Fin m → Bool)).Non
   obtain ⟨q, _, hq⟩ := Finset.mem_image.1 I.2
   exact ⟨q.2, hq ▸ self_mem_prefixInterval _ _⟩
 
-/-- **Eq. (F.27) from augmented bounds** (the general form of `tableProposal_ge`, which is its
+/-- **Eq. (F.29) from augmented bounds** (the general form of `tableProposal_ge`, which is its
 corollary by `augmentedMass_estimate_bounds` and `augmentedMass_estimate_floor`): if every
 augmented estimate is within relative error `ζ ≤ 1/[16 max(1,m)]` of the exact augmented mass and
 at least `|I|/(16k')`, and the table is within `1/[1024 k' max(1,m)]` of the computed branch
@@ -176,7 +176,7 @@ theorem nodeAug_clampEst_bounds {ℓ : ℕ} {p : (Fin ℓ → Bool) → ℝ} {es
   · nlinarith [h1.1, h2.1]
   · nlinarith
 
-/-- **ms l.2188: the table from computed masses.**  "Use relative tolerance `ζ/2` in the
+/-- **Interval-mass precision: the table from computed masses.**  "Use relative tolerance `ζ/2` in the
 random-projection estimate. Store the projected arrays and evaluate their squared norms accurately
 enough that each computed mass has additional absolute error at most `ζ/(32k')`. Replace a negative
 computed mass by zero before adding the uniform mass. … the combined relative error remains at most
@@ -184,7 +184,7 @@ computed mass by zero before adding the uniform mass. … the combined relative 
 
 With the dyadic table built from the clamped computed masses `cmp`, every conclusion of the
 deterministic conjunct of `interval_columns` (`interval_columns_det`) holds: the table error, Eq.
-(F.27), the probability distribution, the tree preparation and the exact one-round preparation. -/
+(F.29), the probability distribution, the tree preparation and the exact one-round preparation. -/
 theorem interval_columns_computed (hk1 : 1 ≤ k) (V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ)
     (r : ℝ) (z : (Fin b → Bool) → Fin s → ℂ)
     (hV : V ∈ unitaryGroup (Fin k ⊕ Fin s) ℂ) (hD : ‖blkD V‖ ≤ r) (hr : r < 1)

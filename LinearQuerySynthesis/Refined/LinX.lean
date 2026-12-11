@@ -10,7 +10,7 @@ import LinearQuerySynthesis.SLLen
 # Word programs with selections, and gate counts per instruction
 
 The word programs of `SLWord.lean` charge every instruction `6W²` gates, the cost of a
-multiplication. For the counts of Appendix H.4 (Eqs. (H.24)–(H.25)) the local operations must cost
+multiplication. For the gate and qubit bounds in Appendix H.4 the local operations must cost
 gates linear in their word length. This file keeps the compiled circuits of `SLWord.lean` and
 adds:
 

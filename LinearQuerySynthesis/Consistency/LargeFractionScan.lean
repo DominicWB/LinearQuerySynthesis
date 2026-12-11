@@ -151,7 +151,7 @@ def lfT (R G' : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) : ℚ :=
   ((r * R * ((QC.ofQ (1 / 1024) • (1 : Matrix (Fin s) (Fin s) QC) + QC.ofQ (7 / 64) • G') *
     (R * rᴴ))) () ()).re
 
-/-- **The test of Eq. (H.9) (`eq:largefraction-test`)**: "Accept precisely when `D₋ > β` and
+/-- **The test of Eq. (H.13) (`eq:largefraction-test`)**: "Accept precisely when `D₋ > β` and
 `y†(cI + ωG_{j+1})y ≤ D₊D₋`", `β = 1/64`. -/
 def lfAccept (R G' : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) : Bool :=
   decide (1 / 64 < lfDm R r) && decide (lfT R G' r ≤ lfDp R r * lfDm R r)
@@ -159,13 +159,13 @@ def lfAccept (R G' : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) : B
 /-- `σ = α - 1 = -7/8` on acceptance, `σ = α = 1/8` on rejection. -/
 def lfSg (a : Bool) : ℚ := if a then -7 / 8 else 1 / 8
 
-/-- The exact update of Eq. (H.4) (`eq:stream-update`), `R - σ y y†/(1 + σ l)`. -/
+/-- The exact update of Eq. (H.2) (`eq:stream-update`), `R - σ y y†/(1 + σ l)`. -/
 def lfPre (R : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) (a : Bool) :
     Matrix (Fin s) (Fin s) QC :=
   R - QC.ofQ (lfSg a / (1 + lfSg a * opL R r)) • ((R * rᴴ) * (R * rᴴ)ᴴ)
 
-/-- **One step of the scan** on row `i`: "form `G_{j+1} = G_j - xx†`", decide by Eq. (H.9), update
-by Eq. (H.4), round Hermitian to `b` bits and shift down by `2sh` ("the same downward matrix
+/-- **One step of the scan** on row `i`: "form `G_{j+1} = G_j - xx†`", decide by Eq. (H.13), update
+by Eq. (H.2), round Hermitian to `b` bits and shift down by `2sh` ("the same downward matrix
 rounding as above"). -/
 def lfStep (b : ℕ) (X : Matrix ρ (Fin s) QC) (st : LFState ρ s) (i : ρ) : LFState ρ s :=
   let r := qrow X i
@@ -256,7 +256,7 @@ section Invariant
 variable {ρ : Type*} [Fintype ρ] [DecidableEq ρ] {s : ℕ}
 
 /-- The target `B(P, A) = b₀ I + α Σ_{i∈P} x_i x_i† - Σ_{i∈A} x_i x_i†`, `b₀ = 15/128`,
-`α = 1/8` (Eq. (H.2) with the constants of H.2). -/
+`α = 1/8` (Eq. (H.1) with the constants of Section H.2). -/
 noncomputable def lfB (Y : Matrix ρ (Fin s) ℂ) (P A : Finset ρ) : Matrix (Fin s) (Fin s) ℂ :=
   (15 / 128 : ℝ) • (1 : Matrix (Fin s) (Fin s) ℂ) + (1 / 8 : ℝ) • rowGram Y P - rowGram Y A
 
@@ -333,7 +333,7 @@ theorem lfInv_step {b : ℕ} {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1) 
     abel
   have hG'0 : 0 ≤ G' := by rw [hG'eq]; exact sub_nonneg.2 (rowGram_le_one hX _)
   have hGnew : cm (lfStep b X st i).G = G' := by rw [lfStep_G]
-  -- the test of Eq. (H.9) in exact form
+  -- the test of Eq. (H.13) in exact form
   set t := quadM C (lfM G') rc with htdef
   obtain ⟨a, hadef⟩ : ∃ a, lfAccept st.R (st.G - (qrow X i)ᴴ * qrow X i) (qrow X i) = a :=
     ⟨_, rfl⟩
@@ -490,7 +490,7 @@ theorem lfScan_G (b : ℕ) (X : Matrix ρ (Fin s) QC) (rows : List ρ) (hnd : ro
       toFinset_append_singleton, rowGram_insert _ hi]
     abel
 
-/-- **ms l.2518-2526: "this deterministic test never decreases `F_j`"**, for the executable scan
+/-- **Potential monotonicity: "this deterministic test never decreases `F_j`"**, for the executable scan
 with its rounding, at every duplicate-free prefix of at most `m₀ = 16s` rows (`F₀` is the value at
 the initial state with `m₀` rows to come), and the stored inverse stays positive definite. -/
 theorem lfScan_potential {b : ℕ} {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1) {L : List ρ}
@@ -503,7 +503,7 @@ theorem lfScan_potential {b : ℕ} {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ �
   have hI := lfInv_scan hX (d := 16 * s) (by exact_mod_cast hmesh) (16 * (s : ℝ)) L hnd hlen
   exact ⟨hI.pd, hI.pot⟩
 
-/-- **ms l.2528-2535**: after the first `m₀ = 16s` rows the scan has accepted
+/-- **Accepted-row count**: after the first `m₀ = 16s` rows the scan has accepted
 `A_{m₀} ≥ (63/32 - 113/120)s > s` rows, and the Gram matrix of the accepted rows is at most
 `(b₀ + α + 1/2048) I = (31/128 + 1/2048) I`. -/
 theorem lfScan_spec {b : ℕ} {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1) {rows : List ρ}
@@ -545,7 +545,7 @@ theorem lfScan_spec {b : ℕ} {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1)
   rw [e]
   exact add_nonneg (smul_nonneg (by norm_num) (sub_nonneg.2 (rowGram_le_one hX _))) h3
 
-/-- **ms l.2532: "The same invariant implies `c Tr R ≤ m₀` after every initial sequence of inspected rows"**, so the stored words
+/-- **Stored-word bound: "The same invariant implies `c Tr R ≤ m₀` after every initial sequence of inspected rows"**, so the stored words
 have `O(1 + log d)` bits. -/
 theorem lfScan_rtr_le {b : ℕ} {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1) {L : List ρ}
     (hnd : L.Nodup) (hlen : L.length ≤ 16 * s)

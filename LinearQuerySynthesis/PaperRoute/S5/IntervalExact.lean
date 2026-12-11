@@ -25,7 +25,7 @@ lemma `interval_columns_det` of `Section6.lean` and named hypotheses for the oth
 conclusion is the statement of `interval_columns` verbatim.
 
 Discharged here from `Section6.lean` (no hypothesis), by `interval_columns_det`: the dyadic table
-bound (`dyadicTable_error`), (F.27) (`tableProposal_ge`), the sum
+bound (`dyadicTable_error`), (F.29) (`tableProposal_ge`), the sum
 (`sum_tableProposal`), the tree preparation (`treePrep_mem_unitaryGroup`,
 `treePrep_mul_ket_zero`) and the exact signed round (`interval_round_exact`).
 
@@ -33,7 +33,7 @@ Block hypotheses (each with the context available at its use):
 * `hSketch` (I1): a straight-line program of at most `K₁ t k (k+s) log₂(k+1)` additions
   and subtractions computes the stored arrays `G_I P_I A`, `G_I P_I B` of the tree.
 * `hTree` (I2, storage): the tree has at most `K₂ k` intervals.
-* `hJLT` (I3): from the cited [jl] tail, the estimates (F.24) hold for every node of the
+* `hJLT` (I3): from the cited [jl] tail, the estimates (F.25) hold for every node of the
   tree with probability at least `1 - δ` for `t ≥ c₁ B_λ/ζ²`. -/
 theorem interval_columns_proof (hJL : RademacherJL)
     (hSketch : ∃ K₁ : ℝ, ∀ (k s : ℕ), 1 ≤ k → ∀ (t : ℕ) (G : Sketch (Nat.clog 2 k) t),
@@ -123,7 +123,7 @@ theorem interval_columns_proof (hJL : RademacherJL)
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _) hk0) hts
       _ = max K₁ K₂ * t * k * (k + s) := by ring
   · intro V r z hV hD hr hz δ ζ t hδ hδ' hζ hζ' ht
-    -- I3: the event (F.24); on it, the deterministic conjunct
+    -- I3: the event (F.25); on it, the deterministic conjunct
     exact ⟨hJ k s b hk V r z hV hD hr hz δ ζ t hδ hδ' hζ hζ' ht, fun G hest hζ16 =>
       interval_columns_det hk V r z hV hD hr hz ζ hζ G hest hζ16⟩
 

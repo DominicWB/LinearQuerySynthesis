@@ -649,7 +649,7 @@ theorem hhNuC_val (t : ℕ) (x : Fin N → QC) : (hhNuC t x).val = hhNu t x := b
 /-- The counted sign (a comparison with zero). -/
 def sgnQC (x : ℚ) : Cnt ℚ := ⟨sgnQ x, cQ x 0⟩
 
-/-- **The counted pivot phase** (Eq. (G.6)): the exact squared modulus and its zero test; then per
+/-- **The counted pivot phase** (Eq. (G.8)): the exact squared modulus and its zero test; then per
 component a square, the exact quotient, the rounded root, the sign and their product, binding each
 subcomputation once. -/
 def hhPhaseC (t : ℕ) (z : QC) : Cnt QC :=

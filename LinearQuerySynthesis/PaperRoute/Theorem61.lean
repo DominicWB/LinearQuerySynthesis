@@ -183,12 +183,12 @@ dyadic intervals of rows:
    `K t k (k+s) log₂(k+1)` additions and subtractions computes the stored arrays `G_I P_I A`,
    `G_I P_I B` for all intervals of the tree, and there are at most `K t k (k+s)` stored numbers;
 2. for every unitary `V` with `‖D‖ ≤ r < 1`, phases `z`, `0 < δ < 1/2`, `0 < ζ ≤ 1` and
-   `t ≥ c₁ B_λ/ζ²`, with probability at least `1 - δ` every node of the tree satisfies (F.24) for
+   `t ≥ c₁ B_λ/ζ²`, with probability at least `1 - δ` every node of the tree satisfies (F.25) for
    every label `(λ, j)`;
 3. on that event, if `ζ ≤ 1/[16 max(1, h₀)]` (`h₀ = m`), the dyadic table `intervalTable` (one
    numerator over `2^u`, `u = dyadicBits m`, per internal node, the complement for the other child)
    is within `1/[1024 k' max(1, h₀)]` of the computed branch probabilities; the proposal
-   `q = tableProposal` it defines obeys (F.27), `qᵢ ≥ (8/17)pᵢ + 1/(34k')`, and is a probability
+   `q = tableProposal` it defines obeys (F.29), `qᵢ ≥ (8/17)pᵢ + 1/(34k')`, and is a probability
    distribution; the tree preparation `treePrep` from the same table is unitary and prepares
    `∑ᵢ √qᵢ|i⟩`; and one signed amplification round of the preparation with this proposal and
    acceptance amplitude `fᵢ/(2√qᵢ)`, followed by the flag flip, prepares the ideal column exactly

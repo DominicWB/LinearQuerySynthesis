@@ -1,7 +1,7 @@
 /-
 `qrStep_spec`: if the current matrix is within `η ≤ 1/2` of a unitary, is upper triangular in its
 columns `b < j`, and `64 N u ≤ 1` (`u = 2^{-t}`), then the step at the pivot `j`
-* stores a vector `v_*` with `1/16 ≤ ‖v_*‖² ≤ 16` (Eq. (G.10); in particular the step is not the
+* stores a vector `v_*` with `1/16 ≤ ‖v_*‖² ≤ 16` (Eq. (G.15); in particular the step is not the
   identity), zero above the pivot;
 * leaves the other stored vectors and the earlier columns unchanged and zeroes the pivot column
   below the pivot;
@@ -44,7 +44,7 @@ theorem step_const {N : ℕ} (hN : 1 ≤ N) :
   rw [e]
   nlinarith
 
-/-- **One step of the fixed-point Householder QR** (ms l.2254-2303, Eqs. (G.7)-(G.10)), with the
+/-- **One step of the fixed-point Householder QR** (Eqs. (G.9)–(G.15)), with the
 explicit step constant `48`: see the module docstring. -/
 theorem qrStep_spec (t : ℕ) (st : QRState N) (j : Fin N)
     (hblk : ∀ i b : Fin N, b < j → b < i → st.M i b = 0)
@@ -104,7 +104,7 @@ theorem qrStep_spec (t : ℕ) (st : QRState N) (j : Fin N)
   have hvC_lt : ∀ k, k < j → vC k = 0 := fun k hk => by
     simp only [hvCdef, stV_of_lt t st j hk, QC.toC_zero]
   refine ⟨hne, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · -- Eq. (G.10)
+  · -- Eq. (G.15)
     have e1 : ∑ i, ‖QC.toC ((qrStep t st j).V i j)‖ ^ 2 = en vC ^ 2 := by
       rw [en_sq]; exact Finset.sum_congr rfl fun i _ => by rw [hVj]
     rw [e1]

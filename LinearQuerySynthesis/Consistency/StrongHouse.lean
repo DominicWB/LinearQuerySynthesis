@@ -17,7 +17,7 @@ section Vec
 
 variable {N : ℕ}
 
-/-- **Eqs. (G.4) and (G.10) for every vector** (`vec_bounds` without `1 / 2 ≤ r`; proof text of
+/-- **Eqs. (G.5) and (G.15) for every vector** (`vec_bounds` without `1 / 2 ≤ r`; proof text of
 `vec_bounds`, which never uses that hypothesis). -/
 theorem vec_bounds_strong (x : Fin N → ℂ) (j : Fin N) (s : ℂ) {r e : ℝ} (hr : r = en x)
      (he : ‖s - (r : ℂ) * phaseOf (x j)‖ ≤ e) :

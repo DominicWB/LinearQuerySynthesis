@@ -53,7 +53,7 @@ theorem inv_norm_of_near_unitary {A W : Matrix (Fin N) (Fin N) ℂ}
         rw [mul_one]
         exact inv_anti₀ (by linarith) (by linarith)
 
-/-- **Eq. (G.9), lower bound** (ms l.2281-2287): if `A` is within `η < 1` of a unitary and its
+/-- **Eq. (G.13b), lower bound**: if `A` is within `η < 1` of a unitary and its
 columns `b < j` vanish below the diagonal block (rows `i ≥ j`), then the active part of column `j`
 has squared norm at least `(1 - η)²`.  (The trailing block `D'` of `A` has `‖D'^{-1}‖ ≤ 1/(1-η)`.) -/
 theorem active_col_lower {A W : Matrix (Fin N) (Fin N) ℂ} (hW : W ∈ unitaryGroup (Fin N) ℂ)
@@ -108,7 +108,7 @@ theorem col_normSq_le (A : Matrix (Fin N) (Fin N) ℂ) (b : Fin N) :
   have := sum_row_normSq_le Aᴴ b
   simpa only [conjTranspose_apply, norm_star, norm_conjTranspose'] using this
 
-/-- **Eq. (G.9), upper bound**: the active column has squared norm at most `‖A‖²`. -/
+/-- **Eq. (G.13b), upper bound**: the active column has squared norm at most `‖A‖²`. -/
 theorem active_col_upper (A : Matrix (Fin N) (Fin N) ℂ) (j : Fin N) :
     ∑ i, ‖activeCol A j i‖ ^ 2 ≤ ‖A‖ ^ 2 := by
   refine le_trans (Finset.sum_le_sum fun i _ => ?_) (col_normSq_le A j)

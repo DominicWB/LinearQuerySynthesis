@@ -888,7 +888,7 @@ noncomputable def internalVec (V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) �
     (Z : Matrix (Fin s) (Fin s) ℂ) : Matrix (Fin s) (Fin k) ℂ :=
   Z * ((1 - blkD V * Z)⁻¹ * blkC V)
 
-/-- The estimate of (F.24) at a node `I` of the tree, from the two stored arrays
+/-- The estimate of (F.25) at a node `I` of the tree, from the two stored arrays
 `G_I P_I A`, `G_I P_I B` and the internal vector: `t⁻¹ ‖(G_I P_I A)_{:,j} + (G_I P_I B) w‖²`. -/
 noncomputable def intervalEst {m t : ℕ} (G : Sketch m t)
     (V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ) (Z : Matrix (Fin s) (Fin s) ℂ) (j : Fin k)
@@ -1252,7 +1252,7 @@ theorem tableProposal_nonneg {u : ℕ} (tbl : IntNode m → Fin (2 ^ u + 1)) (x 
   have := tableVal_mem_Icc (tbl (nodeOf i x))
   split_ifs <;> linarith
 
-/-- **Eq. (F.27) for a stored table** (instantiating `proposal_ge_of_estimates`): estimates of all
+/-- **Eq. (F.29) for a stored table** (instantiating `proposal_ge_of_estimates`): estimates of all
 tree nodes within relative error `ζ ≤ 1/[16 max(1,m)]` and a table within
 `1/[1024 k' max(1,m)]` of the computed branch probabilities give
 `qᵢ ≥ (8/17) pᵢ + 1/(34k')`. -/
@@ -1439,7 +1439,7 @@ theorem proposalState_isometry {q : (Fin m → Bool) → ℝ} (hq0 : ∀ x, 0 �
   rw [← Complex.ofReal_sum, hq1, Complex.ofReal_one]
 
 /-- **One signed round prepares the ideal column exactly** (the `∀ Q` identity): for every family of proposal unitaries `Q` preparing `∑ᵢ √qᵢ|i⟩` from a proposal obeying
-(F.27), one signed amplification round of the preparation with acceptance amplitude
+(F.29), one signed amplification round of the preparation with acceptance amplitude
 `fᵢ/(2√qᵢ)`, followed by the flag flip, prepares the ideal column. -/
 theorem interval_round_exact {V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} {r : ℝ}
     {z : (Fin b → Bool) → Fin s → ℂ} (hV : V ∈ unitaryGroup (Fin k ⊕ Fin s) ℂ) (hD : ‖blkD V‖ ≤ r)
@@ -1745,8 +1745,8 @@ theorem acceptance_precision_witness {k' τ : ℝ} (hk : 1 ≤ k') (hτ : 0 < τ
 end IntervalLemmas
 
 /-- **The deterministic part of the interval variant**: on the event
-that every node satisfies (F.24) for every label, and for `0 < ζ ≤ 1/[16 max(1, h₀)]`, the dyadic
-table, the proposal bound (F.27), the normalisation of the proposal, the tree preparation and the
+that every node satisfies (F.25) for every label, and for `0 < ζ ≤ 1/[16 max(1, h₀)]`, the dyadic
+table, the proposal bound (F.29), the normalisation of the proposal, the tree preparation and the
 exact one-round preparation all hold, for every sketch `G`. This is the conditional deterministic
 conjunct of `interval_columns`, proved from the table, proposal and tree-preparation lemmas and
 `interval_round_exact`, without `RademacherJL` and without further assumptions. -/

@@ -15,7 +15,7 @@ section QR
 
 variable {N : ℕ}
 
-/-- **ms l.2286-2322, Eqs. (G.9)-(G.11) (`eq:houseactivebounds`, `eq:housenormalbounds`,
+/-- **Eqs. (G.13), (G.15), and (G.17) (`eq:houseactivebounds`, `eq:housenormalbounds`,
 `eq:houseQRerror`)**: if the supplied matrix is within `δ ≤ 1/4` of a unitary `U` and
 `c_QR N² u ≤ 1/4` (`u = 2^{-t}`, with the explicit `c_QR = 2^10`), then the stored `R` is upper
 triangular, every stored vector obeys `1/4 ≤ ‖v_*‖ ≤ 4` (so no step is the identity), and

@@ -17,7 +17,7 @@ operations"), in the package's cost model `Exec.Cnt`.
 * **`householder_qr_classical_cost`** (Proposition G.1, classical clause for the QR stage): with
   `N = 2^n`, the working precision `t = hhT n p = p + 3n + 16` of `householder_synthesis`, the input
   bound of `householder_synthesis` and the input supplied on the grid `2^{-t}` (the fixed-point
-  input format of Eq. (A.4) with `b_in = t`), the QR costs at most `2^43 N³ (n + p + 1)³`.
+  input format of Eq. (A.2) with `b_in = t`), the QR costs at most `2^43 N³ (n + p + 1)³`.
 -/
 import LinearQuerySynthesis.Consistency.HouseQRCost
 
@@ -495,7 +495,7 @@ theorem qrRun_classical_cost {N t : ℕ} (M : Matrix (Fin N) (Fin N) QC)
 l.2318, l.2356): with `N = 2^n`, the working precision `t = hhT n p = p + 3n + 16` (`O(n + p)`
 bits) of `householder_synthesis`, the input bound of `householder_synthesis` (entrywise error at
 most `ε/(64 N²)`, `ε = 2^{-p}`), and the input supplied on the grid `2^{-t}` (the fixed-point input
-format of Eq. (A.4) with `b_in = t`, which `qrRun_words` assumes), the counted QR computes
+format of Eq. (A.2) with `b_in = t`, which `qrRun_words` assumes), the counted QR computes
 `qrRun t Uin`, the QR that `householder_synthesis` uses (`hhVecs`, `hhPhases`), at cost at most
 `2^43 N³ (n + p + 1)³ = N³ poly(n + p)`. -/
 theorem householder_qr_classical_cost (n p : ℕ) (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)

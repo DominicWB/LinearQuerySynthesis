@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 * `encoder_clean_error`: an encoder whose block before amplification satisfies
   `‖2K₀ - T‖ ≤ η`, for a field map `T` with `‖T‖ ≤ 1` and `‖I - T†T‖ ≤ ε`, approximates `T` after
   one round of amplification to `2(ε + 4η)` on clean input (Appendix D.2).
-* `recursion_bound`: `α_j ≤ α_{j+1} + c` for `j < J` gives `α₀ ≤ α_J + J c` (eq. (E.20)).
+* `recursion_bound`: `α_j ≤ α_{j+1} + c` for `j < J` (Eq. (E.20)) gives `α₀ ≤ α_J + J c` (Eq. (E.21)).
 * `channel_error_le_four_mul`: `‖A₀ - U‖ ≤ α` gives full diamond-norm error at most `4α` for the
   channel that discards the workspace (Appendix E).
 * `clean_isometry_error`: attenuation by `½` and one amplification round give clean operator
@@ -174,7 +174,7 @@ theorem stage_error {V : Matrix D D ℂ} {Ein Rout : Matrix G D ℂ} (hEin : ‖
         exact norm_add_le _ _
     _ ≤ δout + δin + α' + ‖Routᴴ * F * Ein - V‖ := by linarith
 
-/-- The recursion (eq. (E.20)): `α_j ≤ α_{j+1} + c` for `j < J` gives `α₀ ≤ α_J + J c`. -/
+/-- Iterating `α_j ≤ α_{j+1} + c` for `j < J` (Eq. (E.20)) gives `α₀ ≤ α_J + J c` (Eq. (E.21)). -/
 theorem recursion_bound (α : ℕ → ℝ) (c : ℝ) (J : ℕ) (h : ∀ j < J, α j ≤ α (j + 1) + c) :
     α 0 ≤ α J + J * c := by
   have key : ∀ k ≤ J, α (J - k) ≤ α J + k * c := by

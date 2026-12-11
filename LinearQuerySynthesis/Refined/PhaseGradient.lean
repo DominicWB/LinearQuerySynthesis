@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 The shorter-register circuit applies the controlled phases of each binary Fourier transform by
 modular addition into one shared reference register in the phase-gradient state
-`|g_E⟩ = 2^{-E/2} ∑_x e^{-2πi x/2^E}|x⟩` (Eq. (H.22)).
+`|g_E⟩ = 2^{-E/2} ∑_x e^{-2πi x/2^E}|x⟩` (Eq. (H.29)).
 
 * `refPort g`: the data wires with the reference register in the state `g`;
   `kron_one_mul_refPort`: gates on the data wires commute with the port.

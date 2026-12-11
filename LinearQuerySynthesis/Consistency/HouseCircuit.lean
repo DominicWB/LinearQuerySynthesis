@@ -4,7 +4,7 @@
 * `hhCirc_error`: on the clean workspace the circuit is within `4N·2^{-e} + η` of
   `J H_N ⋯ H_1 diag(φ)`.
 
-The error proof follows Eq. (G.16): the step counter makes the circuit block diagonal, so on the
+The error proof follows Eq. (G.21): the step counter makes the circuit block diagonal, so on the
 clean register it is `(∏_σ P_σ (I - 2|0,0⟩⟨0,0|) P_σ†) D`, every factor is compared with the exact
 reflection through `reflection_perturbation` (the operator-norm bound on the whole register, so the
 work register is reused), the preparation errors are those of `Dense.prep` (Corollary D.2), and the
@@ -110,8 +110,8 @@ theorem hh_emb_refl (J : Matrix Z X ℂ) (hJ : Jᴴ * J = 1) (c : Matrix X Unit 
   simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.one_mul, Matrix.mul_smul,
     Matrix.smul_mul, conjTranspose_mul, Matrix.mul_assoc, hJ]
 
-/-- **One factor of Eq. (G.16)**: an implemented reflection about `p` against the isometric image of
-the exact reflection about `c`, on the whole register. -/
+/-- **One reflection in Eq. (G.21), bounded by Eq. (G.7)**: an implemented reflection about `p` against the
+isometric image of the exact reflection about `c`, on the whole register. -/
 theorem hh_refl_cmp (J : Matrix Z X ℂ) (hJ : Jᴴ * J = 1) {p : Matrix Z Unit ℂ} (hp : pᴴ * p = 1)
     {c : Matrix X Unit ℂ} (hc : cᴴ * c = 1) :
     ‖(1 - (2 : ℂ) • (p * pᴴ)) * J - J * (1 - (2 : ℂ) • (c * cᴴ))‖ ≤ 4 * ‖p - J * c‖ := by
@@ -390,7 +390,7 @@ theorem hhPr_mem (y : Fin (N + 1) → Fin N → QC) (κ : Fin N → Fin (Bn e)) 
   | zero => simp [hhPr]
   | succ i ih => rw [hhPr_succ]; exact Submonoid.mul_mem _ (hhRf_mem y κ _) ih
 
-/-- **Eq. (G.16), the reflections**: the implemented reflections of the steps `1, …, i` against the
+/-- **Eq. (G.21), the reflections**: the implemented reflections of the steps `1, …, i` against the
 exact ones, on the clean data register: at most `4 i 2^{-e}`. -/
 theorem hh_prod_err (y : Fin (N + 1) → Fin N → QC) (κ : Fin N → Fin (Bn e))
     (v : Fin (N + 1) → Fin N → ℂ) (hv : ∀ σ, σ ≠ 0 → ∑ x, ‖v σ x‖ ^ 2 = 1)

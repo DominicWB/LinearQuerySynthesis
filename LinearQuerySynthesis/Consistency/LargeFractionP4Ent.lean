@@ -1,6 +1,6 @@
 /-
 Template: `Refined/SelRange.lean` (`SelC.slot_ok`, `SelC.selProg_allIn`). Every subexpression of an
-entry other than a division is bounded by `bndE Mv` (worst case the second test of Eq. (H.9),
+entry other than a division is bounded by `bndE Mv` (worst case the second test of Eq. (H.13),
 `369 Mv²`, and the sums, `1 + 2 s Mv²`), hence by `LTb s Mv = (2 s + 400) Mv²`. The variables read
 by each entry are bounded through `lfV_le`: every index an entry reads is shown directly to lie
 below `oC m s + 3 m` (section `Ix`), so this unit does not use the P2 statement `lfProg_ok`. The

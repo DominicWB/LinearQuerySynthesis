@@ -60,7 +60,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.sharp_channel_table
 
--- LinearQuerySynthesis/Consistency/QubitsH25.lean: Eq. (H.25): the qubit count with an additive coefficient precision
+-- LinearQuerySynthesis/Consistency/QubitsH25.lean: Eq. (H.32): the qubit count with an additive coefficient precision
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.qubitsW_H25
 #lqs_detail
@@ -200,7 +200,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.SelC.onePass_scan_gates
 
--- LinearQuerySynthesis/Consistency/PrecisionH23.lean: Eq. (H.23): the arithmetic of the coefficient precision
+-- LinearQuerySynthesis/Consistency/PrecisionH23.lean: Eq. (H.30): the arithmetic of the coefficient precision
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.err_twice_le
 #lqs_detail
@@ -493,7 +493,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.LevelSpecXEV.toI
 
--- LinearQuerySynthesis/Consistency/RefTwiceEndpoint.lean: Theorem A.2: the reference preparation paid twice, and the coefficient precision of Eq. (H.23)
+-- LinearQuerySynthesis/Consistency/RefTwiceEndpoint.lean: Theorem A.2: the reference preparation paid twice, and the coefficient precision of Eq. (H.30)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.refined_wire_compiled_ref_twice
 #lqs_detail
@@ -849,7 +849,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Householder.qrRun_grid
 
--- LinearQuerySynthesis/Consistency/HouseHH1.lean: Proposition G.1: the exact reflection and the total-error composition of Eq. (G.16)
+-- LinearQuerySynthesis/Consistency/HouseHH1.lean: Proposition G.1: the exact reflection and the total-error composition of Eq. (G.21)
 #lqs_detail
 #check @LinearQuerySynthesis.Householder.refl_mem_unitaryGroup
 #lqs_detail
@@ -1005,7 +1005,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.CoefG.phaseCoeffsC_cost_le
 
--- LinearQuerySynthesis/Consistency/FieldGcdD.lean: Appendix H.5, Eq. (H.26): the counted gcd search with degree tracking, O(N(n+1)^4)
+-- LinearQuerySynthesis/Consistency/FieldGcdD.lean: Appendix H.5, Eq. (H.33): the counted gcd search with degree tracking, O(N(n+1)^4)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GenS.FieldC.egcdD_val
 #lqs_detail

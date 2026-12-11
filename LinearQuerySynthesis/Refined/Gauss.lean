@@ -12,7 +12,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 # Executable row reduction over a field
 
 The decoder of the binary grid finds the first column of a Hankel matrix that depends on the
-earlier ones (Appendix H.3, Eq. (H.17)). This file gives an executable reduced row-echelon
+earlier ones (Appendix H.3, Eq. (H.24)). This file gives an executable reduced row-echelon
 reduction with the properties used there.
 
 * `rstep`, `rref`: the column sweep. For each column (left to right) it looks for a nonzero entry

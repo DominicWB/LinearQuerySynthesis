@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D4.Statements
 /-!
 # The bit-level decoder `LevD` (Boolean blocks), the row stage and the circuit `oracleCircD`
 
-Formalises the bit-level per-decoder Boolean gate count of `oracle_synthesis_10-12-26.tex:2659`:
+Formalises the Boolean gate count for one binary multiplicity decoding in Appendix H:
 
 > "Using a polynomial basis and schoolbook reduction, a field product costs $\mathcal{O}(m^2)$ Boolean
 > gates and a field inverse costs $\mathcal{O}(m^3)$ by square-and-multiply. […] For the single decoder
@@ -18,10 +18,10 @@ Formalises the bit-level per-decoder Boolean gate count of `oracle_synthesis_10-
  `oPR`, `oIv`, …, `nLev`), every word a Boolean block.
 * `WireRD`: the row stage `progRD` (`progRB` with `LevD` for `LevB`), at the same word length.
 * `WireD`: the generic four-slot assembly `oracleCircG` (`oracleCircB` is an instance, `rfl`),
- `oracleCircD` with the new row slot, its value (`= oracleCircB`'s), its tables, Eq. (H.26) term by term.
+ `oracleCircD` with the new row slot, its value (`= oracleCircB`'s), its tables, Eq. (H.33) term by term.
 
 Defines the Boolean-block compiler `YC` and bit-level decoder `DecC.DPar.LevD`; the row stage,
-four-slot assembly `oracleCircD`, Eq. (H.26), and classical clauses are defined in `CampD11.StatementsW`
+four-slot assembly `oracleCircD`, Eq. (H.33), and classical clauses are defined in `CampD11.StatementsW`
 and proved by the Boolean-block decoder, row-stage, and indexed-writer modules.
 -/
 
@@ -541,7 +541,7 @@ variable {D} {n : ℕ}
 
 variable (D)
 
-/-!  ### The counts: `oracle_synthesis_10-12-26.tex:2659` -/
+/-!  ### The counts: the binary multiplicity decoder in Appendix H -/
 
 
 /-- The constant of the term `s² L m²` of `LevD_cost`. -/

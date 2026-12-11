@@ -24,7 +24,7 @@ namespace LinearQuerySynthesis
 namespace Refined
 
 
-/-!  ## Eq. (H.26), first two terms -/
+/-!  ## Eq. (H.33), first two terms -/
 
 namespace WireD
 
@@ -59,9 +59,9 @@ theorem circQ_H26_K (n p : ℕ) :
     _ = _ := by ring
 
 /--
- **The first stage within the first two terms of Eq. (H.26)** (dense chain
+ **The first stage within the first two terms of Eq. (H.33)** (dense chain
 `N³ b²`, `chain_size`; the retained degrees `J L m b² + N L m b² ≤ C N² (L + 1) b²`, `adP_size_le`,
-`history_sum_le`; `oracle_synthesis_10-12-26.tex:2645`, "the first term is dense matrix arithmetic, the
+`history_sum_le`; the Boolean size bound in Appendix H, "the first term is dense matrix arithmetic, the
 second allows for all retained degrees"), for every input (the count is the word compiler's,
 `XC.xwcirc_length`); proved from `WireM.gates1_table_any` and `SA2_le_H26` (see also `gates1_table_all` in `W12h/C2All.lean`).
 -/
@@ -72,7 +72,7 @@ theorem gates1_H26 : ∃ K : ℕ, ∀ (n p : ℕ) (Uin : Matrix (Fin (2 ^ n)) (F
   exact ⟨_, fun n p Uin _ => gates1_H26_K n p Uin⟩
 
 /--
- **The permutation stage within the first two terms of Eq. (H.26)**:
+ **The permutation stage within the first two terms of Eq. (H.33)**:
 `progQ_size` (`J (2N+5)(3N+7K₁+8)` nodes, `J ≤ C n ≤ C N`) at the word length `Wq = O(b)`; the address
 width `K₁ = ⌈log₂(2(L+1)N + L)⌉` brings `J N K₁ b² ≤ C (N³ + N² (L+1)) b²` (so not the first term alone
 for `log L > N`). Proved from `WireQ.circQ_table_K` and `SA2_le_H26` (see also `circQ_table_all` in `W12h/C2All.lean`).

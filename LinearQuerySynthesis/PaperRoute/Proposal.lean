@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Columns
 
 /-!
-# Appendix F.2: the proposal bound (F.27) derived from the interval estimates
+# Appendix F.2: the proposal bound (F.29) derived from the interval estimates
 
-`Columns.lean` proves the scalar steps behind Eq. (F.27) of Appendix F.2 ("Estimates for output
+`Columns.lean` proves the scalar steps behind Eq. (F.29) of Appendix F.2 ("Estimates for output
 intervals") one at a time, and its `proposal_lower_bound` takes the net distortion `1/2 ≤ ρ` along
 a root-to-leaf path as a hypothesis. This file composes the steps along a path of the binary tree
-of prefixes and derives (F.27) from the interval estimates (F.24). 
+of prefixes and derives (F.29) from the interval estimates (F.25).
 
 ## Model
 
@@ -39,7 +39,7 @@ of prefixes and derives (F.27) from the interval estimates (F.24).
 * `prod_branchProb_bounds`: without rounding the path product is within `[7/8, 8/7]` of that.
 * `prod_ge_half_of_estimates`: any per-split values within the rounding error of the computed
   branch probabilities have product at least half the ideal augmented probability.
-* `proposal_ge_of_estimates`: Eq. (F.27), `qᵢ ≥ (8/17) pᵢ + 1/(34k')`, with no hypothesis on the
+* `proposal_ge_of_estimates`: Eq. (F.29), `qᵢ ≥ (8/17) pᵢ + 1/(34k')`, with no hypothesis on the
   path product.
 -/
 
@@ -393,7 +393,7 @@ theorem prod_branchProb_intervalMass {p : (Fin ℓ → Bool) → ℝ} (hp0 : ∀
   rw [hleaf, hroot]
   exact smoothed_leaf (by positivity)
 
-/-- Eq. (F.24) of Appendix F.2 passes to the augmented masses: if the estimate of an interval has
+/-- Eq. (F.25) of Appendix F.2 passes to the augmented masses: if the estimate of an interval has
 relative error at most `ζ`, so does its augmented estimate, since the added mass is exact. -/
 theorem augmentedMass_estimate_bounds {p : (Fin ℓ → Bool) → ℝ} {est : Finset (Fin ℓ → Bool) → ℝ}
     {ζ : ℝ} (hζ0 : 0 ≤ ζ) {I : Finset (Fin ℓ → Bool)}
@@ -425,7 +425,7 @@ theorem augmentedMass_estimate_floor {p : (Fin ℓ → Bool) → ℝ} {est : Fin
 
 /-- Appendix F.2: the path data of the tree model satisfy the hypotheses of the abstract path
 theorems `path_product_bounds` and `path_product_rounded_ge`. At the split of depth `i` above the
-leaf `x`, with on-path child `A` and sibling `B`, Eq. (F.24) with `ζ ≤ 1/16` gives that the
+leaf `x`, with on-path child `A` and sibling `B`, Eq. (F.25) with `ζ ≤ 1/16` gives that the
 augmented estimates of `A` and of `B` are within `1 ± ζ` of the exact augmented masses, the
 estimate of `A` is at least `1/(16k')`, and the two estimates sum to less than two. -/
 theorem prefixInterval_split_bounds {p : (Fin ℓ → Bool) → ℝ}
@@ -452,7 +452,7 @@ theorem prefixInterval_split_bounds {p : (Fin ℓ → Bool) → ℝ}
   rw [augmentedMass_intervalMass_split]
   exact augmentedMass_intervalMass_le hp0 hp1 _
 
-/-- Appendix F.2 without rounding: under Eq. (F.24) with `ζ ≤ 1/[16 max(1,h₀)]`, the product
+/-- Appendix F.2 without rounding: under Eq. (F.25) with `ζ ≤ 1/[16 max(1,h₀)]`, the product
 along the path to a leaf of the branch probabilities computed from the estimates lies between
 `7/8` and `8/7` times the ideal augmented probability `(16/17)pᵢ + 1/(17k')`. The tree instance
 of `path_product_bounds`. -/
@@ -474,7 +474,7 @@ theorem prod_branchProb_bounds {p : (Fin ℓ → Bool) → ℝ} {est : Finset (F
     (fun i => (hd i).2.2.2.1)
 
 /-- Appendix F.2, "the resulting proposal probability `qᵢ` is at least half the ideal augmented
-probability", for any per-split values: under Eq. (F.24) with `ζ ≤ 1/[16 max(1,h₀)]`, if `r i`
+probability", for any per-split values: under Eq. (F.25) with `ζ ≤ 1/[16 max(1,h₀)]`, if `r i`
 is within `1/[1024 k' max(1,h₀)]` of the computed branch probability at every split of the path
 to the leaf `x`, then `∏ r i ≥ (1/2)((16/17)pᵢ + 1/(17k'))`. The tree instance of
 `path_product_rounded_ge`; this is the bound `1/2 ≤ ρ` that `proposal_lower_bound`
@@ -528,9 +528,9 @@ theorem roundedBranchProb_error {est ρ : Finset (Fin ℓ → Bool) → ℝ} {δ
     rw [e, abs_neg]
     exact hy
 
-/-- **Eq. (F.27), Appendix F.2**: `qᵢ ≥ (8/17)pᵢ + 1/(34k')`, derived from the interval
+/-- **Eq. (F.29), Appendix F.2**: `qᵢ ≥ (8/17)pᵢ + 1/(34k')`, derived from the interval
 estimates. For leaf probabilities `p` (nonnegative, total one) on the `k' = 2 ^ ℓ` leaves,
-estimates of the tree intervals with relative error at most `ζ ≤ 1/[16 max(1,ℓ)]` (Eq. (F.24)),
+estimates of the tree intervals with relative error at most `ζ ≤ 1/[16 max(1,ℓ)]` (Eq. (F.25)),
 and stored values `ρ` within `1/[1024 k' max(1,ℓ)]` of the computed probability of one child at
 each split (the other child receiving the complement), the product `roundedProposal ρ x` of the
 stored branch probabilities along the path to the leaf `x` is at least

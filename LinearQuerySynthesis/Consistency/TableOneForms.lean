@@ -31,7 +31,7 @@ section Table
 
 variable (n p : ℕ)
 
-/-- **The scale of Eqs. (H.24)–(H.25) in the table variables**:
+/-- **The scale of the Appendix H gate and qubit bounds in the table variables**:
 `(J + 1)((n + 1) L + b) ≤ 3420 (n + 1)² λ`, `λ = 1 + p + ⌈log₂(n + 2)⌉`. -/
 theorem B_table : (Prm.J n + 1) * ((n + 1) * Prm.L n p + (n + p + 1)) ≤
     3420 * ((n + 1) ^ 2 * (1 + p + Nat.clog 2 (n + 2))) := by
@@ -50,7 +50,7 @@ theorem B_table : (Prm.J n + 1) * ((n + 1) * Prm.L n p + (n + p + 1)) ≤
         Nat.mul_le_mul (by omega) (by omega)
     _ = 3420 * ((n + 1) ^ 2 * lam) := by ring
 
-/-- **The coefficient-rotation term of Eq. (H.24) in the table variables**:
+/-- **The coefficient-rotation term of Eq. (H.31) in the table variables**:
 `r_ch ⌈log₂(L + 1)⌉ ≤ 125 λ (⌈log₂ λ⌉ + 5)`. -/
 theorem R_table : rCh n p * Nat.clog 2 (Prm.L n p + 1) ≤
     125 * ((1 + p + Nat.clog 2 (n + 2)) * (Nat.clog 2 (1 + p + Nat.clog 2 (n + 2)) + 5)) := by

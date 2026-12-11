@@ -13,7 +13,7 @@ The shorter-register circuit specifies each coherent rotation `D = cI - isP` (`P
 `P = I` for a scalar phase) by two signed dyadic coefficients `ĉ = a/2^r`, `ŝ = b/2^r` with
 `|a|, |b| ≤ 2^r`, instead of an angle.
 
-* `oaaRound_mul_port` (**Eq. (H.21)**): for a unitary `V` and an isometry `J₀`, one amplification
+* `oaaRound_mul_port` (**Eq. (H.28)**): for a unitary `V` and an isometry `J₀`, one amplification
   round `W = -V(I - 2P₀)V†(I - 2P₀)V` satisfies `W J₀ = V J₀ (I - 4F†F) + 2 J₀ F`, `F = J₀† V J₀`.
 * `oaaRound_clean_error_le`: for a unitary `D`, `‖W J₀ - J₀ D‖ ≤ 8 ‖F - D/2‖`;
   `clean_error_adjoint`: the inverse has the same clean-input error against `D†`.
@@ -21,7 +21,7 @@ The shorter-register circuit specifies each coherent rotation `D = cI - isP` (`P
   failure bit and the target: prepare the uniform register (`Q`), apply the sign of `ĉ` in branch
   zero and `-iP` times the sign of `ŝ` in branch one (`selM`), flip the failure bit when the integer
   reaches the branch's threshold `|a|` or `|b|` (`flipM`), and undo the preparation.
-  **`coefV_block`** (Eq. (H.20)): its zero-to-zero block is `F = (ĉ I - i ŝ P)/2`, including the
+  **`coefV_block`** (Eq. (H.27)): its zero-to-zero block is `F = (ĉ I - i ŝ P)/2`, including the
   endpoint magnitude `2^r`. `coefV_mem_unitaryGroup`: it is unitary.
 * **`coefRot_clean_error`**: if `|ĉ - c|, |ŝ - s| ≤ 2^{-r}`, `c² + s² = 1` and `P` is a Hermitian
   unitary, one amplification round has clean-input error at most `8·2^{-r}` against `D`.
@@ -49,7 +49,7 @@ variable {X A : Type*} [Fintype X] [Fintype A] [DecidableEq X] [DecidableEq A]
 
 /-! ### One amplification round on a clean port -/
 
-/-- **Eq. (H.21).** For a unitary `V` and an isometry `J₀`, one amplification round
+/-- **Eq. (H.28).** For a unitary `V` and an isometry `J₀`, one amplification round
 `W = -V(I - 2P₀)V†(I - 2P₀)V`, `P₀ = J₀J₀†`, satisfies `W J₀ = V J₀ (I - 4F†F) + 2 J₀ F` with
 `F = J₀† V J₀`. -/
 theorem oaaRound_mul_port {V : Matrix X X ℂ} (hV : V ∈ unitaryGroup X ℂ) {J : Matrix X A ℂ}
@@ -348,7 +348,7 @@ theorem card_lt_fin {N k : ℕ} (hk : k ≤ N) :
   rw [Fin.sum_univ_eq_sum_range (fun x => if k ≤ x then (0 : ℂ) else 1) N, Finset.sum_ite, this]
   simp
 
-/-- **The block of the coefficient-selected rotation, Eq. (H.20).** If the preparation `Q` sends
+/-- **The block of the coefficient-selected rotation, Eq. (H.27).** If the preparation `Q` sends
 zero to the uniform superposition, the zero-to-zero block of `V` is `F = (ĉ I - i ŝ P)/2` with
 `ĉ = a/2^r`, `ŝ = b/2^r`. -/
 theorem coefV_block (Q : Matrix (Unif r) (Unif r) ℂ)

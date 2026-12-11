@@ -43,7 +43,7 @@ theorem sqrtG_spec (t : ℕ) {q : ℚ} (hq : 0 ≤ q) :
   · rw [hcast, div_le_iff₀ h2t]; linarith
   · rw [hcast]; positivity
 
-/-- `|√a - √b| ≤ |a - b|/√b` for `a ≥ 0` and `b > 0` (Eq. (G.9) of the manuscript, l.2291). -/
+/-- `|√a - √b| ≤ |a - b|/√b` for `a ≥ 0` and `b > 0` (Eq. (G.14)). -/
 theorem abs_sqrt_sub_sqrt_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) :
     |Real.sqrt a - Real.sqrt b| ≤ |a - b| / Real.sqrt b := by
   have hsb : 0 < Real.sqrt b := Real.sqrt_pos.2 hb
@@ -85,7 +85,7 @@ theorem hhNu_err (t : ℕ) (x : Fin N → QC) {r : ℝ} (hr : r = Real.sqrt (∑
     _ ≤ |(hhNu t x : ℝ) - Real.sqrt S| + |Real.sqrt S - r| := abs_add_le _ _
     _ ≤ _ := add_le_add hnu hsq
 
-/-- One component of the pivot phase of Eq. (G.6): `sgn(ω)·sqrtG(ω²/n)` is within `u` of
+/-- One component of the pivot phase of Eq. (G.8): `sgn(ω)·sqrtG(ω²/n)` is within `u` of
 `ω/√n` and at most `|ω|/√n` in modulus. -/
 theorem phase_comp_spec (t : ℕ) (ω : ℚ) {n : ℚ} (hn : 0 < n) :
     |((sgnQ ω * sqrtG t (ω ^ 2 / n) : ℚ) : ℝ) - ω / Real.sqrt n| ≤ (1 / 2 : ℝ) ^ t ∧
@@ -129,7 +129,7 @@ theorem eq_norm_mul_phaseOf (z : ℂ) : z = (‖z‖ : ℂ) * phaseOf z := by
   · have : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 h
     field_simp
 
-/-- **The pivot phase of Eq. (G.6)** (ms l.2261-2267): the computed phase is within `2u` of the
+/-- **The pivot phase of Eq. (G.8)**: the computed phase is within `2u` of the
 exact phase `z/|z|` (one at a zero pivot) and has modulus at most one. -/
 theorem hhPhase_spec (t : ℕ) (z : QC) :
     ‖QC.toC (hhPhase t z) - phaseOf (QC.toC z)‖ ≤ 2 * (1 / 2 : ℝ) ^ t ∧

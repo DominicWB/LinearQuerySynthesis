@@ -17,7 +17,7 @@ candidate, `O(2^m m²)` charged operations in all, each charged `c_B(Z) = O(m²)
 -/
 import LinearQuerySynthesis.Consistency.FieldGcdC
 
-/-! # Appendix H.5, Eq. (H.26): the counted gcd search with degree tracking, O(N(n+1)^4) -/
+/-! # Appendix H.5, Eq. (H.33): the counted gcd search with degree tracking, O(N(n+1)^4) -/
 
 namespace LinearQuerySynthesis
 
@@ -649,7 +649,7 @@ theorem gcdTestD_cost_le {f : ℕ} (hf : f ≠ 0) (hZ : 2 * f.size + 6 ≤ Z) :
     simp only [gcdLoopD, cost_bind, cost_pure, add_zero]
     linarith
 
-/-- **ms l.2661: "Each gcd uses at most `m + 1` divisions of polynomials of degree at most `m`, so
+/-- **Irreducible-polynomial search: "Each gcd uses at most `m + 1` divisions of polynomials of degree at most `m`, so
 `O(2^m (m+1)^4) = O(N(n+1)^4)` bit operations suffice."**  In the model of `Gen.Basic`, with
 `Z ≥ 2d + 8` as in `findIrrC_cost_le`: at most `9·2^d (Z+3)² + Z + 1` operations, each charged
 `c_B(Z) = 4(2Z+1)²`; read in the units of `findIrrC_cost_le` (`(Z+3)² c_B(Z)` as `(n+1)⁴`), this is

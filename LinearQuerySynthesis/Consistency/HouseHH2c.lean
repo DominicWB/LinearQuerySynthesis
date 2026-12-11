@@ -4,7 +4,7 @@
 * `refl_mul_apply`: `(H_v A)_{ib} = A_{ib} - (2/‖v‖²) v_i (v†A_b)`.
 * `stX`, `stS`, `stV`, `stVV`, `stBeta`, `stC`: the quantities computed by `qrStep`, and
   `qrStep_eq` (by `rfl`), `cm_qrStep_apply`, `toC_stV` (`v_* = x + s₀e_j`).
-* `vec_bounds` (Eqs. (G.4) and (G.10), ms l.2294-2299): if `s₀` is within `e` of
+* `vec_bounds` (Eqs. (G.5) and (G.15)): if `s₀` is within `e` of
   `‖x‖e^{i arg x_j}` and `‖x‖ ≥ 1/2`, then `(7/5)‖x‖ - e ≤ ‖v_*‖ ≤ 2‖x‖ + e` and
   `|‖v_*‖² - 2v_*†x| ≤ e(4‖x‖ + e)`.
 * `colj_bound`: for `e ≤ 1/8` the pivot-column residual `(2 v_*†x/‖v_*‖² - 1) v_*` has norm at
@@ -175,7 +175,7 @@ end Step
 
 /-! ### The stored vector and the pivot column -/
 
-/-- **Eqs. (G.4) and (G.10)** (ms l.2294-2299) and the pivot-column identity: with
+/-- **Eqs. (G.5) and (G.15)** and the pivot-column identity: with
 `w = x + ‖x‖e^{i arg x_j}e_j` (`refl_maps_pivot`), `‖w‖² = 2‖x‖² + 2|x_j|‖x‖`, so the computed
 `v_* = x + s₀e_j` with `|s₀ - ‖x‖e^{i arg x_j}| ≤ e` satisfies `(7/5)‖x‖ - e ≤ ‖v_*‖ ≤ 2‖x‖ + e`,
 and `|‖v_*‖² - 2v_*†x| ≤ e(4‖x‖ + e)`. -/
@@ -316,7 +316,7 @@ theorem colj_bound (x : Fin N → ℂ) (j : Fin N) (s : ℂ) {r e : ℝ} (hr : r
         mul_le_mul_of_nonneg_right key hvpos.le
     _ = 4 * e * en v ^ 2 := by ring
 
-/-- **The stored pivot** (ms l.2267-2269 with Eq. (G.9)): `s₀ = round(phase · ν)` is within
+/-- **The stored pivot** (using the active-column bounds in Eq. (G.13b)): `s₀ = round(phase · ν)` is within
 `(2N + 6)u` of `‖x‖ e^{i arg x_j}` when `1/2 ≤ ‖x‖ ≤ 3/2`. -/
 theorem stS_err (t : ℕ) (st : QRState N) (j : Fin N) {r : ℝ}
     (hr : r = en (activeCol (cm st.M) j)) (hr1 : 1 / 2 ≤ r) (hr2 : r ≤ 3 / 2) :

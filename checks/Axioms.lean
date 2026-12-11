@@ -1347,7 +1347,7 @@ set_option maxHeartbeats 0 in
   Refined.RS.gates_stOpsXO_le,
   Refined.RS.ecompile_impl_ref,
   Refined.RS.refined_wire_compiled_ref,
--- Refined route: linear envelopes of the counts and the forms of Eqs. (H.24)-(H.25)
+-- Refined route: linear envelopes and Table 1 forms of the Appendix H gate and qubit bounds
   Refined.RS.EnvL.stGOX_le,
   Refined.RS.EnvL.gOX_le,
   Refined.RS.EnvL.wRX_le,

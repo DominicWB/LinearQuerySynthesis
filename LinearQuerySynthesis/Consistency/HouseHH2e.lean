@@ -33,9 +33,9 @@ theorem qrStep_bound48 {t : ℕ} (hu : 64 * (N : ℝ) * (1 / 2 : ℝ) ^ t ≤ 1)
 
 /-- **Single-step Householder QR bound (`qrStep_bound`, from `qrStep_bound48`)**: one elimination step at pivot `j`, applied
 to a matrix within `1/2` of a unitary `W` whose columns before `j` are already reduced, stores a
-vector with `1/16 ≤ ‖v_*‖² ≤ 16` (Eq. (G.10) `eq:housenormalbounds`, squared) and its result is
-within `2^10 N u` of the exact reflection about the stored vector applied to the matrix (ms
-l.2293-2302). -/
+vector with `1/16 ≤ ‖v_*‖² ≤ 16` (Eq. (G.15) `eq:housenormalbounds`, squared) and its result is
+within `2^10 N u` of the exact reflection about the stored vector applied to the
+matrix. -/
 theorem qrStep_bound {t : ℕ} (ht : 2 ^ 10 * (N : ℝ) ^ 2 * (1 / 2 : ℝ) ^ t ≤ 1 / 4)
     (st : QRState N) (j : Fin N) {W : Matrix (Fin N) (Fin N) ℂ}
     (hW : W ∈ unitaryGroup (Fin N) ℂ) (hM : ‖cm st.M - W‖ ≤ 1 / 2)

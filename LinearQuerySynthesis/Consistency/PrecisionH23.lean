@@ -1,5 +1,5 @@
 /-
-Arithmetic precision bounds for Eq. (H.23).
+Arithmetic precision bounds for Eq. (H.30).
 
 With the preparation error of the reference paid twice in the complete circuit, the block error is
   2^{-(p+1)}/8 + (32 L_26 + 4096 J) 2^{-r} + (53 d₀ + 2 e_*)·8·2^{-r}
@@ -7,7 +7,7 @@ With the preparation error of the reference paid twice in the complete circuit, 
 
 * **`err_twice_le`**: this is at most `2^{-p}/8` for every `r ≥ p + 95 + ⌈log₂(J + e_* + 2)⌉`.
 * **`err_twice_le_H23`**: the same for `r ≥ p + ⌈log₂(C (J + e_* + 2))⌉ + C` with `C = 95`, the
-  literal form of Eq. (H.23) with `E = e_*`.
+  literal form of Eq. (H.30) with `E = e_*`.
 * `prec_H23_le_rCh`, `err_twice_le_ch`: the precision `rCh` of the channel theorems is at least
   the precision of `err_twice_le`, so the bound holds at `rCh` (the form of `err_le_ch`).
 * `err_twice_le_old`: for `1 ≤ J` the twice-paid error is at most the error of
@@ -19,10 +19,10 @@ These are real-number arithmetic bounds; the circuit-level twice-paid reference 
 import LinearQuerySynthesis.Refined.ChanW
 
 /-!
-# Eq. (H.23): the arithmetic of the coefficient precision
+# Eq. (H.30): the arithmetic of the coefficient precision
 
 * `Refined.RS.err_twice_le`, `err_twice_le_H23`: with the reference preparation paid twice, the block
-  error is at most `2^{-p}/8` for `r ≥ p + ⌈log₂(95 (J + e_* + 2))⌉ + 95`, the form of Eq. (H.23).
+  error is at most `2^{-p}/8` for `r ≥ p + ⌈log₂(95 (J + e_* + 2))⌉ + 95`, the form of Eq. (H.30).
 * Scope: arithmetic bounds only; the circuit-level twice-paid block error and the full `rH23` channel
   endpoint (`refined_wire_sharp_channel_H23`) are proved in `Consistency/RefTwiceEndpoint.lean`.
 -/
@@ -35,7 +35,7 @@ namespace RS
 
 open Bin
 
-/-- **The coefficient precision of Eq. (H.23)**, with explicit constants: with the reference
+/-- **The coefficient precision of Eq. (H.30)**, with explicit constants: with the reference
 preparation paid twice, the block error is at most `2^{-p}/8` for
 `r ≥ p + 95 + ⌈log₂(J + e_* + 2)⌉`. -/
 theorem err_twice_le (n p r : ℕ)
@@ -104,7 +104,7 @@ theorem err_twice_le (n p r : ℕ)
   have hfin : 2 ^ 91 * (M : ℝ) * x = (x * (M : ℝ) * 2 ^ 95) / 16 := by ring
   linarith
 
-/-- **Eq. (H.23) literally**, `r = p + ⌈log₂(C (J + E + 2))⌉ + C` with `E = e_*` and the absolute
+/-- **Eq. (H.30) literally**, `r = p + ⌈log₂(C (J + E + 2))⌉ + C` with `E = e_*` and the absolute
 constant `C = 95` (or any larger `r`). -/
 theorem err_twice_le_H23 (n p r : ℕ)
     (hr : p + Nat.clog 2 (95 * (Prm.J n + estar (Prm.L n p) + 2)) + 95 ≤ r) :
@@ -117,7 +117,7 @@ theorem err_twice_le_H23 (n p r : ℕ)
     Nat.clog_mono_right 2 (by omega)
   omega
 
-/-- **The precision of the channel theorems is at least the precision of Eq. (H.23).** -/
+/-- **The precision of the channel theorems is at least the precision of Eq. (H.30).** -/
 theorem prec_H23_le_rCh (n p : ℕ) :
     p + 95 + Nat.clog 2 (Prm.J n + estar (Prm.L n p) + 2) ≤ rCh n p := by
   obtain ⟨U, hUdef⟩ : ∃ U : ℕ, U = 16384 * (n + p + 1) := ⟨_, rfl⟩

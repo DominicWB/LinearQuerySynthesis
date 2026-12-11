@@ -53,7 +53,7 @@ def stepPerm : Equiv.Perm (HReg N e) := (Equiv.addRight (1 : Fin (N + 1))).prodC
 noncomputable def prepW : WCirc Bool (K₁ N + K₂ N e) (Dense.Reg N e) :=
   stdPrep (K₁ N) (K₂ N e) (Qn N e) (Bn e) (code N) false true
 
-/-- **One reflection** (Eq. (G.4), `eq:housephysicalreflection`): advance the step counter, then
+/-- **One reflection** (Eq. (G.6), `eq:housephysicalreflection`): advance the step counter, then
 `P_v (I - 2|0,0⟩⟨0,0|) P_v†`, i.e. `P_v†`, the zero reflection, `P_v`; four lookups, whose words
 depend on the step counter. -/
 noncomputable def reflW : WCirc Bool (K₁ N + K₂ N e) (HReg N e) :=

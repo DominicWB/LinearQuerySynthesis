@@ -45,7 +45,7 @@ def stepX (st : QRState N) (j : Fin N) : Fin N → QC := fun i => if j ≤ i the
 def stepS0 (t : ℕ) (st : QRState N) (j : Fin N) : QC :=
   rndC t (hhPhase t (st.M j j) * QC.ofQ (hhNu t (stepX st j)))
 
-/-- The stored vector `v_* = x + s₀ e_j` (Eq. (G.7)). -/
+/-- The stored vector `v_* = x + s₀ e_j` (Eq. (G.9)). -/
 def stepV (t : ℕ) (st : QRState N) (j : Fin N) : Fin N → QC :=
   fun i => if i = j then stepX st j i + stepS0 t st j else stepX st j i
 

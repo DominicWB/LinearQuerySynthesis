@@ -15,11 +15,11 @@ returns `none` on every other input. It follows the bitwise reconstruction of H.
 * at bit `j` it subtracts the contribution `∑_i d_i [α_i^{2u-1}]_h` of the multiplicities known
   modulo `2^j` from each register with `e_u > j`, reduces modulo `2^{j+1}` and keeps bit `j`
   (`parity`); the `m` parities of index `u` are the coordinates of the field sum `S_{2u-1}` over
-  the labels whose multiplicity has bit `j` set (Eq. (H.15));
-* the even power sums are squares, `S_{2u} = S_u²` (Eq. (H.16), `psum`);
+  the labels whose multiplicity has bit `j` set (Eq. (H.22));
+* the even power sums are squares, `S_{2u} = S_u²` (Eq. (H.23), `psum`);
 * the row reduction of the Hankel matrix `(S_{a+b+1})_{a<t, b≤t}`, `t = min(s, ⌊L/2^j⌋)`, finds
   the first column depending on the earlier ones; its index is the number `r` of such labels and the
-  dependency gives the coefficients of the locator `∏(X - α_i)` (Eq. (H.17));
+  dependency gives the coefficients of the locator `∏(X - α_i)` (Eq. (H.24));
 * the labels where the locator vanishes get bit `j`.
 
 After the bits `j ≤ L` the candidate multiset is re-encoded; it is returned only if its size is at
@@ -29,8 +29,8 @@ most `L` and its frequency is the input.
   inputs, including malformed ones).
 * **`decodeB_complete`**: every multiset of at most `L` labels is recovered from its frequency
   (in characteristic two, with injective nonzero labels and coordinates inverted by `ofCoord`).
-  The steps are `parity_eq` (Eq. (H.15)), `psum_eq` (Eq. (H.16)), `bitFromHankel_get` (the first
-  column without a pivot is column `|A_j|`, and its polynomial is the locator, Eq. (H.17)),
+  The steps are `parity_eq` (Eq. (H.22)), `psum_eq` (Eq. (H.23)), `bitFromHankel_get` (the first
+  column without a pivot is column `|A_j|`, and its polynomial is the locator, Eq. (H.24)),
   `decodeBit_get` (bit invariant `d_i = c_i mod 2^j`) and `decodeCounts_eq`.
 * `decodeB_eq_some_iff`: `decodeB w = some μ ↔ |μ| ≤ L ∧ freq μ = w`, and `decodeB_eq_none_iff`:
   the default `none` is returned exactly off the valid frequencies.
@@ -435,7 +435,7 @@ theorem int_parity_aux {X D Q e j : ℕ} (hje : j < e) (hXDQ : X = D + 2 ^ j * Q
   norm_cast
 
 omit [DecidableEq F] in
-/-- **The parities of a valid frequency** (Eq. (H.15)): with the multiplicities known modulo `2^j`,
+/-- **The parities of a valid frequency** (Eq. (H.22)): with the multiplicities known modulo `2^j`,
 coordinate `(u + 1, h)` with `(u + 1) 2^j ≤ L` yields bit `h` of `S_{2u+1}` over the labels whose
 multiplicity has bit `j` set. -/
 theorem parity_eq (coord : F →+ (Fin m → ZMod 2)) (α : Fin s → F) {L : ℕ}
@@ -483,7 +483,7 @@ theorem parity_eq (coord : F →+ (Fin m → ZMod 2)) (α : Fin s → F) {L : �
   · simp [h1]
 
 omit [DecidableEq F] in
-/-- **The power sums from the odd ones** (Eq. (H.16)): in characteristic two,
+/-- **The power sums from the odd ones** (Eq. (H.23)): in characteristic two,
 `S_{2k} = S_k²`, so `psum` recovers `S_k` for `1 ≤ k ≤ 2T` from `S_{2u+1}`, `u + 1 ≤ T`. -/
 theorem psum_eq [CharP F 2] (α : Fin s → F) (so : ℕ → F) (A : Finset (Fin s)) (T : ℕ)
     (hso : ∀ u, u + 1 ≤ T → so u = ∑ i ∈ A, α i ^ (2 * u + 1)) :

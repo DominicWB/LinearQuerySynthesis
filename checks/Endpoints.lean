@@ -698,7 +698,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
 -- `oracleBitWire` or by running that circuit. The counts `gatesW` and `qubitsW` are explicit
 -- expressions in the parameters; `RS.gatesW_le` and `RS.qubitsW_le` bound them by `2^31 V^5` and
 -- `2^13 V^5` with `V = 16384 (n + p + 1) + r`, and `RS.refined_wire_final_poly` restates the final
--- theorem with these bounds. They are not the asymptotic counts of Eqs. (H.24)-(H.25) or Table 1.
+-- theorem with these bounds. They are not the asymptotic gate and qubit bounds in Appendix H or Table 1.
 -- `RS.err_le_eps`, `RS.refined_wire_eps`: with `r ≥ p + 93 + 2 ⌈log₂(16384 (n + p + 1))⌉` (the only
 -- leading hypothesis) the block error is at most `2^{-p}`, with at most `4680 n + 106` queries.
 #lqs_detail
@@ -728,7 +728,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   [Refined.RS.err_le_ch, Refined.RS.oracleCircW_gates_ch, Refined.RS.oracleCircW_gates_fixed_ch,
     Refined.RS.refined_wire_channel]
 
--- The counts of Eqs. (H.24)-(H.25) for the wire circuit. `RS.refined_wire_compiled_ref`: the circuit
+-- The Appendix H gate and qubit bounds for the wire circuit. `RS.refined_wire_compiled_ref`: the circuit
 -- of `refined_wire_compiled` with the phase reference of the grid transforms prepared once (its
 -- preparation, the circuit with the cores of all transforms, the unpreparation), with the same
 -- queries, error and data wires and at most `gatesWR n p r` gates (`RefC.RefRel.eval_once`,
@@ -739,7 +739,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
 -- with at most `2^50 (J+1)((n+1) L + b) + 5484 rCh ⌈log₂(L+1)⌉` gates and `2^32 (J+1)((n+1) L + b)`
 -- qubits (three calls: `2^52 …`, `16452 …`, `2^34 …`). `RS.gatesWR_fixed`, `RS.qubitsW_fixed`,
 -- `RS.sharp_channel_fixed`: at fixed `p` these are `O_p((n+1)² ⌈log₂(n+2)⌉)`. For general `r` the
--- qubit count has `(J+1) r` in place of the additive `r` of Eq. (H.25) (every level keeps its own
+-- qubit count has `(J+1) r` in place of the additive `r` of Eq. (H.32) (every level keeps its own
 -- coefficient-word scratch). These are not the full resource statement of Table 1.
 #lqs_detail
 #endpoint_report

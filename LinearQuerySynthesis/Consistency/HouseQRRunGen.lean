@@ -377,7 +377,7 @@ theorem runK_inv {t : ℕ} {K : ℝ} (hK0 : 0 ≤ K) (hstep : StepBound N t K)
         _ ≤ k * (K * N * (1 / 2 : ℝ) ^ t) + K * N * (1 / 2 : ℝ) ^ t := add_le_add h4 hE
         _ = ((k + 1 : ℕ) : ℝ) * (K * N * (1 / 2 : ℝ) ^ t) := by push_cast; ring
 
-/-- **`qrRun_spec` from the single-step bound** (ms l.2302-2315, Eq. (G.11) `eq:houseQRerror`), with
+/-- **`qrRun_spec` from the single-step bound** (Eq. (G.17) `eq:houseQRerror`), with
 `c_QR = K`: the stored `R` is upper triangular, every stored vector obeys `1/16 ≤ ‖v_*‖² ≤ 16`, and
 `‖Q_H R - U‖ ≤ δ + K N² u`. -/
 theorem qrRun_spec_of_step {t : ℕ} {K : ℝ} (hK0 : 0 ≤ K) (hstep : StepBound N t K)

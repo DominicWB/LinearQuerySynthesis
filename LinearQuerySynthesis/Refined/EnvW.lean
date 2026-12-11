@@ -19,7 +19,7 @@ wires of a stage `O(X²)`, and so on.
   **`gatesW_le`**: at most `2^31 V⁵` elementary gates; **`qubitsW_le`**: at most `2^13 V⁵` qubits;
   **`refined_wire_final_poly`**: `refined_wire_final` with these envelopes.
 
-These envelopes are crude: they are much larger than the counts of Eqs. (H.24)–(H.25).
+These envelopes are crude: they are much larger than the Appendix H gate and qubit bounds.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker

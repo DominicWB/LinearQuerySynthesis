@@ -45,7 +45,7 @@ section Sharp
 variable (n p r : ℕ)
 
 /--
- **The refined route at error `2^{-p}` with the counts of Eqs. (H.24)–(H.25).** For every `n`,
+ **The refined route at error `2^{-p}` with the Appendix H gate and qubit bounds.** For every `n`,
 `p` and every coefficient precision `r ≥ p + 93 + 2 ⌈log₂(16384 (n + p + 1))⌉` there is one
 elementary quantum circuit with `26 J + 106 ≤ 4680 n + 106` queries, at most
 `2^43 (J + 1)((n + 1) L + b + r) + 5484 r ⌈log₂(L + 1)⌉` elementary gates and at most
@@ -105,10 +105,10 @@ section Channel
 variable (n p : ℕ)
 
 /--
- **The channel guarantees with the counts of Eqs. (H.24)–(H.25).** At the precision
+ **The channel guarantees with the Appendix H gate and qubit bounds.** At the precision
 `rCh n p = O(b)` the circuit of `refined_wire_sharp` has at most
 `2^50 (J + 1)((n + 1) L + b) + 5484 r_ch ⌈log₂(L + 1)⌉` elementary gates and at most
-`2^32 (J + 1)((n + 1) L + b)` qubits, `b = n + p + 1` (Eqs. (H.24)–(H.25) with `r = O(b)`), and
+`2^32 (J + 1)((n + 1) L + b)` qubits, `b = n + p + 1` (the Appendix H gate and qubit bounds with `r = O(b)`), and
 its three-call circuit `amp3Ops` at most `2^52 (J + 1)((n + 1) L + b) + 16452 r_ch ⌈log₂(L + 1)⌉`
 gates and `2^34 (J + 1)((n + 1) L + b)` qubits; with one traversal the channel that discards the
 workspace is within diamond norm `2^{-p}` of `ρ ↦ U ρ U†`, with three calls the clean isometry is

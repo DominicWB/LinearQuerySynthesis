@@ -80,7 +80,7 @@ theorem splitProd_sub_prepUpTo_le {u : ℕ} (tbl : IntNode m → Fin (2 ^ u + 1)
             (mul_le_mul hR ih (norm_nonneg _) zero_le_one)
       _ = ((n + 1 : ℕ) : ℝ) * η := by push_cast; ring
 
-/-- **ms l.2190: "There are `h₀` split rotations"**: implemented unitary split rotations each
+/-- **Interval-rotation errors: "There are `h₀` split rotations"**: implemented unitary split rotations each
 within `η` of the stored ones give a proposal unitary within `h₀ η` of `treePrep`. -/
 theorem splitProd_error {u : ℕ} (tbl : IntNode m → Fin (2 ^ u + 1))
     (S : Fin m → Matrix (Fin m → Bool) (Fin m → Bool) ℂ)
@@ -89,7 +89,7 @@ theorem splitProd_error {u : ℕ} (tbl : IntNode m → Fin (2 ^ u + 1))
     ‖splitProd S m - treePrep tbl‖ ≤ m * η := by
   exact splitProd_sub_prepUpTo_le tbl S hS h m le_rfl
 
-/-- **ms l.2190, the finite implementation**: "Once the binary branch probabilities are fixed,
+/-- **Finite implementation of the interval rotations**: "Once the binary branch probabilities are fixed,
 they define the same exact `q_i` in both preparation and acceptance. There are `h₀` split
 rotations. Giving each operator error at most `ε/[C max{1,h₀}]` and the acceptance rotation error
 at most `ε/C`, for a sufficiently large absolute constant `C`, bounds the complete amplified
@@ -97,7 +97,7 @@ preparation error by `ε`: one amplification round uses the preparation or its i
 so a factor-by-factor comparison sums only a constant multiple of these errors."
 
 Here with the explicit constant `C = 6` and `h₀ = m`: for any stored table whose proposal obeys
-(F.27), unitary implemented split rotations `S` and acceptance rotations `Racc` with those errors,
+(F.29), unitary implemented split rotations `S` and acceptance rotations `Racc` with those errors,
 one signed amplification round followed by the flag flip is within `ε` of the ideal column, on the
 whole register including the flag. -/
 theorem interval_finite_error {V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} {r : ℝ}

@@ -18,7 +18,7 @@ section Exact
 
 variable {N : ℕ}
 
-/-- The Householder reflection `I - 2ww†/‖w‖²` of Eq. (G.2) (`eq:housereflection`); the identity
+/-- The Householder reflection `I - 2ww†/‖w‖²` of Eq. (G.3) (`eq:housereflection`); the identity
 for `w = 0` ("a zero stored vector gives the identity", l.2277). -/
 noncomputable def refl (w : Fin N → ℂ) : Matrix (Fin N) (Fin N) ℂ :=
   1 - ((2 / ∑ i, ‖w i‖ ^ 2 : ℝ) : ℂ) • Matrix.of fun i j => w i * star (w j)
@@ -39,7 +39,7 @@ def sgnQ (x : ℚ) : ℚ := if x < 0 then -1 else 1
 the grid, summing, and taking a square root to grid accuracy". -/
 def hhNu (t : ℕ) (x : Fin N → QC) : ℚ := sqrtG t (∑ i, rndQ t (QC.normSq (x i)))
 
-/-- The pivot phase of Eq. (G.6) (`eq:housepivotphase`): components
+/-- The pivot phase of Eq. (G.8) (`eq:housepivotphase`): components
 `sgn(ω)√(ω²/|z|²)` with "the exact rational inside the square root and rounding only the root";
 "phase one at a zero pivot". -/
 def hhPhase (t : ℕ) (z : QC) : QC :=
@@ -52,7 +52,7 @@ structure QRState (N : ℕ) where
   M : Matrix (Fin N) (Fin N) QC
   V : Matrix (Fin N) (Fin N) QC
 
-/-- **One elimination step** (l.2257-2277, Eqs. (G.7)-(G.8)) at the pivot `j`, on the grid of
+/-- **One elimination step** (Eqs. (G.9)–(G.12)) at the pivot `j`, on the grid of
 spacing `2^{-t}`: the stored vector `v_* = x + s₀e₁`, the pivot column set to `-s₀e₁`, and each
 later column `b ← b - round(c_b v_*)` with `β̂ = round(2/(v_*†v_*))`, `c_b = round(β̂ v_*†b)`, the
 dot products accumulated exactly. A zero stored vector gives the identity. -/
@@ -74,7 +74,7 @@ def qrStep (t : ℕ) (st : QRState N) (j : Fin N) : QRState N :=
 def qrRun (t : ℕ) (M : Matrix (Fin N) (Fin N) QC) : QRState N :=
   (List.finRange N).foldl (qrStep t) ⟨M, 0⟩
 
-/-- The comparison product `Q_H = H_1 ⋯ H_N` of Eq. (G.10) (`eq:housecomparisonproduct`): the
+/-- The comparison product `Q_H = H_1 ⋯ H_N` of Eq. (G.16) (`eq:housecomparisonproduct`): the
 exact reflections about the stored vectors, in the order in which the steps apply them. -/
 noncomputable def qH (V : Matrix (Fin N) (Fin N) QC) : Matrix (Fin N) (Fin N) ℂ :=
   ((List.finRange N).map fun j => refl fun i => QC.toC (V i j)).prod

@@ -5,7 +5,7 @@ import LinearQuerySynthesis.Feedback
 import LinearQuerySynthesis.Precision
 import LinearQuerySynthesis.Consistency.HouseQRRunGen
 
-/-! ## Proposition G.1: the exact reflection and the total-error composition of Eq. (G.16) -/
+/-! ## Proposition G.1: the exact reflection and the total-error composition of Eq. (G.21) -/
 
 open scoped Matrix Matrix.Norms.L2Operator ComplexConjugate
 
@@ -46,7 +46,7 @@ theorem refl_mem_unitaryGroup (w : Fin N → ℂ) : refl w ∈ unitaryGroup (Fin
 theorem norm_refl_le_one (w : Fin N → ℂ) : ‖refl w‖ ≤ 1 :=
   norm_le_one_of_mem_unitaryGroup (refl_mem_unitaryGroup w)
 
-/-- ms l.2227-2237, Eqs. (G.3)-(G.4): "the reflection with normal `x - y` maps `x` to `y`" for
+/-- Eqs. (G.4)–(G.5): "the reflection with normal `x - y` maps `x` to `y`" for
 `y = -e^{i arg x₁}‖x‖e₁` (phase one when `x₁ = 0`), and `‖x - y‖² = 2‖x‖² + 2|x₁|‖x‖ ≥ 2‖x‖²`.
 Here `nx = ‖x‖` and `ph` is the unit phase with `x₁ = |x₁| ph`. -/
 theorem refl_maps_pivot (x : Fin N → ℂ) (j : Fin N) {nx : ℝ} (hnx : nx ^ 2 = ∑ i, ‖x i‖ ^ 2)
@@ -121,7 +121,7 @@ theorem refl_maps_pivot (x : Fin N → ℂ) (j : Fin N) {nx : ℝ} (hnx : nx ^ 2
 
 end Exact
 
-/-! ### 2. The total error on the embedded input (Eq. (G.16)) -/
+/-! ### 2. The total error on the embedded input (Eq. (G.21)) -/
 
 section Total
 
@@ -148,7 +148,7 @@ theorem list_prod_embed (J : Matrix X (Fin N) ℂ) (hJ : Jᴴ * J = 1)
       List.prod_singleton]
     rw [Matrix.mul_assoc, refl_embed J hJ, ← Matrix.mul_assoc, ih, Matrix.mul_assoc]
 
-/-- **Eq. (G.16) (`eq:housetotalerror`), corrected**:
+/-- **Eq. (G.21) (`eq:housetotalerror`), corrected**:
 `‖Ũ J - J U‖ ≤ 4 Σ_v e_v + ‖Q_H V₀ - U‖ + e_diag` for the physical circuit
 `Ũ = (∏_i P_i (I - 2|0,0⟩⟨0,0|) P_i†) D̃`, the clean embedding `J`, the clean-workspace preparation
 errors `e_i = ‖P_i|0,0⟩ - J v_i‖` and the clean-input error `e_diag = ‖D̃ J - J V₀‖` of the diagonal
@@ -204,7 +204,7 @@ theorem total_error_of_norm_le_one (J : Matrix X (Fin N) ℂ) (hJ : Jᴴ * J = 1
           ‖C * V₀ - U‖ := by gcongr
     _ = _ := by ring
 
-/-- Eq. (G.16) with the manuscript's unitary `V₀`. -/
+/-- Eq. (G.21) with the manuscript's unitary `V₀`. -/
 theorem total_error_of_unitary (J : Matrix X (Fin N) ℂ) (hJ : Jᴴ * J = 1)
     (P : ℕ → Matrix X X ℂ) (hP : ∀ i, P i ∈ unitaryGroup X ℂ) {e₀ : Matrix X Unit ℂ}
     (he₀ : e₀ᴴ * e₀ = 1) (v : ℕ → Matrix (Fin N) Unit ℂ) (hv : ∀ i, (v i)ᴴ * v i = 1)

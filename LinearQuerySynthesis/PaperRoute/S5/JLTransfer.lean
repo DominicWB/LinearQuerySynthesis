@@ -7,7 +7,7 @@ import LinearQuerySynthesis.PaperRoute.Section6
 /-!
 # Appendix F.2, block I3: the Johnson–Lindenstrauss transfer for the interval estimates
 
-This file derives the probability clause of `interval_columns` (the estimates (F.24) for every
+This file derives the probability clause of `interval_columns` (the estimates (F.25) for every
 node of the tree and every label `(λ, j)` at once, with probability at least `1 - δ`) from the
 cited single-vector tail `RademacherJL` ([jl], Achlioptas 2003, Lemma 5.1), along the paper's
 argument of the manuscript:
@@ -153,7 +153,7 @@ theorem exists_jlTail (hJL : RademacherJL) : ∃ cJ : ℝ, 0 < cJ ∧ JLTail cJ 
 /-- The sign `±1` of a bit (`true ↦ -1`), as in `RademacherJL` and `sketchMat`. -/
 def sgn (β : Bool) : ℝ := if β then -1 else 1
 
-/-- The failure of (F.24) for one real vector `x` (unnormalised) and one `t`-row sign matrix `g`:
+/-- The failure of (F.25) for one real vector `x` (unnormalised) and one `t`-row sign matrix `g`:
 `ζ‖x‖² < |t⁻¹‖gx‖² - ‖x‖²|`. -/
 def jlBad {α : Type*} [Fintype α] (t : ℕ) (ζ : ℝ) (x : α → ℝ) (g : Fin t → α → Bool) : Prop :=
   ζ * ∑ a, x a ^ 2 < |(t : ℝ)⁻¹ * ∑ r, (∑ a, sgn (g r a) * x a) ^ 2 - ∑ a, x a ^ 2|
@@ -310,7 +310,7 @@ theorem tree_prob_core {cJ : ℝ} (hJ : JLTail cJ) (m t : ℕ) {Λ : Type*} [Fin
     _ = unifProb (Sketch m t) (fun G => ¬ ∃ p ∈ S, bad p G) := (unifProb_not _).symm
     _ ≤ _ := unifProb_mono hgood
 
-/-! ### The vector `P_I F(Z) e_j` of (F.24) -/
+/-! ### The vector `P_I F(Z) e_j` of (F.25) -/
 
 variable {k s : ℕ}
 
@@ -320,7 +320,7 @@ theorem feedback_eq_add_internalVec (V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin
     feedback V Z = blkA V + blkB V * internalVec V Z := by
   simp only [feedback, internalVec, Matrix.mul_assoc]
 
-/-- **The left side of (F.24) is a sketch of `P_I F(Z) e_j`** ("Since the desired
+/-- **The left side of (F.25) is a sketch of `P_I F(Z) e_j`** ("Since the desired
 interval vector is `P_I(A_{:,j} + Bw)`"): the estimate obtained from the two stored arrays is
 `t⁻¹‖G_I P_I F(Z) e_j‖²`, for the MSB-first padded column. -/
 theorem intervalEst_eq {m t : ℕ} (G : Sketch m t) (V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ)
@@ -334,7 +334,7 @@ theorem intervalEst_eq {m t : ℕ} (G : Sketch m t) (V : Matrix (Fin k ⊕ Fin s
   rw [← Matrix.add_apply, Matrix.mul_assoc (sketchMat G I * padRowsMSB m k), ← Matrix.mul_add,
     ← feedback_eq_add_internalVec, Matrix.mul_assoc, Matrix.mul_apply]
 
-/-- The right side of (F.24) is `‖P_I F(Z) e_j‖²` (`p_i = |f_i|²`). -/
+/-- The right side of (F.25) is `‖P_I F(Z) e_j‖²` (`p_i = |f_i|²`). -/
 theorem intervalMass_leafProb (m : ℕ) (V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ)
     (Z : Matrix (Fin s) (Fin s) ℂ) (j : Fin k) (I : treeNodes m) :
     intervalMass (leafProb m V Z j) I = ∑ a ∈ I.1, ‖(padRowsMSB m k * feedback V Z) a j‖ ^ 2 :=
@@ -462,7 +462,7 @@ theorem union_count_le {cJ : ℝ} (hcJ : 0 < cJ) (k b : ℕ) (hk : 1 ≤ k) {δ 
 
 /-! ### The probability clause of `interval_columns` -/
 
-/-- **The estimates (F.24) hold for all tree nodes and all labels simultaneously with probability
+/-- **The estimates (F.25) hold for all tree nodes and all labels simultaneously with probability
 at least `1 - δ`**, for an arbitrary family of matrices `Z_λ`: relative to the
 cited [jl] (`RademacherJL`) there is `c₁ > 0` (namely `4 / c_J`) such that for all sizes and every
 `t ≥ c₁ B_λ / ζ²`, the uniform sign matrices `G_I` satisfy

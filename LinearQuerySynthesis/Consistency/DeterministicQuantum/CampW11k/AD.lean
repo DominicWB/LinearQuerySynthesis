@@ -264,7 +264,7 @@ theorem oracleCircD_eval {T C : Slot}
   oracleCircD_eval_at hT hC hA hA hA a
 
 
-/-! ### Sizes: Eq. (A.9) and Eq. (H.26) -/
+/-! ### Sizes: Eq. (A.9) and Eq. (H.33) -/
 
 /-- `L + 1 ≤ 97 (N + p)`: `L = ⌊(p + 10 + ⌈log₂(J+1)⌉)/2⌋`, `⌈log₂(J+1)⌉ ≤ J + 1`, `J ≤ 180 n`, `n < N`. -/
 theorem L_succ_le (n p : ℕ) : Prm.L n p + 1 ≤ 97 * (2 ^ n + p) := by
@@ -274,7 +274,7 @@ theorem L_succ_le (n p : ℕ) : Prm.L n p + 1 ≤ 97 * (2 ^ n + p) := by
   show (p + 10 + Prm.cJ n) / 2 + 1 ≤ 97 * (2 ^ n + p)
   omega
 
-/-- **The first two terms of Eq. (H.26) are within `98 S_A2`** (the converse of `SA2_le_H26`):
+/-- **The first two terms of Eq. (H.33) are within `98 S_A2`** (the converse of `SA2_le_H26`):
 `N³ b² ≤ S_A2 = N² (N + p) b²` and `N² (L + 1) b² ≤ 97 S_A2` (`L_succ_le`). -/
 theorem H26_le_SA2 (n p : ℕ) :
     (2 ^ n) ^ 3 * (n + p + 1) ^ 2 + (2 ^ n) ^ 2 * (Prm.L n p + 1) * (n + p + 1) ^ 2 ≤ 98 * IBC.SA2 n p := by
@@ -293,7 +293,7 @@ theorem H26_le_SA2 (n p : ℕ) :
   omega
 
 /--
- **Eq. (A.9)** (`oracle_synthesis_10-12-26.tex:875-878`) for `oracleCircD`, for any
+ **Eq. (A.9)** (Theorem A.2) for `oracleCircD`, for any
 terminal and column slots in table form, for every input (as `oracleCircB_table`; the row stage by
 `circRD_H26`).
 -/

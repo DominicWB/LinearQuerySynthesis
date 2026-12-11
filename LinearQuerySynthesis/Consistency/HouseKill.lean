@@ -14,7 +14,7 @@ open Matrix
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
-/-- **Eq. (G.5) (`eq:houseerror`) over the whole product**: the product of the implemented
+/-- **Eq. (G.7) (`eq:houseerror`) over the whole product**: the product of the implemented
 reflections `P_i (I - 2|0,0⟩⟨0,0|) P_i†` is within `4 Σ_i e_i` of the product of the exact
 reflections about the unit vectors `w_i`, where `e_i = ‖P_i|0,0⟩ - w_i‖`.  An operator-norm bound on
 the whole physical space, so the work register can be reused. -/
@@ -41,7 +41,7 @@ theorem reflection_product_error (P : ℕ → Matrix X X ℂ) (hP : ∀ i, P i �
   rw [hA' i]
   exact reflection_perturbation (hp i) (hw i)
 
-/-- **Eq. (G.14) (`eq:housediagonalerror`)**: if `Q` and `U` are unitary, `R` is upper triangular
+/-- **Eq. (G.20) (`eq:housediagonalerror`)**: if `Q` and `U` are unitary, `R` is upper triangular
 and `‖QR - U‖ ≤ δ ≤ 1/5`, then for the diagonal unitary `V₀ = diag(R_ii/|R_ii|)`,
 `‖Q V₀ - U‖ ≤ √2 N (2δ + δ²) + δ`. -/
 theorem triangular_remainder_error {N : ℕ} {Q R U : Matrix (Fin N) (Fin N) ℂ}

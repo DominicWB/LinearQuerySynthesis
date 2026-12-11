@@ -127,8 +127,8 @@ theorem hh_numbers (n p : ℕ) (hp : 1 ≤ p) :
   · calc (1 / 2 : ℝ) ^ p ≤ (1 / 2) ^ 1 := pow_le_pow_of_le_one (by norm_num) (by norm_num) hp
       _ = 1 / 2 := by norm_num
 
-/-- **The error clause of Proposition G.1 from the guarantee of the fixed-point QR** (ms
-l.2343-2353, Eq. (G.16)): if the stored triangular factor `R` is upper triangular, every stored
+/-- **The error clause of Proposition G.1 from the guarantee of the fixed-point QR**
+(Eq. (G.21)): if the stored triangular factor `R` is upper triangular, every stored
 vector is nonzero, and `‖Q_H R - U‖ ≤ K·2^{-e}` with `K ≤ 12` (the QR analysis gives `K = 2`:
 `δ + c_QR N² 2^{-t}` with `δ, c_QR N² 2^{-t} ≤ 2^{-e}`), then the circuit is within `ε` of `U` on
 the clean workspace. The slack in `K` keeps the clause valid for any `c_QR ≤ 11·2^{10}` at the same
@@ -232,7 +232,7 @@ theorem householder_error_of_qr (n p : ℕ) (hp : 1 ≤ p) (U : Matrix (Fin (2 ^
   have hErr := hhCirc_error (2 ^ n) (hhE n p) (hhVecs n p Uin) (hhPhases n p Uin) v hv hy
     (fun x => R x x / (‖R x x‖ : ℂ)) hφ
   rw [hPv] at hErr
-  -- the total (Eq. (G.16))
+  -- the total (Eq. (G.21))
   have hEmb : (hhEmb (2 ^ n) (hhE n p))ᴴ * hhEmb (2 ^ n) (hhE n p) = 1 := by
     exact basisEmb_isometry fun x x' h =>
       congrArg (fun r : HReg (2 ^ n) (hhE n p) => r.2.1.1) (cleanPt_injective h)

@@ -1,7 +1,7 @@
 /-
 Template: `Refined/SelRange.lean` (`SelC.selV_le`): the same bound chain (inputs, `R r†`, `r R`,
 `l`, `q`, pairs, numerators, quotients) plus the H.2 additions `G_{j+1}`, `z = G_{j+1} R̃ r†`,
-`t̃ = Re p̃ z` and the two tests of Eq. (H.9). The bounds on `R̃ r†`, `r R̃`, `l̃`, `q̃` and the pairs
+`t̃ = Re p̃ z` and the two tests of Eq. (H.13). The bounds on `R̃ r†`, `r R̃`, `l̃`, `q̃` and the pairs
 are proved once for arbitrary numerator functions (section `Abs`) and instantiated at the scan.
 Helpers live in the namespace `LFC.P4R`.
 -/

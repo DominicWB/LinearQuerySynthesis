@@ -3,11 +3,11 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D4.Statements
 import LinearQuerySynthesis.Consistency.Generation.CampD10.Statements
 
 /-!
-# The row stage `WireRD.circRD`, the circuit `WireD.oracleCircD`, Eq. (H.26)
+# The row stage `WireRD.circRD`, the circuit `WireD.oracleCircD`, Eq. (H.33)
 
-`oracle_synthesis_10-12-26.tex:2638-2680` (subsec:cubic-bits). The row stage with the bit-level decoder
+the cubic compiler cost analysis in Appendix H (subsec:cubic-bits). The row stage with the bit-level decoder
 `DecC.DPar.LevD` (`CampD11.Statements`), the generic four-slot assembly `oracleCircG` (`oracleCircB` is an instance, `rfl`), `oracleCircD` with the new row slot, its value (`= oracleCircB`'s),
-its table (A.9), Eq. (H.26) term by term, and Theorem A.2's classical clauses.
+its table (A.9), Eq. (H.33) term by term, and Theorem A.2's classical clauses.
 -/
 
 set_option autoImplicit false

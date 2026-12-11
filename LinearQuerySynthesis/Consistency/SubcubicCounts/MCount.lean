@@ -122,7 +122,7 @@ the bound of `front_count` (`FrontBound`), the randomised oracle file of every l
 formed, has at most `envelope K c γ n p r` gates, and evaluating the written file at any address
 returns the oracle bit `PhysicalBank.oracle` of `JointOutputSchedule.event` at a cost of at most
 `envelope K c γ n p r`; `K, c` depend on `γ`, the formula and `C₀` only.
-`oracle_synthesis_10-12-26.tex:2735-2740`.
+Theorem J.1, Eq. (J.1).
 -/
 theorem count_eval_of {γ : ℝ} (hγ : -1/4 ≤ γ) {x : ℝ} (f : Fixed x) (cf S : ℕ)
     (hF : FrontBound γ f cf S) : ∀ C₀ : ℕ, ∃ (K : ℝ) (c : ℕ),
@@ -236,7 +236,7 @@ theorem count_eval (rank : RationalNineQuarters) (γ : ℝ) (hγ : 0<γ) :
   exact ⟨f,cf,S,wk,count_eval_of (by linarith) f cf S hF⟩
 
 /-- **Gate-count bound (`G ≤ envelope`)**: well-formedness and gate count from `count_eval`.
-`oracle_synthesis_10-12-26.tex:2735-2740`: "its gate count ... at most C_γ N^{9/4+γ}(1+n+p+r_δ)^{c_γ}
+Theorem J.1, Eq. (J.1): "its gate count ... at most C_γ N^{9/4+γ}(1+n+p+r_δ)^{c_γ}
 ... worst-case bounds over the compiler's random bits". -/
 theorem gate_count (rank : RationalNineQuarters) (γ : ℝ) (hγ : 0<γ) :
     ∃ (f : Fixed (9/4+γ)) (cf S : ℕ), SameFormula.Works f ∧ ∀ C₀ : ℕ, ∃ (K : ℝ) (c : ℕ),
@@ -257,7 +257,7 @@ theorem gate_count (rank : RationalNineQuarters) (γ : ℝ) (hγ : 0<γ) :
 
 /-- **One-bit evaluation cost (`≤ envelope`)**: evaluation correctness and cost bound from `count_eval`
 on `(encoded C es X (bodies R) (terminal R)).val` (matching `G6.classical_claim_machine`).
-`oracle_synthesis_10-12-26.tex:2735-2740`: "the time to evaluate the explicit list at one input
+Theorem J.1, Eq. (J.1): "the time to evaluate the explicit list at one input
 ... at most C_γ N^{9/4+γ}(1+n+p+r_δ)^{c_γ}". -/
 theorem eval_cost (rank : RationalNineQuarters) (γ : ℝ) (hγ : 0<γ) :
     ∃ (f : Fixed (9/4+γ)) (cf S : ℕ), SameFormula.Works f ∧ ∀ C₀ : ℕ, ∃ (K : ℝ) (c : ℕ),

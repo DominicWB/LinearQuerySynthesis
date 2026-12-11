@@ -17,11 +17,11 @@ open SLC YC
 
 variable (D : DPar)
 
-/-!  ### The counts: `oracle_synthesis_10-12-26.tex:2659` -/
+/-!  ### The counts: Appendix H.5, “Decoding at the requested depth” -/
 
 
 /--
- **The per-decoder count of `oracle_synthesis_10-12-26.tex:2659`** ("For the single
+ **The per-decoder count of Appendix H.5, “Decoding at the requested depth”** ("For the single
 decoder the cost is $\mathcal{O}(N^2 L m^2+L m^3)$"): at most `K₁ (s+1)²(L+1)(m+1)² + K₂ (L+1)(m+1)³`
 gates, for every word length `W` (no `W` in the count) and all label tables. The term `s² L m²` collects
 the eliminations (`∑_j t_j³` field products, `t_j ≤ min(s, L/2^j)`, `∑_j t_j < 2L`), the normalised rows

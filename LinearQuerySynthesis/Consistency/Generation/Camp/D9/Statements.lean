@@ -6,10 +6,10 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.ColBlkA
 /-!
 # Frozen interfaces of the amplitude-coefficient route inside assembly
 
-Manuscript H.4 (`oracle_synthesis_10-12-26.tex:2588`: "Instead of an angle, store signed dyadics
+Appendix H.4 ("Instead of an angle, store signed dyadics
 $\widehat c_{\rm rot},\widehat s_{\rm rot}$ with $b_{\rm rot}$ fractional bits, errors at most $2^{-b_{\rm rot}}$ […] for the phase of a nonzero dyadic amplitude
-they are its real and imaginary parts divided by its modulus"; l.2675; l.679: "We use a fixed default
-phase when $a_x=0$"): the coefficient words of a record carry the phase coefficients of its amplitude
+they are its real and imaginary parts divided by its modulus"; see also Appendix H.5 and the default
+phase $\theta_x=0$ for $a_x=0$ in Section 5.2): the coefficient words of a record carry the phase coefficients of its amplitude
 (`Coeffs.phaseCoeffs`); no binary angle, no angle bisection. The package's oracle
 (`OW.oracleBitWire`) carries a residue `angleIdx` (an exact bisection, word length `Θ(b_B · prec)`),
 which makes Eq. (A.9) fail for `WireM.oracleCircW` already from its terminal stage (`WireM.oracleCircW_not_table_one`, via `WireT.circT_length_ge`).
@@ -94,7 +94,7 @@ variable (J L nR K₁ KW : ℕ) {Q B : ℕ} [NeZero Q] [NeZero B]
   (s : ℕ → ℕ) (RR : (s k : ℕ) → BGrid L nR × (Fin (L + 1) × Fin k) → Recs (TgR L s (Fin k)))
 
 /-- **The level specification with the amplitude-coefficient words** (`LevelSpecX`, the circuit of
-Appendix H.4, subsec:binary-gates, `oracle_synthesis_10-12-26.tex:2583-2675`): the words `wd o am` are those of
+Appendix H.4 with coefficient data from Appendix H.5): the words `wd o am` are those of
 `OWA.wordWA` for the evaluator output `o` and its amplitude companion `am`, and the compressed block
 is within `α` of `U` whenever `good U o am`. -/
 def LevelSpecXA (i d : ℕ) (α : ℝ)

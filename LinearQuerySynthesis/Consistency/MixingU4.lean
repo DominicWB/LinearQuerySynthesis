@@ -6,7 +6,7 @@ import Mathlib.Topology.Algebra.Star.Unitary
 /-! # Theorem J.1: the Haar twirl absorbs unitary conjugations; the Haar measure exists -/
 
 /-!
-Proves `haar_absorbs` and `haar_exists` in this module (`oracle_synthesis_10-12-26.tex:2891`,
+Proves `haar_absorbs` and `haar_exists` in this module (Appendix J.2, following Eq. (J.29),
 "every further step composes the channel difference with a mixture of unitary conjugations, which fixes the Haar twirl and cannot increase the diamond norm", together with existence of a
 right-invariant Haar probability measure on `U(2^a)`).
 -/
@@ -20,7 +20,7 @@ open Matrix MeasureTheory Channels TwirlChannel TwirlTrace
 local instance (d : ℕ) : MeasurableSpace (HaarMatrix.GroupM d) := borel _
 local instance (d : ℕ) : BorelSpace (HaarMatrix.GroupM d) := ⟨rfl⟩
 
-/-- **Right-invariance absorption (`haar_absorbs`).** `oracle_synthesis_10-12-26.tex:2891`:
+/-- **Right-invariance absorption (`haar_absorbs`).** Appendix J.2, following Eq. (J.29):
 "every further step composes the channel difference with a mixture of unitary conjugations, which fixes
 the Haar twirl and cannot increase the diamond norm": right invariance of `μ` gives `Δ_Haar ∘ ad_{V^{⊗t}} = Δ_Haar` for every unitary `V`. -/
 theorem haar_absorbs (q t : ℕ) (μ : Measure (HaarMatrix.GroupM q)) [IsProbabilityMeasure μ]

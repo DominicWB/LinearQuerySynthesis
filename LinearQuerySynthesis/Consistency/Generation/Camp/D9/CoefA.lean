@@ -4,8 +4,8 @@ import LinearQuerySynthesis.Refined.IvBin
 # Amplitude-coefficient record words and their preparation family
 
 The manuscript takes the phase coefficients of a record from its amplitude
-(`oracle_synthesis_10-12-26.tex:2588`: "for the phase of a nonzero dyadic amplitude they are its real
-and imaginary parts divided by its modulus"; l.2675: "For a nonzero dyadic amplitude, dividing its
+(Appendix H.4: "for the phase of a nonzero dyadic amplitude they are its real
+and imaginary parts divided by its modulus"; Appendix H.5, “Roots of unity and state preparation data”: "For a nonzero dyadic amplitude, dividing its
 real and imaginary parts by its modulus gives the two coefficients of its phase; a zero entry
 receives the fixed default."). The package keeps the residue `k` and stores `cos`, `-sin` of
 `2πk/B` (`CoefR.phCN`, `CoefRec.lean:142`), which forces the angle blocks of the classical circuit.
@@ -20,7 +20,7 @@ Main declarations:
 * `PrepFamXA`: `PrepX.PrepFamX` with the word read from a record AND an amplitude, and the phase
   condition against `uA z`;
 * **`phW_phA`**: the phase gate on the amplitude coefficients is within
-  `8·2^{-r}` of `uA z` on clean inputs (`oracle_synthesis_10-12-26.tex:2600`, error `8δ`);
+  `8·2^{-r}` of `uA z` on clean inputs (Appendix H.4, after Eq. (H.28), error `8δ`);
 * `famXA` (proved), `famXA_err` (proved): the family on the words `cwA`, errors `24·2^{-r}`, `8·2^{-r}`;
 * `AmpOK`, `famΦ_bin` (proved): with records whose residues are within `θ` of the amplitude
   phases, the phase gates are within `8·2^{-r} + θ` of `e^{2πik/B}`.
@@ -43,7 +43,7 @@ open Matrix IvC Exec
 /-- The integer numerators of a Gaussian rational on the common denominator `den re · den im`. -/
 def numXY (z : QC) : ℤ × ℤ := (z.re.num * z.im.den, z.im.num * z.re.den)
 
-/-- **The phase coefficients of an amplitude** (H.4, l.2588/2675): `Coeffs.phaseCoeffs` of the
+/-- **The phase coefficients of an amplitude** (Appendices H.4 and H.5): `Coeffs.phaseCoeffs` of the
 numerators `(X, -Y)`, i.e. the numerators of `X/|z|` and `-Y/|z|` at scale `2^r` (the cosine and the
 minus sine, as `CoefR.phCN`, `CoefR.phSN`); the default `(2^r, 0)` at `z = 0`. -/
 def phA (r : ℕ) (z : QC) : ℤ × ℤ := Coeffs.phaseCoeffs r (numXY z).1 (-(numXY z).2)
@@ -107,7 +107,7 @@ theorem phA_natAbs_le (r : ℕ) (z : QC) : (phA r z).1.natAbs ≤ 2 ^ r ∧ (phA
   · obtain ⟨-, -, h3, h4⟩ := Coeffs.phaseCoeffs_spec r (numXY_ne z hz)
     exact ⟨h3, h4⟩
 
-/-- **The phase gate on the amplitude coefficients** (`oracle_synthesis_10-12-26.tex:2600`: the
+/-- **The phase gate on the amplitude coefficients** (Appendix H.4, after Eq. (H.28): the
 gadget is within `8δ ≤ 8·2^{-r}` of the phase): on a clean flag register it is within `8·2^{-r}` of
 `z/|z|` (and `1` at `z = 0`). -/
 theorem phW_phA {Q : ℕ} (r : ℕ) (z : QC) (v : Fin Q) :

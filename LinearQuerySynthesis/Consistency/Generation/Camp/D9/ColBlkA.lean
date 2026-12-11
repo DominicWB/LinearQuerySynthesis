@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.WireColR
 
 `ClA.ColA`: the prefix of `ClC.CPar.Col` (the selection of the two column words: label code, left
 ends, lengths, the selected entry `star g̃ = (X, Y)` at `sP o 4`, `sP o 5` and `sP o 10`, `sP o 11`,
-flags), then two `CfA.CoefA` blocks on the selected entries (H.4, `oracle_synthesis_10-12-26.tex:2675`),
+flags), then two `CfA.CoefA` blocks on the selected entries (Appendices H.4 and H.5),
 then the parities of the two words of `Bin.OWA.oracleBitWireA`. The angle blocks `AngC.Ang`
 (`ColCirc.lean:311-312`), the record words, the gate blocks and the residue words `ClW.kE` of
 `ClW.ColW` are not part of the block.

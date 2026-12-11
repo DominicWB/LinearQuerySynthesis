@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Consistency.AddressBuffer
 
 `checks/Endpoints.lean` reports `Elem.thm11_elementary_bit_block`, which takes rotation words as a
 hypothesis (`WordsOK wd η`, with a length bound). The manuscript obtains the words from the cited
-synthesis (`oracle_synthesis_10-12-26.tex` l.1720).
+synthesis (Appendix E.5, single-qubit rotation synthesis).
 
 * The command `#no_words_ok` (in `checks/ConsistencyEndpoints.lean`) checks,
   on the elaborated statements, that the existing `_rz` endpoints

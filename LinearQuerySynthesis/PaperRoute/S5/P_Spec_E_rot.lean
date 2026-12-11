@@ -301,8 +301,8 @@ end Error
 end ERot
 
 open ERot in
-/-- **Block E (rotation)**, 650 and 606: the relabelled rotation circuit is within `ξ`
-of the block rotation on the data states. The error operator is block diagonal over the wires
+/-- **Block E (rotation)**, the flag rotation of Eq. (F.18) on the labelled inputs of Eq. (F.1):
+the relabelled rotation circuit is within `ξ` of the block rotation on the data states. The error operator is block diagonal over the wires
 off the rotation wires (which carry `λ`, `j`, `a` and the data), with the error of the rotation
 circuit at the value word of each block (`rotT_mul_JW_apply`, `JW_mul_rotBlock_apply`), so its
 norm is at most that of `rot.eval * rotIn - rotOut` (`norm_le_of_blocks`). The two flag values

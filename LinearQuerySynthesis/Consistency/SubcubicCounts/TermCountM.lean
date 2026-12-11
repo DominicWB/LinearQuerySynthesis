@@ -233,7 +233,7 @@ theorem terminal_count_of (T : ∀ {C₀ n p : ℕ}, Recipe (final C₀ n p) →
 
 /--
  **COUNT-TERM.** The terminal circuit has polynomially many gates.
-`oracle_synthesis_10-12-26.tex:2934`: "Terminal dimension is bounded by an absolute constant."
+Appendix J.3, “Full cost and coherent execution”: "Terminal dimension is bounded by an absolute constant."
 -/
 theorem terminal_count {x : ℝ} (f : Fixed x) (cf S C₀ : ℕ) : ∃ (K : ℝ) (c : ℕ),
     ∀ (n p r : ℕ) (X : ArrayAt (final C₀ n p) (final C₀ n p).J) (tape : Pipeline.SeedPrefix),

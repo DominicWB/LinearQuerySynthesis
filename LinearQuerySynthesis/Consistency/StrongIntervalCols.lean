@@ -24,7 +24,7 @@ section Computed
 
 variable {k s b t : ℕ}
 
-/-- **ms l.2188, the table from computed masses, for every `k` and every `ζ`** (`interval_columns_computed`
+/-- **The table from computed masses (Appendix F.2, after Eq. (F.33)), for every `k` and every `ζ`** (`interval_columns_computed`
 without `1 ≤ k` and without `0 < ζ`). -/
 theorem interval_columns_computed_strong  (V : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ)
     (r : ℝ) (z : (Fin b → Bool) → Fin s → ℂ)

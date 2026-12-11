@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Consistency.CircuitWidthO
 import LinearQuerySynthesis.Consistency.BitCircInputs
 import LinearQuerySynthesis.Consistency.WireEvaluation
 import LinearQuerySynthesis.Consistency.TableOneForms
-import LinearQuerySynthesis.Consistency.QubitsH25
+import LinearQuerySynthesis.Consistency.RefinedQubitCount
 import LinearQuerySynthesis.Consistency.ClosedMixing
 import LinearQuerySynthesis.Consistency.IntervalPrepConclusion
 import LinearQuerySynthesis.Consistency.IntervalPrepExactGates
@@ -22,7 +22,7 @@ import LinearQuerySynthesis.Consistency.InputPromise
 import LinearQuerySynthesis.Consistency.DenseWireBound
 import LinearQuerySynthesis.Consistency.DenseGenerator
 import LinearQuerySynthesis.Consistency.ScanGates
-import LinearQuerySynthesis.Consistency.PrecisionH23
+import LinearQuerySynthesis.Consistency.CoefficientPrecision
 import LinearQuerySynthesis.Consistency.ReferenceTwice
 import LinearQuerySynthesis.Consistency.AddressWires
 import LinearQuerySynthesis.Consistency.EmissionBound

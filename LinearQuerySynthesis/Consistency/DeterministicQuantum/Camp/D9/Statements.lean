@@ -23,10 +23,10 @@ import LinearQuerySynthesis.Consistency.Generation.CampW9i.TermGlueA
 /-!
 # Frozen interfaces of the amplitude-coefficient route inside assembly
 
-Manuscript H.4 (`oracle_synthesis_10-12-26.tex:2588`: "Instead of an angle, store signed dyadics
+Appendix H.4 ("Instead of an angle, store signed dyadics
 $\widehat c_{\rm rot},\widehat s_{\rm rot}$ with $b_{\rm rot}$ fractional bits, errors at most $2^{-b_{\rm rot}}$ […] for the phase of a nonzero dyadic amplitude
-they are its real and imaginary parts divided by its modulus"; l.2675; l.679: "We use a fixed default
-phase when $a_x=0$"): the coefficient words of a record carry the phase coefficients of its amplitude
+they are its real and imaginary parts divided by its modulus"; see also Appendix H.5 and the default
+phase $\theta_x=0$ for $a_x=0$ in Section 5.2): the coefficient words of a record carry the phase coefficients of its amplitude
 (`Coeffs.phaseCoeffs`); no binary angle, no angle bisection. The package's oracle
 (`OW.oracleBitWire`) carries a residue `angleIdx` (an exact bisection, word length `Θ(b_B · prec)`),
 which makes Eq. (A.9) fail for `WireM.oracleCircW` already from its terminal stage (`WireM.oracleCircW_not_table_one`, via `WireT.circT_length_ge`).
@@ -70,7 +70,7 @@ theorem termSlotA_size_le (n p : ℕ) :
 /-- **Polynomial terminal-stage size (`termSlotA_size`)**:
 `O((n + p + 1)^3)` gates at `r = rCh n p` for every `n` (both `WTA` and the number of products
 are linear in `n + p`, with `d₀ ≤ 255`). Eq. (A.9)'s table form
-(`oracle_synthesis_10-12-26.tex:875-878`, "$S=\mathcal{O}(N^2[N+\log(1/\eps)]\log^2(N/\eps))$") follows
+("$S=\mathcal{O}(N^2[N+\log(1/\eps)]\log^2(N/\eps))$") follows
 (`termSlotA_table`). -/
 theorem termSlotA_size :
     ∃ K : ℕ, ∀ n p : ℕ, (termSlotA n p (RS.rCh n p)).circ.length ≤ K * (n + p + 1) ^ 3 := by
@@ -83,8 +83,7 @@ theorem termSlotA_table :
   exact ⟨K, fun n p _ => (hK n p).trans (Nat.mul_le_mul_left K (cube_le_SA2 n p))⟩
 
 /--
- **Eq. (A.9) for the column slot**
-(`oracle_synthesis_10-12-26.tex:875-878`): `WWA` is linear in `n + p`, the program has
+ **Eq. (A.9) for the column slot**: `WWA` is linear in `n + p`, the program has
 `O(2^{2n}(2^n + p))` products.
 -/
 theorem colSlotA_table :
@@ -119,7 +118,7 @@ theorem slotsA_bit {Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p
 
 /--
  **Theorem A.2's classical clauses for assembly with the slots**
-(`oracle_synthesis_10-12-26.tex:875-880`) at the queried bit `oracleBitWireA`. PROVED from the target interfaces above and `classicalA2F_oracleCircB`, at the operator tolerance `AddrP.AdmW`.
+at the queried bit `oracleBitWireA`. PROVED from the target interfaces above and `classicalA2F_oracleCircB`, at the operator tolerance `AddrP.AdmW`.
 -/
 theorem classicalA2F_oracleCircBA :
     BitEval.ClassicalA2F (fun n p => AddrP.AdmW n p)

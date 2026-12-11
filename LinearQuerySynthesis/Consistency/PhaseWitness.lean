@@ -3,7 +3,7 @@ import LinearQuerySynthesis.PaperRoute.Theorem61
 /-! # Theorem F.1: a term of `Sec6.PhaseCircuits`, and the labelled-column endpoint instantiated with it -/
 
 /-!
-Manuscript, `oracle_synthesis_10-12-26.tex` l.1962 (Theorem F.1): "each phase is computable with a
+Theorem F.1 (Appendix F.1): "each phase is computable with a
 reversible circuit of size polynomial in `b_λ`, `log d` and the number of precision bits".
 The docstring of `Sec6.PhaseCircuits` names a witness of this premise for a uniform family
 (`z = 1`, `circ P i` the single gate `X` on bit `P` of the real word); no declaration built it.

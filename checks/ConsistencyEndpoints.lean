@@ -60,7 +60,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.sharp_channel_table
 
--- LinearQuerySynthesis/Consistency/QubitsH25.lean: Eq. (H.32): the qubit count with an additive coefficient precision
+-- LinearQuerySynthesis/Consistency/RefinedQubitCount.lean: Eq. (H.32): the qubit count with an additive coefficient precision
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.qubitsW_H25
 #lqs_detail
@@ -200,7 +200,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.SelC.onePass_scan_gates
 
--- LinearQuerySynthesis/Consistency/PrecisionH23.lean: Eq. (H.30): the arithmetic of the coefficient precision
+-- LinearQuerySynthesis/Consistency/CoefficientPrecision.lean: Eq. (H.30): the arithmetic of the coefficient precision
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.err_twice_le
 #lqs_detail

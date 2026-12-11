@@ -25,7 +25,7 @@ def tapeBank (C₀ n p : ℕ) (X : ArrayAt (final C₀ n p) (final C₀ n p).J)
   SampledCodeBank.fill (PhysicalBank.setup (final C₀ n p) (walk C₀ n p) (ScheduledBank.seedBits C₀ n) X) tape
 
 /-- A legal tape: every stored row draws exactly the public number of candidates
-(`oracle_synthesis_10-12-26.tex:2914`, `R_list`; `RecursiveSchedule.Legal` constrains only rows
+(Eq. (J.32), `R_list`; `RecursiveSchedule.Legal` constrains only rows
 present in `tape`, so `H.ds.length` is tape-dependent). -/
 def LegalTape (C₀ n p r : ℕ) (tape : Pipeline.SeedPrefix) : Prop :=
   RecursiveSchedule.Legal (List.range (2^ScheduledBank.seedBits C₀ n)) (RecursiveTape.candidates C₀ n p r) tape

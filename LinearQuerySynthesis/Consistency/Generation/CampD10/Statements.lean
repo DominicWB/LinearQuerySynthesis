@@ -4,11 +4,11 @@ import LinearQuerySynthesis.Consistency.PromiseAddrLeafW
 /-!
 # The decoder of the Theorem A.2 evaluator at bit level, and the restated targets
 
-* l.875-878, Eq. (A.9) `eq:refined-table-size`: "A deterministic classical compiler constructs a single
+* Eq. (A.9): "A deterministic classical compiler constructs a single
  bounded-fan-in Boolean evaluator of size $S=\mathcal{O}\!\left(N^2[N+\log(1/\eps)]\log^2(N/\eps)\right)$."
-* l.880: "In the indexed bit-cost model, evaluating its explicit gate list at one input takes
+* Theorem A.2, after Eq. (A.9): "In the indexed bit-cost model, evaluating its explicit gate list at one input takes
  $\mathcal{O}(Sv)$ bit operations and generating the list takes $\mathcal{O}(Sv^2)$..."
-* l.2656-2659 ("Decoding at the requested depth"): "Gaussian elimination can be unrolled with fixed pivot
+* Appendix H.5, “Decoding at the requested depth”: "Gaussian elimination can be unrolled with fixed pivot
  scans and masked row interchanges; this takes $\mathcal{O}(t^3)$ field operations, with at most
  $\mathcal{O}(t)$ field inversions. Evaluating the polynomial at every label costs $\mathcal{O}(s t)$
  field operations." and "a field product costs $\mathcal{O}(m^2)$ Boolean gates".
@@ -255,7 +255,7 @@ def Slot.SpecA (S : Slot) (n p r : ℕ) (Ad : Matrix (Fin (2 ^ n)) (Fin (2 ^ n))
         Below (S.nIn * S.W + S.circ.length) S.out
 
 /-- **Slot interface `Slot.SpecW`**: at the operator tolerance `AddrP.AdmW`, which contains the
-manuscript's promise `τ` (`oracle_synthesis_10-12-26.tex`, sec:inputprecision; `Prm.tauMs_le_tolW`). -/
+manuscript's promise `τ` (Appendix E.6.3; `Prm.tauMs_le_tolW`). -/
 abbrev Slot.SpecW (S : Slot) (n p r : ℕ)
     (v : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → (Fin (OW.width n p r) → ZMod 2) → ℤ) :
     Prop :=

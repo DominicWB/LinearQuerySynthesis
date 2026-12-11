@@ -631,7 +631,7 @@ theorem dotLocalC_cost_le {N : ℕ} (hN : 1 ≤ N) (u v : Fin N → QC) :
       _ = 2 * N * cN N N := by simp; ring
   unfold dotC; dsimp only; omega
 
-/-- **The counted norm `ν`** (l.2257): builds the list of `N` rounded squared moduli in one counted
+/-- **The counted norm `ν`** (Appendix G.1, norm calculation preceding Eq. (G.8)): builds the list of `N` rounded squared moduli in one counted
 traversal (`listBuildC`), binds `sumQC` once, and takes the rounded square root `sqrtGC`. -/
 def hhNuC (t : ℕ) (x : Fin N → QC) : Cnt ℚ :=
   let entries := listBuildC N fun i =>
@@ -735,7 +735,7 @@ def preCost (t : ℕ) (st : QRState N) (j : Fin N) : ℕ :=
     ∑ i, (normSqC (vC t st j i)).cost + (vvC t st j).cost + cQ (vvC t st j).val 0 +
     2 * N * cIdx N
 
-/-- **The counted elimination step** (l.2257-2277): materializes the pivot column `xArr`, the
+/-- **The counted elimination step** (Appendix G.1, “The fixed-point QR update”, Eqs. (G.8)–(G.12)): materializes the pivot column `xArr`, the
 stored Householder vector `vArr`, its squared-norm list `vNsq`, the conjugated pivot vector
 `vStarArr`, and every updated matrix column `colData` and Householder column `newVArr` using the
 single-pass counted builders `vecBuildC`, `listBuildC`, and `dotLocalC` (charging every loop

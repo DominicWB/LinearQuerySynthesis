@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Consistency.DeterministicQuantum.CampW11b.GadField
 
 Proves the Boolean gate-count bound for `fmulL` and algebraic correctness of the schoolbook `GF(2^m)` gadgets:
 
-* `YC.fmulL_length` (at most `4 m²` gates; `oracle_synthesis_10-12-26.tex:2659`, "a field product costs
+* `YC.fmulL_length` (at most `4 m²` gates; Appendix H.5, “Decoding at the requested depth”, "a field product costs
   $\mathcal{O}(m^2)$ Boolean gates"), from the sharper `YC.FG.fmulL_length_le` in `CampW11e/Cnt.lean`;
   the companion gate bounds in `CampW11f/Cost.lean` are `len_fsqL` (`≤ m + 1` gates for one bit of a
   square) and `len_faddMulL` (`≤ 4 m² + m` gates for `c + a * b`, given hypothesis `FMulCnt`);
@@ -77,7 +77,7 @@ theorem sum_sum_symm_diag (x : ℕ → ZMod 2) (r : ℕ → ℕ → ZMod 2) (hr 
 end FG
 
 /--
- **A field product costs `O(m²)` Boolean gates** (`oracle_synthesis_10-12-26.tex:2659`:
+ **A field product costs `O(m²)` Boolean gates** (Appendix H.5, “Decoding at the requested depth”:
 "Using a polynomial basis and schoolbook reduction, a field product costs $\mathcal{O}(m^2)$ Boolean
 gates"): `m²` products, `m² - 2m + 1` sums for the coefficients, at most `m (2m - 1)` for the reduction.
 -/

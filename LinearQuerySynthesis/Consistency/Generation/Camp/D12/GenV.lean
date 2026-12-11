@@ -108,7 +108,7 @@ def GenOfV : Prop :=
     GenStmtV Bd Zw S₁ S₂ S₃ S₄
 
 
-/-- **The budget of Theorem A.2's generation**: `SA2 · vA2²` (`oracle_synthesis_10-12-26.tex:880`). -/
+/-- **The budget of Theorem A.2's generation**: `SA2 · vA2²`. -/
 def BdA2 (n p : ℕ) : ℕ := SA2 n p * vA2 n p ^ 2
 
 /-- `cB (c · v) ≤ 36 (c + 1)² v²` for `v ≥ 1`. -/

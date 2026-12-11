@@ -75,7 +75,7 @@ the output qubits (CNOT), and undo. The circuit is well formed, has at most `2 |
 gates (one Toffoli per `and` gate, twice), and on clean work maps
 `|x, y, 0⟩ ↦ |x, y ⊕ f(x), 0⟩` with `f(x)_o = run (slcIn src x) k gs (out o)`.
 
-Manuscript clause: `oracle_synthesis_10-12-26.tex:2055`, "The same registers can hold the loaded
+Manuscript clause: Appendix F.1, following Eq. (F.11), "The same registers can hold the loaded
 arrays and the fixed-point arithmetic throughout the procedure. With reversible uncomputation,
 this uses near-linear workspace". No hypothesis beyond well-formedness. -/
 --
@@ -137,7 +137,7 @@ example : DawsonNielsen_Sec3 = (∀ G : Set (Matrix (ZMod 2) (ZMod 2) ℂ), G.Fi
 
 /--
 **Rotation words of length `O((1 + log(1/η))⁴)` from the published statements** (the
-word-length exponent of Eq. (`eq:synthesislength`), `oracle_synthesis_10-12-26.tex:1732`:
+word-length exponent of Eq. (E.40) (`eq:synthesislength`):
 "`O((1+log(1/ξ))^{log 5/log(3/2)}) = O((1+log(1/ξ))^4)`"), in the form `Elem.RzSynthWith c 4`
 consumed by `Elem.thm11_elementary_bit_ms_rz4`.
 
@@ -189,7 +189,7 @@ infimum. -/
 example : RankBigO 3 :=
   rankBigO_three
 
-/-- **`RationalNineQuarters` from the published theorem** (`oracle_synthesis_10-12-26.tex:2755`,
+/-- **`RationalNineQuarters` from the published theorem** (Appendix J.1, proof of Theorem J.1,
 "Such a `k` exists by the definition of the exponent in terms of exact tensor rank, taking a
 slightly smaller exponent slack before choosing `k`"): an exponent `τ' < 9/4 + γ/2` of the set
 (`rankBigO_three`, `exists_lt_of_csInf_lt`), a side `k ≥ max(2, k₀)` with `c k^{τ'} ≤ k^{9/4+γ}`
@@ -248,7 +248,7 @@ exact complex product with each component divided by `2^P` and rounded down.
 Construction: first pass into a fresh word `t`; second pass with the roles of `acc` and `t`
 exchanged, which clears `acc` (`cwAdd_cwAdd_neg`); exchange `t` and `acc` by CNOTs.
 
-Manuscript clause (`oracle_synthesis_10-12-26.tex:2055`): "For the products we use an exact
+Manuscript clause (Appendix F.1, following Eq. (F.11)): "For the products we use an exact
 full-product reversible multiplier: schoolbook shift-and-add, with `b_mult` controlled additions into a
 `2b_mult`-bit register for `b_mult`-bit operands, hence `O(b_mult²)` Toffolis; a complex product takes four real
 products and two sums, is rounded once into the accumulator and is then uncomputed." -/

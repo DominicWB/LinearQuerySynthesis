@@ -121,7 +121,7 @@ theorem oracleCircB_length_le (n p : ℕ)
   rw [e]
   omega
 
-/-- **Eq. (A.9) table bound for `oracleCircB` (`oracleCircB_table`)** (`oracle_synthesis_10-12-26.tex:875-878`)
+/-- **Eq. (A.9) table bound for `oracleCircB` (`oracleCircB_table`)**
 for any terminal and column slots in table form, for every input matrix (using `WireM.gates1_table_any`,
 `WireQ.circQ_table_K`, and `XC.xwcirc_length` without admissibility; downstream all-size forms are
 `gates1_table_all` and `circQ_table_all` in `Generation.Camp.W12h.C2All`). -/

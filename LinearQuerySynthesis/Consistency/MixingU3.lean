@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Elem.Wires
 /-! # Theorem J.1: the published local embedding of a slot is the package's physical letter -/
 
 /-!
-Proves `siteGate_g11` in this module (`oracle_synthesis_10-12-26.tex:2822`): for every in-range
+Proves `siteGate_g11` in this module (Appendix J.2, construction of the eleven-slot local gate set): for every in-range
 slot `j < 11 * (a - 1)`, the `G11`-local site gate of letter `j` (bhh Sec. II.C, the generator `j mod 11` on the edge
 `(j / 11, j / 11 + 1)`) is the determinant-one multiple `phaseSlot (j mod 11)` of the package's
 one-letter physical matrix `PhysicalDesign.raw a [SampledCodes.slot j]`, the form consumed by

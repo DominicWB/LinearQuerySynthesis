@@ -4,7 +4,7 @@ Endpoints for twice-paid reference preparation and Eq. (H.30) coefficient precis
 import LinearQuerySynthesis.Consistency.PromiseA2ChanW
 import LinearQuerySynthesis.Consistency.PromiseQTreeW
 import LinearQuerySynthesis.Consistency.RefTwiceLevel
-import LinearQuerySynthesis.Consistency.PrecisionH23
+import LinearQuerySynthesis.Consistency.CoefficientPrecision
 
 /-!
 # Theorem A.2: the reference preparation paid twice, and the coefficient precision of Eq. (H.30)

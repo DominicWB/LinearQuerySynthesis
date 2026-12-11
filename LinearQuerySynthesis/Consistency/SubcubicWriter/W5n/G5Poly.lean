@@ -41,7 +41,7 @@ theorem maxSteps_polyN (C₀ : ℕ) : PolyN (fun n _ _ => ScheduledBank.maxSteps
     unfold ScheduledBank.maxSteps
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)⟩
 
-/-- **The sampling budget** (`oracle_synthesis_10-12-26.tex:2940`, the cost of generating the
+/-- **The sampling budget** (Appendix J.3, “Full cost and coherent execution”, the cost of generating the
 sampled lists): on legal tapes the decoder's work is polynomial in `n, p, r` and its width polynomial
 in `n`, with constants depending on the walk constant `C₀` only. -/
 theorem codesC_poly (C₀ : ℕ) : ∃ K c : ℕ, ∀ (n p r : ℕ) (tape : Pipeline.SeedPrefix),

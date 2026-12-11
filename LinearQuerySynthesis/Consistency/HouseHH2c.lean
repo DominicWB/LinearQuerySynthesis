@@ -286,7 +286,7 @@ theorem vec_bounds (x : Fin N → ℂ) (j : Fin N) (s : ℂ) {r e : ℝ} (hr : r
     _ ≤ e * (2 * r + e) + 2 * r * e := add_le_add t1 t2
     _ = e * (4 * r + e) := by ring
 
-/-- **The pivot column** (ms l.2299-2302): the residual of the pivot column against the exact
+/-- **The pivot column** (Appendix G.1, pivot-column estimate preceding Eq. (G.16)): the residual of the pivot column against the exact
 reflection about `v_*` is `(2v_*†x/‖v_*‖² - 1) v_*`, of norm at most `4e`. -/
 theorem colj_bound (x : Fin N → ℂ) (j : Fin N) (s : ℂ) {r e : ℝ} (hr : r = en x)
     (hr1 : 1 / 2 ≤ r) (he : ‖s - (r : ℂ) * phaseOf (x j)‖ ≤ e) (he1 : e ≤ 1 / 8) :

@@ -5,8 +5,8 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.CoefA
 # Amplitude-coefficient record words and their preparation family
 
 The manuscript takes the phase coefficients of a record from its amplitude
-(`oracle_synthesis_10-12-26.tex:2588`: "for the phase of a nonzero dyadic amplitude they are its real
-and imaginary parts divided by its modulus"; l.2675: "For a nonzero dyadic amplitude, dividing its
+(Appendix H.4: "for the phase of a nonzero dyadic amplitude they are its real
+and imaginary parts divided by its modulus"; Appendix H.5, “Roots of unity and state preparation data”: "For a nonzero dyadic amplitude, dividing its
 real and imaginary parts by its modulus gives the two coefficients of its phase; a zero entry
 receives the fixed default."). The package keeps the residue `k` and stores `cos`, `-sin` of
 `2πk/B` (`CoefR.phCN`, `CoefRec.lean:142`), which forces the angle blocks of the classical circuit.

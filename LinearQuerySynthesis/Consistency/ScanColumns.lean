@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.StreamColumns
 /-! # Lemma H.1: the gate count of the scan under the lemma's own (column-only) hypothesis -/
 
 /-!
-Manuscript, `oracle_synthesis_10-12-26.tex` l.2451 (Lemma `lem:stream-rows`): "Suppose
+Lemma H.1 (One-pass selection, `lem:stream-rows`): "Suppose
 `1 ≤ s ≤ d/64`, and the computed last `s` columns `Y'` approximate a `d × s` contraction `Y` […]
 with `‖Y' - Y‖ ≤ 1/16`. A deterministic scan selects `s` distinct rows `I` with `‖Y_I‖ < 1/2`.
 Given the selection copy of the columns specified below, the scan uses `O(d s² (1 + log d)²)`

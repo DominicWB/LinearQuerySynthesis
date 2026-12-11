@@ -194,7 +194,7 @@ end FrontCount
 **Front gate-list bound (`frame.front.length`) for one level**: certifies `frame.F.K` and bounds
 the local arithmetic front gate list `frame.front.length` (before wire relocation and global
 identifier emission, which are charged separately) by `envelope K c γ n p r`, matching the
-scope of `oracle_synthesis_10-12-26.tex:2940` ("For each candidate, the only local arithmetic operations more expensive
+cost analysis in Appendix J.3 ("For each candidate, the only local arithmetic operations more expensive
 than N^2 poly(n+p) are polynomially many products covered by Eq. (J.2)").
 -/
 theorem front_count (rank : RationalNineQuarters) (γ : ℝ) (hγ : 0<γ) :

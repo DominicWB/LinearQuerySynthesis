@@ -18,14 +18,14 @@ open LargeFraction OnePass
 
 section Selector
 
-/-! ### The row choice of a supplied matrix (l.2506, l.2533-2536) -/
+/-! ### The row choice of a supplied matrix (Appendix H.2, in particular Eq. (H.19) and the discussion that follows) -/
 
 variable {k s : ℕ}
 
-/-- Fractional bits of the coarse selection copy, `⌈log₂ d⌉ + 11` (l.2506). -/
+/-- Fractional bits of the coarse selection copy, `⌈log₂ d⌉ + 11` (Appendix H.2, before Eq. (H.12)). -/
 def lfSelBits (d : ℕ) : ℕ := Nat.clog 2 d + 11
 
-/-- The coarse selection copy `(255/256) round(V'_{:,S})` (l.2506). -/
+/-- The coarse selection copy `(255/256) round(V'_{:,S})` (Appendix H.2, before Eq. (H.12)). -/
 def lfCopy (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) : Matrix (Fin k ⊕ Fin s) (Fin s) QC :=
   QC.ofQ (255 / 256) • rndM (lfSelBits (k + s)) (V'.submatrix id Sum.inr)
 
@@ -45,12 +45,12 @@ theorem lf_sqrt_bound {x : ℝ} (hx : x ^ 2 ≤ 497 / 2048) : x < 4931 / 10000 :
   have h' := not_lt.1 h
   nlinarith
 
-/-- **Appendix H.2, executable form, under the manuscript's column hypothesis** (ms l.2504-2535:
+/-- **Appendix H.2, executable form, under the manuscript's column hypothesis** (through Eq. (H.19):
 "we can eliminate `s = ⌊d/16⌋` coordinates while retaining the same contraction criterion … In this
 variant require `‖Y' - Y‖ ≤ 1/1024` … `‖Y_𝓘‖ ≤ (256/255)√(31/128 + 1/2048) + 1/512 < 0.497`"). For
 `d = k + s`, `1 ≤ s`, `16 s ≤ d`, columns `Y` (`d × s`) with `‖Y‖ ≤ 1` and a supplied `V'` whose last
 `s` columns `Y' = V'_{:,S}` satisfy `‖Y' - Y‖ ≤ e ≤ 1/1024`, the choice is a duplicate-free list of `s`
-rows on which `Y` has norm below `0.497`. Only the selected columns are assumed close, as at l.2506:
+rows on which `Y` has norm below `0.497`. Only the selected columns are assumed close, as in the opening assumptions of Appendix H.2:
 the scan reads only the selection copy `(255/256) round(V'_{:,S})`. `lfRows_spec` (whole-matrix closeness) is the case `Y = U_{:,S}`. -/
 theorem lfRows_spec_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     (h16 : 16 * s ≤ k + s) {Y : Matrix (Fin k ⊕ Fin s) (Fin s) ℂ} (hY : ‖Y‖ ≤ 1)
@@ -188,7 +188,7 @@ theorem lfRows_spec_cols_strong (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s)
     norm_num
   · exact lfRows_spec_cols V' hs h16 hY hYe he1
 
-/-- **Appendix H.2, executable form** (ms l.2504-2535: "we can eliminate `s = ⌊d/16⌋` coordinates
+/-- **Appendix H.2, executable form** (through Eq. (H.19): "we can eliminate `s = ⌊d/16⌋` coordinates
 while retaining the same contraction criterion … In this variant require `‖Y' - Y‖ ≤ 1/1024` …
 `‖Y_𝓘‖ ≤ (256/255)√(31/128 + 1/2048) + 1/512 < 0.497`").  For `d = k + s`, `1 ≤ s`, `16 s ≤ d`,
 a contraction `U` and a supplied `V'` with `‖V' - U‖ ≤ e ≤ 1/1024`, the choice is a duplicate-free
@@ -219,7 +219,7 @@ theorem lfPerm_spec (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hd : 2
   obtain ⟨hnd, hlen, hnorm⟩ := lfRows_spec V' (by omega) (by omega) hU hUe he1
   exact (blkD_permOfList_le U hnd hlen).trans_lt hnorm
 
-/-- ms l.2536: "keeping `s = ⌊d/128⌋` with this second test requires inspecting only the first
+/-- Appendix H.2, final paragraph: "keeping `s = ⌊d/128⌋` with this second test requires inspecting only the first
 `16s` rows". -/
 theorem lfPerm_spec_128 (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hd : 256 ≤ k + s)
     (hs : s = (k + s) / 128) {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
@@ -228,7 +228,7 @@ theorem lfPerm_spec_128 (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hd
   obtain ⟨hnd, hlen, hnorm⟩ := lfRows_spec V' (by omega) (by omega) hU hUe he1
   exact (blkD_permOfList_le U hnd hlen).trans_lt hnorm
 
-/-- **The larger-fraction permutation under the manuscript's column hypothesis** (ms l.2506): `lfPerm_spec` with `‖V' - U‖ ≤ e` weakened to closeness of the last
+/-- **The larger-fraction permutation under the manuscript's column hypothesis** (Appendix H.2, before Eq. (H.12)): `lfPerm_spec` with `‖V' - U‖ ≤ e` weakened to closeness of the last
 `s` columns, `‖V'_{:,S} - U_{:,S}‖ ≤ e`, and without `256 ≤ k + s` (used there only for `1 ≤ s`). -/
 theorem lfPerm_spec_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
     (hs : s = (k + s) / 16) {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
@@ -239,7 +239,7 @@ theorem lfPerm_spec_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
     ((norm_submatrix_le U Function.injective_id Sum.inr_injective).trans hU) hUe he1
   exact (blkD_permOfList_le U hnd hlen).trans_lt hnorm
 
-/-- ms l.2536 under the column hypothesis: `lfPerm_spec_128` with closeness of the last `s` columns
+/-- The final paragraph of Appendix H.2 under the column hypothesis: `lfPerm_spec_128` with closeness of the last `s` columns
 only, and without `256 ≤ k + s`. -/
 theorem lfPerm_spec_128_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
     (hs : s = (k + s) / 128) {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
@@ -275,7 +275,7 @@ theorem stage_step (c D : ℕ) (hc : 1 ≤ c) :
   have hr0 : 0 ≤ ((D % c : ℕ) : ℝ) / c := by positivity
   constructor <;> linarith
 
-/-- **ms l.2536: "the depth-`j` dimension with denominator `k` lies between `(1 - 1/k)^j N` and
+/-- **Appendix H.2, final paragraph: "the depth-`j` dimension with denominator `k` lies between `(1 - 1/k)^j N` and
 `(1 - 1/k)^j N + k`"**, which gives the leading stage count `ln N / ln(16/15)` for `k = 16`
 against `ln N / ln(128/127)` for `k = 128`, up to a bounded additive term. -/
 theorem stageDim_bounds (c N j : ℕ) (hc : 1 ≤ c) :

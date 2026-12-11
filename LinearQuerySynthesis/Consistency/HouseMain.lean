@@ -270,8 +270,8 @@ theorem householder_error_of_qr (n p : ℕ) (hp : 1 ≤ p) (U : Matrix (Fin (2 ^
         add_le_add hErr hTri
     _ ≤ ε := by rw [hD, h4]; linarith
 
-/-- **Proposition G.1 (`prop:householder`), error, query and qubit clauses** (ms l.2200-2210:
-"an entrywise input-error bound of at most `cε/N²` suffices for a deterministic compiler to
+/-- **Proposition G.1 (`prop:householder`), error, query and qubit clauses**
+("an entrywise input-error bound of at most `cε/N²` suffices for a deterministic compiler to
 construct one Boolean oracle and a target-independent quantum oracle circuit satisfying
 `‖Ũ J - J U‖ ≤ ε` … The circuit uses `O(N)` Boolean queries and `O(n+p)` qubits, including the
 work and oracle registers").  Here `ε = 2^{-p}`, `p ≥ 1` (`0 < ε ≤ 1/2`), the absolute constant is

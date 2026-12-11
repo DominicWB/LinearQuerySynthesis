@@ -8,7 +8,7 @@ namespace LinearQuerySynthesis.RandomSubcubic.SubcubicFile
 noncomputable section
 
 /-- Right-hand side of Eq. (J.1): `K N^{9/4+γ} (1+n+p+r)^c` with `N = 2^n`.
-`oracle_synthesis_10-12-26.tex:2737`: "C_γ N^{9/4+γ}(1+n+p+r_δ)^{c_γ}". -/
+Theorem J.1: "C_γ N^{9/4+γ}(1+n+p+r_δ)^{c_γ}". -/
 def envelope (K : ℝ) (c : ℕ) (γ : ℝ) (n p r : ℕ) : ℝ :=
   K*((2:ℝ)^n)^(9/4+γ)*(((1+n+p+r : ℕ):ℝ))^c
 

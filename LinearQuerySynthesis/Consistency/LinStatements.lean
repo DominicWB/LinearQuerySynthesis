@@ -354,7 +354,7 @@ theorem subLPre_spec {K q b N R : ℕ} (hN : N = (2 ^ q + 1) ^ 2 * 2 ^ b) (hNK :
 
 /--
  **The program is in range and computes the left end and the new offset.**
-Manuscript: oracle_synthesis_10-12-26.tex:1362-1363 (proof of Lemma D.1, "then subtract $\ell_x$
+Manuscript: Appendix D.3 (proof of Lemma D.1, "then subtract $\ell_x$
 in the $q$-bit $t$ register modulo $Q$"), with the record code of the Lean package
 (`Dense.recCode` = `enumCode`, mixed radix `k + B d + (Q + 1) B l`, `Enum.equiv_prod_val`).
 Hypotheses: `hN` is the number of codes of `Dense.recCode`; `hNK` is `Dense.recCode`'s
@@ -769,8 +769,8 @@ def PLinGate (NT : NumEnc Tg WT) (G : Matrix (PRg Tg pp) (PRg Tg pp) ℂ) (ε : 
 `Elem.pSub_impl`), with at most `84 (K₂ + 4)` ancillas and `15000 (K₂ + 4)` gates:
 `lwordPermRC (K₂ + 3) K₂` on two input words (the record part, and the offset with `K₂ - q` clean
 filler wires from the ancilla type) with the programs `subLProg`; the outputs are the low `q` bits
-of variable `12`. Manuscript: oracle_synthesis_10-12-26.tex:1362-1363 ("subtract $\ell_x$") and
-tex:1387-1389 ("The comparison, subtraction, variable Hadamards and reflections about all-zero
+of variable `12`. Manuscript: Appendix D.3, proof of Lemma D.1 ("subtract $\ell_x$") and
+its workspace estimate ("The comparison, subtraction, variable Hadamards and reflections about all-zero
 register states require at most a number of temporary work qubits linear in their register
 lengths"). Hypothesis `pp.OK` is `pSub_impl`'s.
 -/
@@ -783,7 +783,7 @@ theorem pSubL_lin (hp : pp.OK) (NT : NumEnc Tg WT) :
  **The phase gate of a preparation** (the matrix and error of
 `Elem.pPh_impl`), with at most `32 (K₂ + 4)` ancillas and `10000 (K₂ + 4)(L + 1)` gates. The
 phase integer is `R mod B` (two shifts and a subtraction, `[R < N]` selecting the default).
-Manuscript: Lemma D.1 (tex:1335-1357, phase $2\pi k_x/B$) and tex:1387-1389. Hypotheses are
+Manuscript: Lemma D.1 (Eq. (D.30), phase $2\pi k_x/B$) and its workspace estimate in Appendix D.3. Hypotheses are
 `pPh_impl`'s; `hL` bounds the rotation words.
 -/
 theorem pPhL_lin (hp : pp.OK) (NT : NumEnc Tg WT) {wd : ℝ → List OG} {η : ℝ}

@@ -1,9 +1,9 @@
 /-
-The classical cost of the fixed-point QR of Proposition G.1 (`prop:householder`,
-ms l.2209 "Classical compilation and evaluation cost at most `N³ poly(n+p)`", l.2318
+The classical cost of the fixed-point QR of Proposition G.1 (`prop:householder`) in the package's cost model `Exec.Cnt`.
+The proposition bounds classical compilation and evaluation by `N³ poly(n+p)`. Its proof states after Eq. (G.17):
 "This calculation uses `O(N³)` scalar arithmetic operations ... each operation takes
-`poly(t + log N)` bit operations", l.2356 "QR ... take[s] `N³ poly(n+p)` bit
-operations"), in the package's cost model `Exec.Cnt`.
+`poly(t + log N)` bit operations". The proof concludes that the QR stage takes `N³ poly(n+p)` bit
+operations.
 
 * `qrRunC`: the counted run, the counted steps at the pivots `0, …, N - 1`; `qrRunC_val`: it
   computes `qrRun`.
@@ -466,7 +466,7 @@ theorem stepB_le (t N : ℕ) (hN : 1 ≤ N) :
     _ ≤ 2 ^ 30 * N ^ 2 * Y ^ 3 := by gcongr; norm_num
 
 /--
- **The classical cost of the fixed-point Householder QR** (ms l.2318, Proposition G.1): under
+ **The classical cost of the fixed-point Householder QR** (proof of Proposition G.1, after Eq. (G.17)): under
 exactly the hypotheses of the interface statement `qrRun_words` (the input within `δ ≤ 1/4` of a
 unitary, `c_QR N² 2^{-t} ≤ 1/4`, the input on the grid `2^{-t}`), the counted run computes
 `qrRun t M`, using `O(N³)` high-level scalar QR operations (including `O(N)` rounded square roots
@@ -491,8 +491,8 @@ theorem qrRun_classical_cost {N t : ℕ} (M : Matrix (Fin N) (Fin N) QC)
           Nat.mul_le_mul_left _ (stepB_le t N hN)
       _ = 2 ^ 30 * N ^ 3 * (t + Nat.size N + 1) ^ 3 := by ring
 
-/-- **Proposition G.1 (`prop:householder`), classical-cost clause for the QR stage** (ms l.2209,
-l.2318, l.2356): with `N = 2^n`, the working precision `t = hhT n p = p + 3n + 16` (`O(n + p)`
+/-- **Proposition G.1 (`prop:householder`), classical-cost clause for the QR stage** (see the cost analysis following Eq. (G.17)
+and the final paragraph of the proof): with `N = 2^n`, the working precision `t = hhT n p = p + 3n + 16` (`O(n + p)`
 bits) of `householder_synthesis`, the input bound of `householder_synthesis` (entrywise error at
 most `ε/(64 N²)`, `ε = 2^{-p}`), and the input supplied on the grid `2^{-t}` (the fixed-point input
 format of Eq. (A.2) with `b_in = t`, which `qrRun_words` assumes), the counted QR computes

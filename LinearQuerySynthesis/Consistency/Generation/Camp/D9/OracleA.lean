@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.CoefA
 The words of the new oracle are `CoefA.cwA ρ z` for the evaluator's record `ρ` of a label and that
 label's amplitude `z`: the evaluator keeps its records (`Bin.qTreeB`, unchanged, residues included
 as a proof-only index), and a companion tree `qAmpB`, built by the same recursion, keeps the
-amplitudes whose phases the manuscript encodes (H.4, `oracle_synthesis_10-12-26.tex:2588`, l.2675):
+amplitudes whose phases the manuscript encodes (Appendices H.4 and H.5):
 the terminal entries `Uq i j` (`Exec.termRecsQ`: residue `angleIdx (Uq i j)`) and the conjugated
 column entries `star g̃` (`Exec.colPhQ`: residue `angleIdx (star g̃)`); `0` (unit phase `1`) on the
 kept-mass, failure and row records (residue `0`).

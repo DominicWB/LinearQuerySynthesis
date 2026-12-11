@@ -32,7 +32,7 @@ theorem qrRun_spec {t : ℕ} (M : Matrix (Fin N) (Fin N) QC) {U : Matrix (Fin N)
       ‖qH (qrRun t M).V * cm (qrRun t M).M - U‖ ≤ δ + 2 ^ 10 * (N : ℝ) ^ 2 * (1 / 2 : ℝ) ^ t := by
   exact qrRun_spec_of_step (by norm_num) (stepBound_of_qrStep_bound ht) M hU hδ hδ4 ht
 
-/-- **ms l.2318 ("Before rounding, exact products, sums and rational ratios have `O(t + log N)`
+/-- **Appendix G.1, after Eq. (G.17) ("Before rounding, exact products, sums and rational ratios have `O(t + log N)`
 bits")**: the stored matrix and vectors lie on the grid `2^{-t}` and are bounded by constants. -/
 theorem qrRun_words {t : ℕ} (M : Matrix (Fin N) (Fin N) QC) {U : Matrix (Fin N) (Fin N) ℂ}
     (hU : U ∈ unitaryGroup (Fin N) ℂ) {δ : ℝ} (hδ : ‖cm M - U‖ ≤ δ) (hδ4 : δ ≤ 1 / 4)

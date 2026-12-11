@@ -92,7 +92,7 @@ end PayFree
 
 /--
  **COUNT-PAY.** Payload of one level is quadratic in the dimension.
-`oracle_synthesis_10-12-26.tex:2934`: "each fit d^2 poly(n+p) at the stage".
+Appendix J.3, “Full cost and coherent execution”: "each fit d^2 poly(n+p) at the stage".
 -/
 theorem payload_count {x : ℝ} (f : Fixed x) (cf S C₀ : ℕ) : ∃ (K : ℝ) (c : ℕ),
     ∀ (n p r : ℕ) (X : ArrayAt (final C₀ n p) (final C₀ n p).J) (tape : Pipeline.SeedPrefix),

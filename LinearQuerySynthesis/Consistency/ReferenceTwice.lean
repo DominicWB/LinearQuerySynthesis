@@ -2,7 +2,7 @@
 Fix (with `Consistency/RefTwice*.lean`): the hybrid argument of Appendix H.4, "Fourier phase from a reusable
 register", for a whole elementary word circuit with the reference prepared once.
 
-The manuscript (oracle_synthesis_10-12-26.tex:2604): replace the prepared reference by the ideal
+Appendix H.4 (phase-gradient reference): replace the prepared reference by the ideal
 one (cost `γ`), every later use returns the ideal reference exactly, undo the preparation (cost
 `γ`): the preparation error is paid twice in the complete circuit.
 

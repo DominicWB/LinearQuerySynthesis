@@ -5,7 +5,7 @@ import LinearQuerySynthesis.Refined.Coeffs
 
 The circuit computes `Coeffs.phaseCoeffs` on the integer words of an entry, which are a positive
 multiple of the numerators `CoefA.numXY` (common denominator); the coefficients do not depend on the
-multiple (manuscript H.4, `oracle_synthesis_10-12-26.tex:2675`: the coefficients are those of
+multiple (Appendices H.4 and H.5: the coefficients are those of
 `z / |z|`). PROVED.
 -/
 

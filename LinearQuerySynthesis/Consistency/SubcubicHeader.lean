@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.SubcubicHeader.File
 /-!
 # The self-describing oracle file of Theorem J.1: a header with gate count and width
 
-`oracle_synthesis_10-12-26.tex:2940` (Appendix J): "We include the gate count and operand-index
+Appendix J.3, “Full cost and coherent execution”: "We include the gate count and operand-index
 width in the file header so the evaluator can read the gate list without any auxiliary input beyond
 the oracle input string."
 

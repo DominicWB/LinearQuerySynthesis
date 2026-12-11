@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.BitCircInputs
 /-! # Theorem A.1: size, generation and one-bit evaluation cost of the queried function, no adapter hypotheses -/
 
 /-!
-Manuscript, `oracle_synthesis_10-12-26.tex` l.861 (Theorem A.1): "The time to compile `f`, its
+Theorem A.1 (Appendix A.2): "The time to compile `f`, its
 Boolean circuit size and the cost of evaluating one bit are each bounded by `N⁴ poly(n+p)` bit
 operations or gates, as appropriate."
 

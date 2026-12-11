@@ -280,7 +280,7 @@ theorem gcdTestC_cost_le {f : ℕ} (hf : f ≠ 0) (hZ : 2 * f.size + 6 ≤ Z) :
     add_zero]
   nlinarith
 
-/-- **ms l.2661: "Each gcd uses at most `m + 1` divisions of polynomials of degree at most `m`, so
+/-- **Appendix H.5, “Decoding at the requested depth”: "Each gcd uses at most `m + 1` divisions of polynomials of degree at most `m`, so
 `O(2^m (m+1)^4) = O(N(n+1)^4)` bit operations suffice."**  In the model of `Gen.Basic` (each
 operation on words below `2^Z` is charged `c_B(Z)`), with `Z ≥ 2d + 8` as in `findIrrC_cost_le`:
 at most `2·2^d (Z+3)^4 + Z + 1` charged operations, against `5·4^{d+1}(Z+3)^2 + Z + 1` for trial

@@ -5,7 +5,7 @@ import LinearQuerySynthesis.Refined.ColW
 # The amplitude-coefficient block and the terminal block without angle blocks
 
 `CfA.CoefA`: the coefficient block of one word computed from its length `d` and the selected
-amplitude numerators `(X, Y)` (H.4, `oracle_synthesis_10-12-26.tex:2675`: "dividing its real and
+amplitude numerators `(X, Y)` (Appendix H.5, “Roots of unity and state preparation data”: "dividing its real and
 imaginary parts by its modulus gives the two coefficients of its phase; a zero entry receives the
 fixed default"): the flag words of `CfB.Coef` unchanged (`CfB.flE`), then thirteen words for
 `Coeffs.phaseCoeffs r X (-Y)` (one square sum, two quotients, two integer square roots, the signs, the

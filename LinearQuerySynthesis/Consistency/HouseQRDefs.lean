@@ -19,7 +19,7 @@ section Exact
 variable {N : ℕ}
 
 /-- The Householder reflection `I - 2ww†/‖w‖²` of Eq. (G.3) (`eq:housereflection`); the identity
-for `w = 0` ("a zero stored vector gives the identity", l.2277). -/
+for `w = 0` ("a zero stored vector gives the identity", Appendix G.1, after Eq. (G.12)). -/
 noncomputable def refl (w : Fin N → ℂ) : Matrix (Fin N) (Fin N) ℂ :=
   1 - ((2 / ∑ i, ‖w i‖ ^ 2 : ℝ) : ℂ) • Matrix.of fun i j => w i * star (w j)
 
@@ -35,7 +35,7 @@ def sqrtG (t : ℕ) (q : ℚ) : ℚ := (Refined.Coeffs.sqrtRatio t q.num.natAbs 
 /-- The sign of a rational, as `±1` (`+1` at zero). -/
 def sgnQ (x : ℚ) : ℚ := if x < 0 then -1 else 1
 
-/-- The computed norm `ν` of the active column (l.2257): "rounding each `|x_i|²` nonnegatively to
+/-- The computed norm `ν` of the active column (Appendix G.1, before Eq. (G.8)): "rounding each `|x_i|²` nonnegatively to
 the grid, summing, and taking a square root to grid accuracy". -/
 def hhNu (t : ℕ) (x : Fin N → QC) : ℚ := sqrtG t (∑ i, rndQ t (QC.normSq (x i)))
 

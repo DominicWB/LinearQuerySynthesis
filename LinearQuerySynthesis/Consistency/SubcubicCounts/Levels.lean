@@ -29,7 +29,7 @@ theorem level_body {C₀ n p i : ℕ} (R : Recipe (final C₀ n p)) (hi : i<(fin
 
 /--
  **LEVELS.** Every level body has the layout and the words `generated` asks for.
-`oracle_synthesis_10-12-26.tex:2735`: "a randomised classical compiler constructs a bounded-fan-in
+Theorem J.1: "a randomised classical compiler constructs a bounded-fan-in
 Boolean circuit for one function f". Follows from `RecordLevelBody.level` and `payload_spec`.
 -/
 theorem levels {C₀ n p : ℕ} (R : Recipe (final C₀ n p))

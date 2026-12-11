@@ -17,8 +17,8 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1k.GenAB
 /-!
 # The generation side of `oracleCircD` (Theorem A.2, `O(S v²)`), interface statements
 
-Manuscript `oracle_synthesis_10-12-26.tex:880` (Theorem A.2): "generating the list takes $\mathcal{O}(Sv^2)$";
-l.2678 ("Evaluation and generation"); the public constants of l.2661 (odd powers of the labels).
+Theorem A.2: "generating the list takes $\mathcal{O}(Sv^2)$";
+see Appendix H.5, “Evaluation and generation”, and the odd powers of the labels in “Decoding at the requested depth”.
 -/
 
 set_option autoImplicit false

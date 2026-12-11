@@ -248,7 +248,7 @@ variable {K₁ q Kh r β L nR mb s : ℕ} {κ : Type*} [Fintype κ] [DecidableEq
 (the stage with the cores of its grid transforms) implements the stage with local reflections on
 the ideal reference within `stErrX 0 εc`, for a child implemented on the ideal reference within
 `εc`: the cores return the ideal reference exactly, every other operation is off the reference
-(`oracle_synthesis_10-12-26.tex:2604`). -/
+(Appendix H.4, phase-gradient reference). -/
 theorem xst_vimpl (hKh : flagH (2 ^ q) < 2 ^ Kh) (hq : q < 2 ^ Kh) {T : Type*} (tg : Fin 8 → T)
     (ci : ChildIdxE Ech idxEq K₁) (a₀ : κ) (ha₀ : (Enum.equiv a₀ : ℕ) = 0)
     {child : WCirc T (K₁ + CoefW.KW q Kh r β) CW}

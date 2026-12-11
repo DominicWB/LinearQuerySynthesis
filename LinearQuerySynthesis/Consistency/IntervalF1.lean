@@ -15,7 +15,7 @@ section Table
 
 variable {m : ℕ}
 
-/-- "Replace a negative computed mass by zero before adding the uniform mass" (l.2188). -/
+/-- Replace a negative computed mass by zero before adding the uniform mass (Appendix F.2, after Eq. (F.33)). -/
 noncomputable def clampEst (cmp : treeNodes m → ℝ) : treeNodes m → ℝ := fun I => max (cmp I) 0
 
 /-- Every node of the tree is a nonempty set of leaves. -/
@@ -27,8 +27,8 @@ theorem treeNodes_nonempty (I : treeNodes m) : (I : Finset (Fin m → Bool)).Non
 corollary by `augmentedMass_estimate_bounds` and `augmentedMass_estimate_floor`): if every
 augmented estimate is within relative error `ζ ≤ 1/[16 max(1,m)]` of the exact augmented mass and
 at least `|I|/(16k')`, and the table is within `1/[1024 k' max(1,m)]` of the computed branch
-probabilities, then `qᵢ ≥ (8/17) pᵢ + 1/(34k')`.  ("The preceding probability and rounding bounds
-therefore still apply", l.2188.) -/
+probabilities, then `qᵢ ≥ (8/17) pᵢ + 1/(34k')`. See the probability and rounding bounds
+discussed in Appendix F.2 after Eq. (F.33). -/
 theorem tableProposal_ge_of_aug {u : ℕ} {p : (Fin m → Bool) → ℝ} {est : treeNodes m → ℝ}
     {tbl : IntNode m → Fin (2 ^ u + 1)} {ζ : ℝ} (hp0 : ∀ y, 0 ≤ p y) (hp1 : ∑ y, p y = 1)
     (hζ0 : 0 ≤ ζ) (hζ : ζ * (16 * max 1 (m : ℝ)) ≤ 1)

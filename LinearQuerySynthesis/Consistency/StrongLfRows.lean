@@ -49,7 +49,7 @@ theorem lfPerm_spec_strong (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
   obtain ⟨hnd, hlen, hnorm⟩ := lfRows_spec_strong V' (by omega) hU hUe he1
   exact (blkD_permOfList_le U hnd hlen).trans_lt hnorm
 
-/-- **ms l.2536 with `s = ⌊d/128⌋`, for every `d`** (`lfPerm_spec_128` without `256 ≤ k + s`). -/
+/-- **Appendix H.2, final paragraph, with `s = ⌊d/128⌋`, for every `d`** (`lfPerm_spec_128` without `256 ≤ k + s`). -/
 theorem lfPerm_spec_128_strong (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
     (hs : s = (k + s) / 128) {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
     {e : ℝ} (hUe : ‖cm V' - U‖ ≤ e) (he1 : e ≤ 1 / 1024) :

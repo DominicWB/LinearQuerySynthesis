@@ -1263,7 +1263,7 @@ def Spec_B_rec : Prop :=
         (Jp mem yph : Matrix (Wire b s h m P t wM wR wP → Bool) (Sm b k m) ℂ) =
       (Jd g mem yph : Matrix (Wire b s h m P t wM wR wP → Bool) (Sm b k m) ℂ)
 
-/-- **Block B (classical stage)**, 646: the composite of the scan, the phases and
+/-- **Block B (classical stage)** in the proof of Theorem F.1: the composite of the scan, the phases and
 the recurrence (derived in `S5/Assembly.lean` from `Spec_B_scan`, `Spec_B_phase`, `Spec_B_rec`;
 not a separate obligation). -/
 def Spec_B_load : Prop :=
@@ -1276,7 +1276,7 @@ def Spec_B_load : Prop :=
         (J0 : Matrix (Wire b s h m P t wM wR wP → Bool) (Sm b k m) ℂ) =
       (Jd g mem yph : Matrix (Wire b s h m P t wM wR wP → Bool) (Sm b k m) ℂ)
 
-/-- **Block B (entry stage)**, 646: after the classical stage, the entry stage writes
+/-- **Block B (entry stage)** for Eq. (F.9): after the classical stage, the entry stage writes
 the entry `ŷ_a` (selection of `Ā_{aj}`, row scan for `B̄_{a,:}`, dot product with `ŵ`, row
 cleared) and the scaled entry `0 ⊞ g(cst, ŷ_a)`, as computed by `yHat` and `ysHat`, and returns
 every ancilla, the row register, the constant register and the scratch to zero. -/
@@ -1308,8 +1308,8 @@ def Spec_B_exact : Prop :=
 
 /-! ### Block E: the rotation, the small space and the ideal rounds -/
 
-/-- **Block E (rotation)**, with the orthogonality of if the rotation
-circuit is within `ξ` of `flagRot` on clean inputs of every value word, then on the states
+/-- **Block E (rotation)**, using the orthogonality of the labelled outputs in Eq. (F.1):
+if the rotation circuit is within `ξ` of `flagRot` on clean inputs of every value word, then on the states
 `|λ, j, a, f, wd, pw, 0⟩` (data depending on `(λ, j, a)` only, `k ≤ 2^m`) the relabelled circuit
 is within `ξ` in operator norm of the block rotation with amplitude the value of the low
 `P + 2` bits of the scaled-entry register. -/
@@ -1357,9 +1357,7 @@ def Spec_E_ideal : Prop :=
 
 /-! ### Block C: the fixed-point error analysis -/
 
-/-- **Block C (the recurrence)**, 650 ("bound every transformed entry error … including
-error in `w`"; "for fixed `r`, logarithmically many Neumann terms and polynomially many bits in the
-logarithmic parameters suffice"): for fixed `r` there are `c₁, C_w` such that for every
+/-- **Block C (the recurrence)**, the fixed-point error bounds in Eqs. (F.12)–(F.17): for fixed `r` there are `c₁, C_w` such that for every
 `c₀ ≥ c₁`, at precision `P = colP c₀ …` and `t = colT c₀ P` steps, the computed `ŵ = Z v⁽t⁾`
 (stored data within `2^{-P}`, phase words within `2^{-P}`, products within `2 · 2^{-P}`, modular
 words) is within `C_w (d+1)³ 2^{-P}` of `w = Z(I - DZ)⁻¹ C_j` entrywise and bounded by `C_w`. -/
@@ -1380,7 +1378,7 @@ def Spec_C_rec : Prop :=
           Cw * ((k + s : ℝ) + 1) ^ 3 / 2 ^ P ∧
         ‖cwVal (wl P) P (wHat g mem yph t l j i)‖ ≤ Cw
 
-/-- **Block C (the entry and its word)**, 650: for every bound `C_w` on the
+/-- **Block C (the entry and its word)**, Eqs. (F.15)–(F.17): for every bound `C_w` on the
 computed `ŵ` there is `c₂` such that for every `c₀ ≥ c₂`, on the success event of block D, the
 value read by the rotation (the low `P + 2` bits of `0 ⊞ g(cst, ŷ_a)`, `cst` the word of
 `γ√k'`) is within `η = ε/(12(2q+1))` of the ideal amplitude `γ√k' (W F(Z_λ))_{aj}`. -/

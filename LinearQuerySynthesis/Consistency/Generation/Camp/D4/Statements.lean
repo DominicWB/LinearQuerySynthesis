@@ -10,13 +10,13 @@ Defines the indexed evaluator `evalA2`, the arbitrary-accuracy classical proposi
 published arbitrary-accuracy endpoint `Refined.RS.GenA2.refined_wire_gen_D` uses the assembled
 circuit with amplitude-coefficient slots and the Boolean-block row decoder `WireD.oracleCircD`).
 
-* l.873-878, Eq. (A.9) `eq:refined-table-size`: "A deterministic classical compiler constructs a single
+* Eq. (A.9): "A deterministic classical compiler constructs a single
   bounded-fan-in Boolean evaluator of size $S=\mathcal{O}\!\left(N^2[N+\log(1/\eps)]\log^2(N/\eps)\right)$."
-* l.880: "In the indexed bit-cost model, evaluating its explicit gate list at one input takes
+* Theorem A.2, after Eq. (A.9): "In the indexed bit-cost model, evaluating its explicit gate list at one input takes
   $\mathcal{O}(Sv)$ bit operations and generating the list takes $\mathcal{O}(Sv^2)$, where
   $v=\Theta\bigl(\log(N\log(1/\eps))\bigr)$."
-* l.866-870, Eq. (A.8): $p=\lceil\log(1/\eps)\rceil$, $b=n+p+1$, $v=1+n+\lceil\log(b+2)\rceil$; l.865 $n\ge1$.
-* l.861 (Theorem A.1): "The time to compile $f$, its Boolean circuit size and the cost of evaluating
+* Eq. (A.8): $p=\lceil\log(1/\eps)\rceil$, $b=n+p+1$, $v=1+n+\lceil\log(b+2)\rceil$, with $n\ge1$ as assumed in Theorem A.2.
+* Theorem A.1: "The time to compile $f$, its Boolean circuit size and the cost of evaluating
   one bit are each bounded by $N^4\poly(n+p)$ bit operations or gates, as appropriate."
 
 Specifications in this module:
@@ -57,7 +57,7 @@ theorem wireEval_eq_evalA2 (n p r : ℕ) (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n
 the queried oracle (`OW.width n p (rCh n p)` bits): for some constant `C`, for every `n ≥ 1`, `p` and
 admissible input `U_in`, the circuit computes the queried oracle bit `OW.oracleBitWire` at every
 address, has at most `C S` gates (Eq. (A.9), `S = IBC.SA2 n p`), and its indexed evaluation at one
-address returns that bit at a cost of at most `C S v` (l.880, `v = IBC.vA2 n p`). The circuit's gates
+address returns that bit at a cost of at most `C S v` (Theorem A.2, with `v = IBC.vA2 n p`). The circuit's gates
 are `NOT`, `AND`, `XOR` and constants (`Gt`): bounded fan-in. -/
 def ClassicalA2 (G : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) →
     BCirc (OW.width n p (RS.rCh n p))) : Prop :=

@@ -7,7 +7,7 @@ columns `b < j`, and `64 N u ≤ 1` (`u = 2^{-t}`), then the step at the pivot `
   below the pivot;
 * differs from the exact reflection about `v_*` applied to the current matrix by at most
   `48 N u` in operator norm ("the operator error of a whole elimination step is `O(Nu)`",
-  ms l.2302, with the explicit constant `48`).
+  Appendix G.1, step-error estimate preceding Eq. (G.16), with the explicit constant `48`).
 
 Per column: the pivot column within `4(2N+6)u`, each later column within `(32 + 2√N)u`, earlier
 columns exactly; `step_const` sums the squares.

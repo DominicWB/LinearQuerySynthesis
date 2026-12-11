@@ -29,7 +29,7 @@ theorem stepBound_nonneg {t : ℕ} {K : ℝ} (hN : 0 < N) (h : StepBound N t K) 
   linarith [norm_nonneg (cm (qrStep t (⟨1, 0⟩ : QRState N) ⟨0, hN⟩).M -
     refl (fun i => QC.toC ((qrStep t (⟨1, 0⟩ : QRState N) ⟨0, hN⟩).V i ⟨0, hN⟩)) * cm (1 : Matrix (Fin N) (Fin N) QC))]
 
-/-- **The induction of ms l.2302-2309 for every single-step constant** (`runK_inv` without `0 ≤ K`). -/
+/-- **The induction leading to Eq. (G.17) for every single-step constant** (`runK_inv` without `0 ≤ K`). -/
 theorem runK_inv_strong {t : ℕ} {K : ℝ} (hstep : StepBound N t K)
     (M : Matrix (Fin N) (Fin N) QC) {U : Matrix (Fin N) (Fin N) ℂ}
     (hU : U ∈ unitaryGroup (Fin N) ℂ) {δ : ℝ} (hδ : ‖cm M - U‖ ≤ δ) (hδ4 : δ ≤ 1 / 4)

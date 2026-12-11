@@ -20,8 +20,7 @@ open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA
 
 /--
 PROVED. **Theorem A.1 in
-elementary gates with its qubit and oracle-input bound** (oracle_synthesis_10-12-26.tex:848-862,
-quoted in the module docstring): one circuit `os` per `n, p`, independent of the target, with
+elementary gates with its qubit and oracle-input bound** (Appendix A.2): one circuit `os` per `n, p`, independent of the target, with
 `O(n + 1)` queries (exactly `3×` as many for the clean and joint variants), `O((n + p + 1)³) = poly(n + p)`
 elementary gates, at most `2^45 QA1 n p` wires including the oracle input, response and all work
 wires (`2^47 QA1` for the three-call variant with its scratch wires), an oracle input of

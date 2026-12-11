@@ -231,7 +231,7 @@ theorem log5_div_log_nonneg : 0 ≤ Real.log 5 / Real.log (3 / 2) :=
 
 /--
 **Rotation words of length `O((1 + log(1/η))⁴)` from the published statements** (the
-word-length exponent of Eq. (`eq:synthesislength`), `oracle_synthesis_10-12-26.tex:1732`:
+word-length exponent of Eq. (E.40) (`eq:synthesislength`):
 "`O((1+log(1/ξ))^{log 5/log(3/2)}) = O((1+log(1/ξ))^4)`"), in the form `Elem.RzSynthWith c 4`
 consumed by `Elem.thm11_elementary_bit_ms_rz4`.
 

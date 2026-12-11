@@ -4,7 +4,7 @@ import LinearQuerySynthesis.RandomSubcubic.WalkParams
 /-! # Theorem J.1: the published length sits under the package's walk length; the size condition -/
 
 /-!
-Proves `published_size` (the size implication of `oracle_synthesis_10-12-26.tex:2853`) and `published_length_le` (bounding `publishedLength C a t (ξ/4)` for the historical Corollary 7 / Lemma 3 diagnostic derivation).
+Proves `published_size` (the size implication of the paragraph following Eq. (J.22) in Appendix J.2) and `published_length_le` (bounding `publishedLength C a t (ξ/4)` for the historical Corollary 7 / Lemma 3 diagnostic derivation).
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator
@@ -115,7 +115,7 @@ theorem published_length_le (C : ℝ) (hC : 0 < C) (C₀ a s : ℕ) (hC₀ : C �
   exact mul_le_mul (mul_le_mul hCa hM hM0 (hCa0.trans hCa)) hB hB0
     (mul_nonneg (hCa0.trans hCa) (by positivity))
 
-/-- **Design size condition (`published_size`).** `oracle_synthesis_10-12-26.tex:2845-2853`: "When
+/-- **Design size condition (`published_size`).** Appendix J.2, following Eq. (J.22): "When
 $3\lceil\log(4t)\rceil\le n_q$ … The stated condition implies its Lemma~18 regime $n_q\ge\lceil2.5\log(4t)\rceil$"; proves
 `⌈2.5 log₂(4t)⌉₊ ≤ a` from `3 ⌈log₂(4t)⌉ ≤ a` (for the scheduled choice `t = order s`, `s ≤ 2^a`,
 `30 ≤ a`, see `WalkParams.design_size` in `RandomSubcubic/WalkParams.lean:40`). -/

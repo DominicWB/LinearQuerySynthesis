@@ -12,7 +12,7 @@ Main results proved here:
 
 * **`Cited.Achlioptas_Lemma_5_1`** ([jl], Lemma 5.1, as published) and
   **`Cited.rademacherJLWith_twelve_of_published`**: `Sec6.RademacherJLWith (1/12)`, i.e. the
-  manuscript's explicit tail `2 exp(-ζ²t/12)` (`oracle_synthesis_10-12-26.tex:2146-2149`), derived
+  manuscript's explicit tail `2 exp(-ζ²t/12)` (Eq. (F.26)), derived
   from the published lemma; `Sec6.RademacherJL` follows (`rademacherJL_of_published`). The constant `1/12` is recovered directly, not only some `c_J > 0`.
 * **`Cited.su2_sign`**: the crux of the manuscript's step from projective density of `H, T` to an
   instruction set in `SU(2)` (item 3, exponent): two elements of `SU(2)` within `δ ≤ 1/4` up to a
@@ -29,7 +29,7 @@ namespace LinearQuerySynthesis
 namespace Sec6
 
 /-- **`RademacherJL` with its constant named** (the manuscript's tail
-`Pr{|‖Gx‖²/t - 1| > ζ} ≤ 2 e^{-c_J ζ² t}`, `oracle_synthesis_10-12-26.tex:2146-2149`, where it is
+`Pr{|‖Gx‖²/t - 1| > ζ} ≤ 2 e^{-c_J ζ² t}`, Eq. (F.26), where it is
 printed with `c_J = 1/12`). `RademacherJL ↔ ∃ c_J > 0, RademacherJLWith c_J` by definition. -/
 def RademacherJLWith (cJ : ℝ) : Prop :=
   ∀ (n t : ℕ) (x : Fin n → ℝ), ∑ i, x i ^ 2 = 1 → ∀ ζ : ℝ, 0 < ζ → ζ ≤ 1 →
@@ -64,7 +64,7 @@ def Achlioptas_Lemma_5_1 : Prop :=
           (1 - ε) * k / d) <
       Real.exp (-((k : ℝ) / 2 * (ε ^ 2 / 2 - ε ^ 3 / 3)))
 
-/-- **The manuscript's tail from the published lemma** (`oracle_synthesis_10-12-26.tex:2146`, "it
+/-- **The manuscript's tail from the published lemma** (Eq. (F.26), "it
 implies that `Pr{|‖Gx‖²/t - 1| > ζ} ≤ 2e^{-ζ²t/12}`", "with `0 < ζ ≤ 1`"): the sign matrix `G` is
 `√d Rᵀ`, the transpose of the lemma's matrix of signs `r_ij` (`k = t`, `d = n`), `‖Gx‖²/t = (d/k) S(x)`, the two-sided event
 is the union of the two one-sided events at `ε = ζ`, and `ζ²/2 - ζ³/3 ≥ ζ²/6` for `ζ ≤ 1`; at

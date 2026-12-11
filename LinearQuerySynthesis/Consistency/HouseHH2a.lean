@@ -55,7 +55,7 @@ theorem abs_sqrt_sub_sqrt_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) :
 
 variable {N : ℕ}
 
-/-- **The computed column norm** (ms l.2257 and l.2289-2294): rounding each `|x_i|²` down to the
+/-- **The computed column norm** (Appendix G.1, computation before Eq. (G.8) and error bound following Eq. (G.14)): rounding each `|x_i|²` down to the
 grid, summing and taking the grid square root gives `ν` with `|ν - ‖x‖| ≤ u + N u/‖x‖`. -/
 theorem hhNu_err (t : ℕ) (x : Fin N → QC) {r : ℝ} (hr : r = Real.sqrt (∑ i, ‖QC.toC (x i)‖ ^ 2))
     (hr0 : 0 < r) :

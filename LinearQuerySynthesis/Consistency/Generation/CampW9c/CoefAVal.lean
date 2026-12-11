@@ -11,7 +11,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.Scale
   the mask words, `q < 2^{K_h}`, and the word length `4 r + 2 q + 2 E + 3 K_h + 12 < W - 1`.
 * **`CIn.phase_val`**: the two phase words are `Coeffs.phaseCoeffs r X (-Y)` (cosine and minus
   sine numerators of `(X + iY)/|X + iY|` at scale `2^r`; the default `(2^r, 0)` at `X = Y = 0`),
-  `oracle_synthesis_10-12-26.tex:2675` ("dividing its real and imaginary parts by its modulus gives
+  Appendix H.5, “Roots of unity and state preparation data” ("dividing its real and imaginary parts by its modulus gives
   the two coefficients of its phase; a zero entry receives the fixed default").
 * **`CIn.par_val`**: the parity word is `∑_i (coefFieldsXY Kh r d X Y)_i m_i`;
   **`CIn.par_valA`**: for an entry that is a positive multiple of the numerators `CoefA.numXY z`
@@ -564,7 +564,7 @@ theorem bP_val : G (oP q o + 12) = (Coeffs.phaseCoeffs r X (-Y)).2 := by
     simp
 
 /-- **The phase words are the phase coefficients of the amplitude numerators**
-(`oracle_synthesis_10-12-26.tex:2675`): cosine and minus sine of `(X + iY)/|X + iY|` at scale
+(Appendix H.5, “Roots of unity and state preparation data”): cosine and minus sine of `(X + iY)/|X + iY|` at scale
 `2^r`, the default `(2^r, 0)` at `X = Y = 0` (`Coeffs.phaseCoeffs r X (-Y)`). -/
 theorem phase_val : G (oP q o + 7) = (Coeffs.phaseCoeffs r X (-Y)).1 ∧
     G (oP q o + 12) = (Coeffs.phaseCoeffs r X (-Y)).2 := ⟨S.aP_val, S.bP_val⟩

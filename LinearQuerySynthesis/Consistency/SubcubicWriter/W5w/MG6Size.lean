@@ -14,7 +14,7 @@ namespace G6
 
 /-! ### The identifier width -/
 
-/-- The identifier width of `tex:2940` for a constant `M`. -/
+/-- The identifier width in Appendix J.3 for a constant `M`. -/
 def zW (M n p r : ℕ) : ℕ := M*(n+Nat.log2 (n+p+r+2)+1)
 
 /-- **Every number below `16 (envelope + 8)` has a `zW` width**: with

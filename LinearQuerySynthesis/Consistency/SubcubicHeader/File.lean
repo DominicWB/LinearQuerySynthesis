@@ -6,7 +6,7 @@ import LinearQuerySynthesis.RandomSubcubic.RecordCostOracle
 The format, the header evaluator `evaluateH` (inputs: the file and the address only) and the
 counted header writer of `LinearQuerySynthesis.Consistency.SubcubicHeader`, with their value and
 `Exec.Cnt` cost theorems; the Theorem J.1 endpoints are in that module.
-`oracle_synthesis_10-12-26.tex:2940`.
+Appendix J.3, “Full cost and coherent execution”.
 -/
 
 namespace LinearQuerySynthesis.RandomSubcubic.SubcubicHeader

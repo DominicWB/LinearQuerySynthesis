@@ -144,7 +144,7 @@ the output qubits (CNOT), and undo. The circuit is well formed, has at most `2 |
 gates (one Toffoli per `and` gate, twice), and on clean work maps
 `|x, y, 0⟩ ↦ |x, y ⊕ f(x), 0⟩` with `f(x)_o = run (slcIn src x) k gs (out o)`.
 
-Manuscript clause: `oracle_synthesis_10-12-26.tex:2055`, "The same registers can hold the loaded
+Manuscript clause: Appendix F.1, following Eq. (F.11), "The same registers can hold the loaded
 arrays and the fixed-point arithmetic throughout the procedure. With reversible uncomputation,
 this uses near-linear workspace". No hypothesis beyond well-formedness. -/
 theorem exists_circ_of_slc {I O : Type} [Fintype I] [DecidableEq I] [Fintype O] [DecidableEq O]

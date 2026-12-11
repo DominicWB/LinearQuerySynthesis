@@ -4,7 +4,7 @@
 * `runK`, `prodK`: the state after the first `k` steps and the product `H_0 ⋯ H_{k-1}` of the
   exact reflections about the stored vectors.
 * `StepBound N t K`: single-step Householder elimination bound hypothesis with constant `K` (proved as `qrStep_bound48` / `qrStep_bound` in `HouseHH2e.lean`).
-* `runK_inv`: the induction of l.2302-2309 ("telescoping the first `k` step residuals costs at most
+* `runK_inv`: the induction leading to Eq. (G.17) ("telescoping the first `k` step residuals costs at most
   `c_QR k N u`... each successive `M_QR` stays within `1/2` of a unitary").
 * `qrRun_spec_of_step`, `qrRun_entry_bounds_of_step`, `qrRun_grid`: the conclusions of
   `qrRun_spec` / `qrRun_words` from `StepBound` with `c_QR = K`.
@@ -255,7 +255,7 @@ section Induction
 /-- **Single-step elimination bound with constant `K`** (`StepBound`): one elimination step at pivot `j`
 applied to a matrix within `1/2` of a unitary whose columns before `j` are already reduced stores a
 vector with `1/16 ≤ ‖v_*‖² ≤ 16`, and its result is within `K N u` of the exact reflection about
-the stored vector applied to the matrix (ms l.2293-2302, "the operator error of a whole elimination
+the stored vector applied to the matrix (Appendix G.1, preceding Eq. (G.16), "the operator error of a whole elimination
 step [is] `O(N u)`"). -/
 def StepBound (N t : ℕ) (K : ℝ) : Prop :=
   ∀ (st : QRState N) (j : Fin N) (W : Matrix (Fin N) (Fin N) ℂ), W ∈ unitaryGroup (Fin N) ℂ →
@@ -272,7 +272,7 @@ theorem StepBound.mono {t : ℕ} {K K' : ℝ} (h : StepBound N t K) (hKK : K ≤
   refine ⟨hv, hE.trans ?_⟩
   gcongr
 
-/-- **The induction of ms l.2302-2309**: after `k ≤ N` steps the first `k` columns are reduced, the
+/-- **The induction leading to Eq. (G.17)**: after `k ≤ N` steps the first `k` columns are reduced, the
 stored vectors obey `1/16 ≤ ‖v_*‖² ≤ 16`, the later stored columns are still zero, and
 `‖H_0 ⋯ H_{k-1} M_k - M_0‖ ≤ k K N u` (so every intermediate matrix stays within `1/2` of a
 unitary). -/

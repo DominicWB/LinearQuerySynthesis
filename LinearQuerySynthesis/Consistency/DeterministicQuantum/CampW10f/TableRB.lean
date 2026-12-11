@@ -72,8 +72,7 @@ end Level
 /-! ### The whole stage -/
 
 
-/-- **Table-form gate-count bound for the bit-level row stage (`circRB_table`)**, Eq. (A.9)
-(`oracle_synthesis_10-12-26.tex:875-878`): `|circRB n p (rCh n p)| ≤ C N² (N + p) (n + p + 1)²`
+/-- **Table-form gate-count bound for the bit-level row stage (`circRB_table`)**, Eq. (A.9): `|circRB n p (rCh n p)| ≤ C N² (N + p) (n + p + 1)²`
 for all `n ≥ 1` (following directly from `circRB_le_ch`). -/
 theorem circRB_table : ∃ C : ℕ, ∀ n p : ℕ, 1 ≤ n →
     (circRB n p (RS.rCh n p)).length ≤ C * IBC.SA2 n p := by

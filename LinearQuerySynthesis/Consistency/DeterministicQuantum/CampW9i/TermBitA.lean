@@ -15,8 +15,8 @@ import LinearQuerySynthesis.Consistency.PromiseAddrLeafW
 `Bin.OWA.oracleBitWireA` at a terminal address (unfolded via `word0A`, `word1A`, `par0A`, and `par1A` in this file) is
 the parity of the mask with `wordA₁`/`wordA₂` of the level-`0` records and amplitudes of the column of
 the address; the record words are `CoefA.cwA ρ z` (label code, `l`, `d`, a zero residue field, the
-phase coefficients `CoefA.phA r z` of the amplitude `z`, manuscript H.4,
-`oracle_synthesis_10-12-26.tex:2675`). The block's parities are those parities, because the block's selected entry and the numerators of `z` are positive
+phase coefficients `CoefA.phA r z` of the amplitude `z`, see Appendix H.4 and
+Appendix H.5, “Roots of unity and state preparation data”). The block's parities are those parities, because the block's selected entry and the numerators of `z` are positive
 multiples of each other (`num_link`, `amp_sel`; the entry `U₀ i c` at scale `2^{e_T}`, `0` with
 amplitude `0` at the failure label and on the columns `Fin L`).
 -/

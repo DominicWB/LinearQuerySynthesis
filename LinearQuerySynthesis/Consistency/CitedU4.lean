@@ -218,9 +218,9 @@ theorem angOut_err {m k : ℕ} {α E : ℝ} (hα : α ≤ 1)
 point `max(|X|,|Y|) + i min(|X|,|Y|)` has positive real part, its argument is the acute angle of
 `(X + iY)/2^P` (at most `π/4 < 1`), and `angleFloor_arg_le` with `angOut_err` gives the bound.
 
-Manuscript clause (`oracle_synthesis_10-12-26.tex:2112`): "We compute the acute angle
-`arcsin(min{|a_re|,|a_im|}/|a_re + i a_im|)` using these rescaled components" and (line 2120)
-"computes the angles to `O(ξ)`". -/
+Manuscript clause (Eq. (F.22)): "We compute the acute angle
+`arcsin(min{|a_re|,|a_im|}/|a_re + i a_im|)` using these rescaled components". The precision needed for
+angle error `O(ξ)` is given after Eq. (F.23). -/
 theorem acute_err (P m : ℕ) (X Y : ℤ) :
     |(alNum m X Y : ℝ) / 2 ^ m - acuteAngle (⟨(X : ℝ) / 2 ^ P, (Y : ℝ) / 2 ^ P⟩ : ℂ)| ≤
       1 / 2 ^ m := by
@@ -320,9 +320,9 @@ square root of `4^Q - s²` gives the cosine, and the argument of `c + i s` is wi
 of the clipped angle (`clip_sine`, `abs_arcsin_sub_le`); `angleFloor_arg_le` and `angOut_err`
 finish.
 
-Manuscript clause (`oracle_synthesis_10-12-26.tex:2107`): "`θ := arcsin min{|a_re + i a_im|, 3/4}`"
-(clipping at `3/4` bounds the arcsine argument, while line 2118-2120 specifies the rounding and
-first-quadrant argument construction). -/
+Manuscript clause (Eq. (F.20)): "`θ := arcsin min{|a_re + i a_im|, 3/4}`"
+(clipping at `3/4` bounds the arcsine argument, and Appendix F.1 describes the rounding and
+first-quadrant argument construction between Eqs. (F.22) and (F.23)). -/
 theorem clip_err (P m : ℕ) (X Y : ℤ) :
     |(thNum P m X Y : ℝ) / 2 ^ m - clipAngle (⟨(X : ℝ) / 2 ^ P, (Y : ℝ) / 2 ^ P⟩ : ℂ)| ≤
       1 / 2 ^ m := by

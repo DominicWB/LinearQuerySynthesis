@@ -4,14 +4,14 @@ import LinearQuerySynthesis.Consistency.AddressWires
 /-! # Theorem A.1, elementary clauses, for the circuit of Theorem A.2 (`thm_main_elementary`) -/
 
 /-!
-Theorem A.1 (`thm:main`, oracle_synthesis_10-12-26.tex:848-862) is existential: "There is a
+Theorem A.1 (`thm:main`, Appendix A.2) is existential: "There is a
 uniform family of quantum circuits... a deterministic classical compiler constructs a Boolean
 circuit for a function $f$ with the following guarantees", with, for all three guarantees, "the
 total number of qubits and the number of bits in an oracle input are
-$\mathcal{O}((n+1)[1+p+\log(n+1)][n+\log(2+p+\log(n+1))])$" (tex:856-860), the qubit count
+$\mathcal{O}((n+1)[1+p+\log(n+1)][n+\log(2+p+\log(n+1))])$" (Eq. (A.7)), the qubit count
 including "the full oracle input and response registers, and all temporary work qubits" and the
-circuit using "$H,T,T^\dagger$ and CNOT outside its oracle calls" (tex:828). The manuscript says
-(tex:846) that Theorem A.2 "strengthens its resource bounds without changing the error convention
+circuit using "$H,T,T^\dagger$ and CNOT outside its oracle calls" (Appendix A.1). The manuscript says
+(Appendix A.2) that Theorem A.2 "strengthens its resource bounds without changing the error convention
 or the model of access to the target". The circuit of Theorem A.2 in Lean
 (`Refined.RS.refined_wire_sharp_channel_addr`) is in H, T, T†, CNOT with no rotation-synthesis
 hypothesis, every query reads its address from `OW.width` wires of the circuit, and its width is
@@ -27,7 +27,7 @@ set_option maxHeartbeats 400000
 namespace LinearQuerySynthesis
 
 /-- **The qubit bound of Theorem A.1**: `(n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`, `ℓ = 1 + p + ⌈log₂(n + 1)⌉`
-(tex:856-860 with `log` read as `⌈log₂⌉`). -/
+(Eq. (A.7) with `log` read as `⌈log₂⌉`). -/
 abbrev QA1 (n p : ℕ) : ℕ := (n + 1) * ellN n p * (n + Nat.clog 2 (ellN n p + 1))
 
 namespace Refined
@@ -38,15 +38,14 @@ open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA
 
 /--
 PROVED. **Theorem A.1 in
-elementary gates with its qubit and oracle-input bound** (oracle_synthesis_10-12-26.tex:848-862,
-quoted in the module docstring): one circuit `os` per `n, p`, independent of the target, with
+elementary gates with its qubit and oracle-input bound** (Appendix A.2): one circuit `os` per `n, p`, independent of the target, with
 `O(n + 1)` queries (exactly `3×` as many for the clean and joint variants), `O((n + p + 1)³) = poly(n + p)`
 elementary gates, at most `2^45 QA1 n p` wires including the oracle input, response and all work
 wires (`2^47 QA1` for the three-call variant with its scratch wires), an oracle input of
 `OW.width ≤ 2^45 QA1 n p` bits read from wires of the circuit, the Boolean circuit of `f` with
 `Cch p · N³ (n + 1)²` gates, and the three guarantees at `ε = 2^{-p}`. The entrywise input precision
 `2^{-800(n+p+1)}` assumed here is the package's reading of the manuscript's "It suffices to supply
-$\poly(n+p)$ fractional bits" (tex:861). Under the manuscript's promise itself (each real and imaginary
+$\poly(n+p)$ fractional bits" (Theorem A.1). Under the manuscript's promise itself (each real and imaginary
 coordinate of `U_in - U` within `τ/(2N)`, `τ = Prm.tauMs n p`, Section E.6.3), for the same inputs of
 `Prm.inExp n p` fractional bits, the same clauses are `Refined.RS.thm_main_elementary_coord_tau`.
 -/

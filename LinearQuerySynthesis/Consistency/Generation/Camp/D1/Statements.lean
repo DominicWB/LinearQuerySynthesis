@@ -6,16 +6,16 @@ import LinearQuerySynthesis.Consistency.WireEvaluation
 set_option autoImplicit false
 
 /-!
-* l.861 (Theorem A.1): "The time to compile $f$, its Boolean circuit size and the cost of evaluating one
+* Theorem A.1: "The time to compile $f$, its Boolean circuit size and the cost of evaluating one
  bit are each bounded by $N^4\poly(n+p)$ bit operations or gates, as appropriate."
-* l.1947 (the model): "Charging indexing, reads and writes by the lengths of the indices and values, as
+* Appendix E.6.6 (indexed bit-cost model): "Charging indexing, reads and writes by the lengths of the indices and values, as
  well as the time to write the gate identifiers (we call this the indexed bit-cost model), adds only a
  polynomial in $n+p$ to the cost per scalar operation."
-* l.880 (Theorem A.2): "In the indexed bit-cost model, evaluating its explicit gate list at one input
+* Theorem A.2: "In the indexed bit-cost model, evaluating its explicit gate list at one input
  takes $\mathcal{O}(Sv)$ bit operations and generating the list takes $\mathcal{O}(Sv^2)$, where
  $v=\Theta\bigl(\log(N\log(1/\eps))\bigr)$."
-* l.55 (abstract, Table 1): "our deterministic classical compiler constructs a Boolean circuit for the
- oracle and writes its gate list in $\mathcal{O}(N^3 n^4)$ bit operations at fixed accuracy."
+* Section 5.5 and Table 1: at fixed accuracy, generating and writing the gate list takes
+ $\mathcal{O}(N^3 n^4)$ bit operations.
 -/
 
 namespace LinearQuerySynthesis
@@ -120,7 +120,7 @@ abbrev Aw (n p : ℕ) : ℕ := Refined.Bin.OW.width n p (Refined.RS.rCh n p)
 noncomputable abbrev Gw (n p : ℕ) (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p))) : List Gt :=
   (Refined.WireM.oracleCircW n p (Refined.RS.rCh n p) Uin).gates
 
-/-- **Compile time `N⁴ poly(n + p)`** (Theorem A.1, l.861), for a family `G` of gate lists with `A n p` input
+/-- **Compile time `N⁴ poly(n + p)`** (Theorem A.1), for a family `G` of gate lists with `A n p` input
 wires: one fixed program writes the serialised list at the evaluator's field width within `C N⁴ T^k`,
 `T = 2000 (n + p + 1)`. -/
 def GenTimeA1 (A : ℕ → ℕ → ℕ)
@@ -131,7 +131,7 @@ def GenTimeA1 (A : ℕ → ℕ → ℕ)
       (C * ((2 ^ n) ^ 4 * Prm.Tb n p ^ k))
 
 
-/-- **Generation time at fixed accuracy** (Table 1, abstract l.55: `O(N³ n⁴)`), for a family `G` of gate
+/-- **Generation time at fixed accuracy** (Table 1 and Section 5.5: `O(N³ n⁴)`), for a family `G` of gate
 lists with `A n p` input wires: one fixed program writes the serialised list at the evaluator's field width
 within `C_p N³ (n + 1)⁴`. -/
 def GenTimeA2Fixed (A : ℕ → ℕ → ℕ)
@@ -141,7 +141,7 @@ def GenTimeA2Fixed (A : ℕ → ℕ → ℕ)
     Writes P (inU n p Uin) (serial (EvaluateBit.width (A n p) (G n p Uin).length) (G n p Uin))
       (C * ((2 ^ n) ^ 3 * (n + 1) ^ 4))
 
-/-- **Generation time at every accuracy** (Theorem A.2, l.880: `O(S v²)`), for a family `G` of gate lists
+/-- **Generation time at every accuracy** (Theorem A.2: `O(S v²)`), for a family `G` of gate lists
 with `A n p` input wires. -/
 def GenTimeA2At
     (eligible : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → Prop) (A : ℕ → ℕ → ℕ)

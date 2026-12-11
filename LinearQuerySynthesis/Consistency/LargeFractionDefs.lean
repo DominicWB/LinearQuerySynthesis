@@ -99,7 +99,7 @@ def g0Ent (p : ℕ) : XE :=
   if p < s * s then (if p / s = p % s then .e (.cst (2 ^ (2 * c))) else .e (.cst 0)) else .e (.cst 0)
 
 /-- `G_{u+1} = G_u - x x†` at `(a, j)`: real part `t = 0`, imaginary part `t = 1`
-("form `G_{j+1} = G_j - x x†`", l.2511). -/
+("form `G_{j+1} = G_j - x x†`", before Eq. (H.13)). -/
 def gEnt (u a j t : ℕ) : XE :=
   if t = 0 then
     .e (.sub (.var (grI m s u a j)) (.add (.mul (.var (yrI s u a)) (.var (yrI s u j)))
@@ -431,7 +431,7 @@ def LTb (M : ℤ) : ℤ := (2 * (s : ℤ) + 400) * (M * M)
 
 end BoundDefs
 
-/-! ### The H.2 parameters (l.2506-2516) and the circuit of the scan of the first `16 s` rows -/
+/-! ### The parameters in Eqs. (H.12)–(H.13) and the circuit of the scan of the first `16 s` rows -/
 
 section H2
 

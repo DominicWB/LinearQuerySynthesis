@@ -7,9 +7,9 @@ Route. No P1 statement is used.
   `l̃ = r̃ (15·2^b R) r̃† ≥ 0` for every integer row `r̃` (`lN_nonneg_of_pd`). Hence
   `D = 120·2^{b+2c} + σ̂ l̃ ≥ 2^{b+2c}`: on rejection `σ̂ = 1` and `l̃ ≥ 0`; on acceptance
   `σ̂ = -7` and `x₁ ≥ 0` gives `8 l̃ < 135·2^{b+2c}`.
-* `|15·2^b R_{aj}| ≤ 15·2^b Tr R ≤ 15·2^{b+14} s` (`lfScan_rtr_le`, `c Tr R ≤ m₀`, l.2532),
-  `0 ⪯ G ⪯ I` (`lfScan_G`, l.2511), and the copy has norm at most `1` (the steps of
-  `Exec.lfRows_spec`, l.2506).
+* `|15·2^b R_{aj}| ≤ 15·2^b Tr R ≤ 15·2^{b+14} s` (`lfScan_rtr_le`, `c Tr R ≤ m₀`, after Eq. (H.18)),
+  `0 ⪯ G ⪯ I` (`lfScan_G`, before Eq. (H.13)), and the copy has norm at most `1` (the steps of
+  `Exec.lfRows_spec`, Appendix H.2, before Eq. (H.12)).
 * `lfSel_eq`: the accepted rows of the scan, as indices, are the rows with acceptance bit `1`
   (`lf_acc_map`), and the first `s` of them are those with `C_u < s` (`SelC.take_filter`).
 -/
@@ -206,7 +206,7 @@ section Copy
 variable {k s : ℕ}
 
 /-- The selection copy `(255/256) rnd(V'_{:,S})` is a contraction (`Exec.lfRows_spec`,
-l.2506: `(255/256)(1 + 1/1024 + 1/1024) < 1`). -/
+Appendix H.2, before Eq. (H.12): `(255/256)(1 + 1/1024 + 1/1024) < 1`). -/
 theorem lfCopy_norm_le (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
     {e : ℝ} (hUe : ‖cm V' - U‖ ≤ e) (he1 : e ≤ 1 / 1024) : ‖cm (lfCopy V')‖ ≤ 1 := by
@@ -393,9 +393,9 @@ variable {k s : ℕ}
 
 /--
  **The bounds hold for the H.2 scan** of the first `16 s` rows of the copy (from
-`lfScan_potential` (`R` positive definite), `lfScan_rtr_le` (`c Tr R ≤ m₀`, ms l.2532),
-`lfScan_G` (`G = I - Σ x x†`, l.2511), the copy's `‖·‖ ≤ 1`, `lfTruth`, `lfAcc_truth`). The
-hypotheses are those of `Exec.lfRows_spec` (ms l.2504-2506: `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`),
+`lfScan_potential` (`R` positive definite), `lfScan_rtr_le` (`c Tr R ≤ m₀`, after Eq. (H.18)),
+`lfScan_G` (`G = I - Σ x x†`, before Eq. (H.13)), the copy's `‖·‖ ≤ 1`, `lfTruth`, `lfAcc_truth`). The
+hypotheses are those of `Exec.lfRows_spec` (Appendix H.2, hypotheses before and after Eq. (H.12): `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`),
 and the input words hold the copy's numerators.
 -/
 theorem lfBounds_copy (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)

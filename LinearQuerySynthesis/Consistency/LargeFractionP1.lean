@@ -281,7 +281,7 @@ theorem lfStep_G_num {ρ : Type*} {X : Matrix ρ (Fin s) QC} {st : LFState ρ s}
     ring
 
 /-- **The rounded update of `R` in numerators of `15 R`.** ms Eq. (H.2) (`eq:stream-update`) with
-the downward rounding of l.2516: after the step on row `i` with acceptance bit `acc`, `15 R`
+the downward rounding specified after Eq. (H.13): after the step on row `i` with acceptance bit `acc`, `15 R`
 has the numerators `nRe15`, `nIm15` at scale `2^b`. `hD`: the floor quotient is by `15 D`, `D > 0`
 (always true in the scan, `lfBounds_copy`). -/
 theorem lfStep_num {ρ : Type*} {X : Matrix ρ (Fin s) QC} {st : LFState ρ s} {i : ρ}

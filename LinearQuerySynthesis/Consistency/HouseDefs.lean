@@ -26,7 +26,7 @@ variable {X : Type*} [Fintype X] [DecidableEq X] {N : ℕ}
 
 end Total
 
-/-! ### 4. The circuit: one Boolean oracle, a reused work register (l.2198, l.2343-2345) -/
+/-! ### 4. The circuit: one Boolean oracle, a reused work register (Appendix G.1, “Implementation and total error”) -/
 
 section Circuit
 
@@ -62,7 +62,7 @@ noncomputable def reflW : WCirc Bool (K₁ N + K₂ N e) (HReg N e) :=
       (.seq (.gate (ctrl fun _ : Fin (N + 1) => zeroRefl N e))
         (WCirc.lift (Equiv.refl _) (prepW N e))))
 
-/-- **The diagonal operation** (`prop:householder`, l.2345): "loading the bits of its phase angle with one Boolean
+/-- **The diagonal operation** (Appendix G.1, “Implementation and total error”): "loading the bits of its phase angle with one Boolean
 query, rotating by that angle and erasing the bits with a second query". The record word of the
 data index is loaded into the record slot, the phase `e^{2πik/B}` of its residue field is applied,
 and the same lookup erases the word. -/
@@ -121,7 +121,7 @@ open _root_.LinearQuerySynthesis.Dense
 /-- The preparation accuracy: `e = p + n + 6`, so that `4N·2^{-e} ≤ ε/16`. -/
 def hhE (n p : ℕ) : ℕ := p + n + 6
 
-/-- The fixed-point working precision `t = p + 3n + 16` (`O(n + p)` bits, l.2209), so that
+/-- The fixed-point working precision `t = p + 3n + 16` (`O(n + p)` bits, Proposition G.1), so that
 `c_QR N² 2^{-t} ≤ ε/(64N)`. -/
 def hhT (n p : ℕ) : ℕ := p + 3 * n + 16
 

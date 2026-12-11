@@ -6,7 +6,7 @@ set_option autoImplicit false
 /-!
 # Finite-field odd-powers generator `W11aa.g5_oddPowersA` and `W11aa.g5_oddPowersA_fits`
 
-Proves `W11aa.g5_oddPowersA` and `W11aa.g5_oddPowersA_fits` (`oracle_synthesis_10-12-26.tex:2661`).
+Proves `W11aa.g5_oddPowersA` and `W11aa.g5_oddPowersA_fits` (Appendix H.5, “Decoding at the requested depth”).
 -/
 
 namespace LinearQuerySynthesis
@@ -254,7 +254,7 @@ theorem g5_oddPowersA_sharpE : ∀ g, 4 ≤ g →
   exact ⟨fun b a => g5P g b a, 12000 * 3208005, fun b a Zi hb ha hg' hZi n p Uin _ =>
     g5_oddPowersA_sharp g hg b a Zi hb ha hg' hZi n p Uin⟩
 
-/-- **`W11aa.g5_oddPowersA`** (`oracle_synthesis_10-12-26.tex:2661`), derived from `g5_oddPowersA_sharpE`. -/
+/-- **`W11aa.g5_oddPowersA`** (Appendix H.5, “Decoding at the requested depth”), derived from `g5_oddPowersA_sharpE`. -/
 theorem g5_oddPowersA : ∀ g, 4 ≤ g →
     W1jB.EnvGenZAB (fun n p => 2 ^ n * (Prm.L n p + 1) * (n + 1) ^ 2 * (n + p + 1) ^ 2)
       (fun n p _ => D11G.envOdd n p) g 1 := by

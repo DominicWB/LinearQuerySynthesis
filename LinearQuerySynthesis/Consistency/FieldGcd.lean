@@ -180,7 +180,7 @@ theorem irreducible_dvd_X_pow_two_pow_sub_X_iff {g : (ZMod 2)[X]} (hg : Irreduci
   have h := hg.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X (n := n)
   rwa [Nat.card_zmod] at h
 
-/-- **ms l.2661**: "For each candidate test irreducibility by iterated squaring of `X` modulo that
+/-- **Appendix H.5, “Decoding at the requested depth”**: "For each candidate test irreducibility by iterated squaring of `X` modulo that
 polynomial and taking gcds with `X^{2^i} - X` for `i ≤ ⌊m/2⌋`. Every reducible polynomial has an
 irreducible factor of degree at most `m/2`; that factor divides `X^{2^i} - X` at its degree `i`.
 An irreducible polynomial passes all the tests."  Same hypotheses as `irrTest_iff`. -/

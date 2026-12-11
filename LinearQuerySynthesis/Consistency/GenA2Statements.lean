@@ -7,14 +7,14 @@ import LinearQuerySynthesis.MainTheorem
 /-! Definitions and lemmas for `LinearQuerySynthesis.Consistency.GenA2Statements` (`NOp`, `EOp.num`, `NOp.code`, `codeL`, `QOut`, `QOut.code`, ...). -/
 
 /-!
-Manuscript clauses (oracle_synthesis_10-12-26.tex):
-* l.849 (Theorem A.1): "There is a uniform family of quantum circuits, one for each $n$ and $p$,
+Manuscript clauses:
+* Theorem A.1: "There is a uniform family of quantum circuits, one for each $n$ and $p$,
  generated in time polynomial in $n+p$ and independent of $U$."
-* l.873 (Theorem A.2): "For each $n,p$ we can generate in polynomial time, independently of the
+* Theorem A.2: "For each $n,p$ we can generate in polynomial time, independently of the
  target, a quantum oracle circuit".
-* l.2629: "All loop bounds, qubit assignments, phases of the shared reference state and target-independent attenuation constants are
+* Appendix H.4: "All loop bounds, qubit assignments, phases of the shared reference state and target-independent attenuation constants are
  computable in polynomial time in $n+p$; only the contents of the oracle depend on $U$."
-oracle_synthesis_10-12-26.tex:2742: "The quantum circuit can be generated in time
+* Theorem J.1: "The quantum circuit can be generated in time
 polynomial in $n+p$ and uses polynomially many qubits and elementary gates outside the oracle."
 -/
 
@@ -289,7 +289,7 @@ theorem goodA2_exists (n p : ℕ) : ∃ o, GoodA2 n p o := by
 
 /--
 **The qubit bound of Theorem A.1**:
-`(n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`, `ℓ = 1 + p + ⌈log₂(n + 1)⌉` (tex:856-860).
+`(n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`, `ℓ = 1 + p + ⌈log₂(n + 1)⌉` (Eq. (A.7)).
 -/
 def qA1 (n p : ℕ) : ℕ := (n + 1) * ellN n p * (n + Nat.clog 2 (ellN n p + 1))
 
@@ -518,7 +518,7 @@ end CEnumSigma
 /-! #### Computed constants of the terminal
 
 Definitions and theorems for the polynomial-time computable terminal attenuation and Givens constants
-(`oracle_synthesis_10-12-26.tex:2629`) are in `Consistency/GenA2U2Acc.lean` and
+(Appendix H.4) are in `Consistency/GenA2U2Acc.lean` and
 `Consistency/GenA2U2Att.lean`, imported here. -/
 
 

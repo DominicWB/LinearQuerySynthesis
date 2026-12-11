@@ -4,9 +4,9 @@ import LinearQuerySynthesis.Consistency.BitCircInputs
 /-! # Theorem A.1: the queried function on exactly its address-buffer input wires -/
 
 /-!
-Manuscript, `oracle_synthesis_10-12-26.tex` l.1661: "At each call, we correlate a zero-initialised oracle input
+Appendix E.4: "At each call, we correlate a zero-initialised oracle input
 buffer with the computational-basis values of the controls and the Hadamard-transformed mask, using
-CNOTs", and l.849: "a deterministic classical compiler constructs a Boolean circuit for a function
+CNOTs", and Theorem A.1: "a deterministic classical compiler constructs a Boolean circuit for a function
 `f`".
 
 In `Consistency/AddressBuffer.lean` every query of the elementary circuit reads only the

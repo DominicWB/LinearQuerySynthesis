@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 The manuscript's model for classical times ("Charging indexing, reads and writes by the lengths of the
 indices and values, as well as the time to write the gate identifiers (we call this the indexed bit-cost
-model)", `oracle_synthesis_10-12-26.tex:1947`), as a machine whose programs are first-order syntax and whose
+model)", Appendix E.6.6), as a machine whose programs are first-order syntax and whose
 cost is assigned by the interpreter alone.
 
 * **State** (`IBC.St`): registers `reg : ℕ → ℤ`, indexed arrays `arr : ℕ → ℕ → ℤ` (array `A`, index `i`) of

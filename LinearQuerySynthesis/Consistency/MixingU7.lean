@@ -16,7 +16,7 @@ density in `SU(d²)` together with their Lemma 3) and `CliffordTUniversal`.
 
 For the live manuscript derivation of `ScheduledBank.Mixing C₀` directly from
 `Cited.Boykin_Sec3`, `Published.BourgainGamburd_Theorem1`, and `Published.BHH_Theorem5_Item1`
-(matching `oracle_synthesis_10-12-26.tex`, without using Corollary 7), see
+(matching Appendix J.2, without using Corollary 7), see
 `LinearQuerySynthesis/Consistency/MixingBridge/MixingClosure.lean`
 (`Published.mixingHolds_of_published`).
 

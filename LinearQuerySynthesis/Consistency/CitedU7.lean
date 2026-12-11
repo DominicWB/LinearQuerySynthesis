@@ -56,7 +56,7 @@ theorem rankBigO_three : RankBigO 3 := by
   rw [one_mul, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   exact le_of_eq (by push_cast; ring)
 
-/-- **`RationalNineQuarters` from the published theorem** (`oracle_synthesis_10-12-26.tex:2755`,
+/-- **`RationalNineQuarters` from the published theorem** (Appendix J.1, proof of Theorem J.1,
 "Such a `k` exists by the definition of the exponent in terms of exact tensor rank, taking a
 slightly smaller exponent slack before choosing `k`"): an exponent `τ' < 9/4 + γ/2` of the set
 (`rankBigO_three`, `exists_lt_of_csInf_lt`), a side `k ≥ max(2, k₀)` with `c k^{τ'} ≤ k^{9/4+γ}`

@@ -266,7 +266,7 @@ def hhRegEquiv : CReg Bool (K₁ N + K₂ N e) (HReg N e) ≃
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **The query count** `4N + 2` (`O(N)` Boolean queries, l.2209) and unitarity. -/
+/-- **The query count** `4N + 2` (`O(N)` Boolean queries, Proposition G.1) and unitarity. -/
 theorem hhCirc_queries : (hhCirc N e).queries = 4 * N + 2 ∧ (hhCirc N e).IsUnitary := by
   refine ⟨?_, isUnitary_compile hh_hhW_isUnitary⟩
   rw [hhCirc, queries_compile]
@@ -302,7 +302,7 @@ noncomputable def hhB (κ : Fin N → Fin (Bn e)) (x : Fin N) : ℂ := binPhase 
 theorem hh_add_self {K : ℕ} (w : Fin K → ZMod 2) : w + w = 0 := by
   simpa using word_add_add_self 0 w
 
-/-- **The diagonal operation is exact on the clean register** (l.2345): load the record word of the
+/-- **The diagonal operation is exact on the clean register** (Appendix G.1, “Implementation and total error”): load the record word of the
 data index, apply its phase, erase the word. -/
 theorem hh_diagW_clean (y : Fin (N + 1) → Fin N → QC) (κ : Fin N → Fin (Bn e)) (x : Fin N) :
     (diagW N e).evalW (fun t r => hhWords N e y κ t (0, r)) * ket (pClean x : Dense.Reg N e) =
@@ -435,7 +435,7 @@ theorem hh_Pv_eq (v : Fin (N + 1) → Fin N → ℂ) :
 
 variable (N e)
 
-/-- **The circuit realises `H_1 ⋯ H_N V₀` on the clean workspace** (l.2343-2353): for unit vectors
+/-- **The circuit realises `H_1 ⋯ H_N V₀` on the clean workspace** (Eq. (G.2) and Appendix G.1, “Implementation and total error”): for unit vectors
 `v σ` supplied as `y σ` within `2^{-e}/10`, and unit phases `φ` supplied as residues `κ` with
 `|e^{2πiκ_x/B} - φ_x| ≤ η`, the oracle circuit is within `4N·2^{-e} + η` of
 `J R_N ⋯ R_1 diag(φ)`, where `R_σ` is the reflection about `v σ`, applied at step `σ`; step `N` is the

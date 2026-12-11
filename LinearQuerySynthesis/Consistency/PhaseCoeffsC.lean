@@ -17,7 +17,7 @@ namespace CoefG
 
 open Exec Gen
 
-/-- **ms l.2675: "For a nonzero dyadic amplitude, dividing its real and imaginary parts by its
+/-- **Appendix H.5: "For a nonzero dyadic amplitude, dividing its real and imaginary parts by its
 modulus gives the two coefficients of its phase; a zero entry receives the fixed default."**
 The counted form of `Coeffs.phaseCoeffs` (two quotients and two integer square roots,
 `sqrtRatioC`). -/

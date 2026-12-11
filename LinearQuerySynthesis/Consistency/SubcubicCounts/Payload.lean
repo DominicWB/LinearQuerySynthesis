@@ -85,7 +85,7 @@ theorem payPart_at {C₀ n p i : ℕ} (H : ChildFrame C₀ n p i (final C₀ n p
 
 /--
  **PAY.** The payload block is well formed and carries the eight record words.
-`oracle_synthesis_10-12-26.tex:2934`: "one requested encoder column takes O(L) matrix-vector
+Appendix J.3, “Full cost and coherent execution”: "one requested encoder column takes O(L) matrix-vector
 products on d rows... Selecting the input column, calculating its interval masses, and looking
 up the requested preparation data by a bounded scan each fit d^2 poly(n+p)".
 Hypotheses: `hi` level range; `ct` is produced by `ComplexStageExponent.linked` for the fixed formula;

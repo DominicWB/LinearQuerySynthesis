@@ -4,8 +4,8 @@ import LinearQuerySynthesis.Consistency.SubcubicHeader.File
 /-!
 # The self-describing gate-list file of Theorem A.2 at fixed accuracy
 
-`oracle_synthesis_10-12-26.tex:883` ("evaluating the compiled list at one input costs
-`O(N³n³)` bit operations") and `:2725` ("the time to evaluate it at any input"). In
+Appendix A.2 after Theorem A.2 ("evaluating the compiled list at one input costs
+`O(N³n³)` bit operations") and Appendix I ("the time to evaluate it at any input"). In
 `Refined.RS.GenA2.thm_main_gen_D_fixed_p_joint` the evaluator `BitEval.evalBits v G inp code` takes
 the operand width `v` and the gate count `G` as arguments taken from the circuit, not from the
 written list. This module states the self-contained form:

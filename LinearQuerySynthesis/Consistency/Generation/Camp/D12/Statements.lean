@@ -59,7 +59,7 @@ def cstW : XK → ℤ → ℕ
 /-!  ## One constant instruction, divide-and-conquer bit extraction -/
 
 /--
- **The constant twin**. Manuscript l.2678: the public constants are part of the work counted in
+ **The constant twin**. Appendix H.5, “Evaluation and generation”: the public constants are part of the work counted in
 `S`; their bits are written by fixed loops. One program family `P b a` writes the `W` constant gates of the
 instruction `cst c` (the value of the package's `xcompInsC`: `natG W (c mod 2^W)`, wires `k, …, k + W - 1`),
 stores the result word at row `m`, advances the gate counter by `W`, and keeps the frame, at index width `Zs`,

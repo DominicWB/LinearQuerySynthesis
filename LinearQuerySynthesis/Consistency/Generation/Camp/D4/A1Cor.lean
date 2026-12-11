@@ -146,7 +146,7 @@ theorem A1_eval_cube :
     _ = 8 * (CA + CG + 4) * K * ((2 ^ n) ^ 3 * (n + p + 1) ^ 14) := by rw [← hm]; ring
 
 /-- **Theorem A.1, the Boolean circuit size and the cost of evaluating one bit**
-(`oracle_synthesis_10-12-26.tex:861`: "The time to compile $f$, its Boolean circuit size and the cost
+("The time to compile $f$, its Boolean circuit size and the cost
 of evaluating one bit are each bounded by $N^4\poly(n+p)$ bit operations or gates, as appropriate.")
 for the function `f = OW.oracleBitWire n p (rCh n p) U_in` queried by the circuit of
 `RS.thm_main_elementary`: its Boolean circuit `WireM.oracleCircW` computes `f` at every address and has

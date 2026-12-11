@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.DeterministicGeneration.CampD11.Statemen
 /-!
 # Standalone check, (proved): the schoolbook field product
 
-The field facts behind `fmulL` (`oracle_synthesis_10-12-26.tex:2659`, "Using a polynomial basis and
+The field facts behind `fmulL` (Appendix H.5, “Decoding at the requested depth”, "Using a polynomial basis and
 schoolbook reduction, a field product costs $\mathcal{O}(m^2)$ Boolean gates"):
 
 * `GFB.e_mul_e_shift`, `GFB.rt_shift`: in the polynomial basis `e_u e_v` depends only on `u + v`

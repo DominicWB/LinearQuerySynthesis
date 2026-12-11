@@ -14,8 +14,8 @@ rotation `dgC` `6 (3 K₂ + 4)² (…)` work wires. Here every gadget has `O(K�
 `uG_impl`, `udG_impl` with the three gadgets as parameters. All gadgets share ONE pool
 `Fin (320 K₂)` (each embedded into it; they run one after the other and leave it clean).
 
-Manuscript: oracle_synthesis_10-12-26.tex:1374-1382 (Lemma D.1, "Erasing the interval offset")
-and 1387-1389 ("The comparison, subtraction, variable Hadamards and reflections about all-zero
+Manuscript: proof of Lemma D.1 in Appendix D.3 ("Erasing the interval offset")
+and its workspace estimate ("The comparison, subtraction, variable Hadamards and reflections about all-zero
 register states require at most a number of temporary work qubits linear in their register
 lengths").
 -/
@@ -380,7 +380,7 @@ theorem udLG_lin_of {η : ℝ} {L lenD Cd : ℕ} (hCd : Cd ≤ 320)
  **The gate `ctrl U†` of `prepG`** (the matrix and error of
 `Elem.udG_impl`: flag rotation, Hadamards on the low offset bits with the mask flip, reflection
 about zero), with at most `320 K₂` ancillas and `10⁶ K₂ (L + 1)` gates. Manuscript: Lemma D.1,
-"Erasing the interval offset" (tex:1374-1382) and tex:1387-1389. Stated for the dense register
+"Erasing the interval offset" and the workspace estimate in the proof of Lemma D.1 (Appendix D.3). Stated for the dense register
 only: for general `PPar` the mask flip needs `48 · 2^{Kh}` wires, linear only when
 `2^{Kh} ≤ 2 (q + 1)` (true at `ppD`, `Kh = ⌈log₂(q + 1)⌉`).
 -/

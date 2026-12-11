@@ -2,7 +2,7 @@ import LinearQuerySynthesis.Consistency.LinUdL
 
 /-! # Corollary D.2 with a linear number of wires (`cor42_elementary_linear`) -/
 
-/-! Manuscript: oracle_synthesis_10-12-26.tex:1418-1422 (`cor:state`). -/
+/-! Manuscript: Corollary D.2 (`cor:state`). -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
 

@@ -134,7 +134,7 @@ section Exec
 variable {ρ : Type*} {s : ℕ}
 
 /-- The state of the scan: the stored inverse `R`, the remaining-Gram matrix `G_j` ("we now keep
-one extra `s × s` matrix", l.2504) and the accepted rows in order. -/
+one extra `s × s` matrix", opening paragraph of Appendix H.2) and the accepted rows in order. -/
 structure LFState (ρ : Type*) (s : ℕ) where
   R : Matrix (Fin s) (Fin s) QC
   G : Matrix (Fin s) (Fin s) QC
@@ -473,7 +473,7 @@ section Spec
 
 variable {ρ : Type*} [Fintype ρ] [DecidableEq ρ] {s : ℕ}
 
-/-- **The remaining-Gram matrix is exact**: `G_j = I - Σ_{i ≤ j} x_i x_i†` (l.2511). -/
+/-- **The remaining-Gram matrix is exact**: `G_j = I - Σ_{i ≤ j} x_i x_i†` (before Eq. (H.13)). -/
 theorem lfScan_G (b : ℕ) (X : Matrix ρ (Fin s) QC) (rows : List ρ) (hnd : rows.Nodup) :
     cm (lfScan b X rows).G = 1 - rowGram (cm X) rows.toFinset := by
   revert hnd

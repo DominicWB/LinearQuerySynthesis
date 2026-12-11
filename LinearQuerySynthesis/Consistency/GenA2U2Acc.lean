@@ -54,7 +54,7 @@ def abE (r E : ℕ) (j : Fin E) : ℤ × ℤ :=
 
 /-! #### Computed constants of the terminal
 
-Computes the terminal attenuation and Givens constants (`oracle_synthesis_10-12-26.tex:2629`,
+Computes the terminal attenuation and Givens constants (Appendix H.4,
 "target-independent attenuation constants are computable in polynomial time"). -/
 
 /-- `(T_n(x), T_{n+1}(x))`, the Chebyshev polynomials by their recurrence. -/

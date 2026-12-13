@@ -31,7 +31,7 @@ end RegPerm
 open RegPerm
 
 /--
- **Theorem A.1 with its oracle as one Boolean circuit, clean workspace, for a designated data
+ **Equal-register synthesis with its oracle as one Boolean circuit, clean workspace, for a designated data
 register and work state.** For EVERY splitting `e₀` of the register basis into data and work and
 EVERY work basis state `w₁` (in particular the all-zero state): one quantum circuit `C` with at
 most `3(4680 n + 106)` queries such that, with every query answered by running the Boolean circuit
@@ -79,7 +79,7 @@ theorem oracle_synthesis_circuit_reg_w (n p : ℕ)
     exact diamond_pm_mul _ _ _ hd
 
 /--
- **Theorem A.1 with its oracle as one Boolean circuit, discarded workspace, for a designated
+ **Equal-register synthesis with its oracle as one Boolean circuit, discarded workspace, for a designated
 data register and work state.** For EVERY splitting `e₀` of the register basis into data and work
 and EVERY work basis state `w₁` (in particular the all-zero state): one quantum circuit with at
 most `4680 n + 106` queries such that, with every query answered by running the Boolean circuit

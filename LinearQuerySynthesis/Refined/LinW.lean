@@ -560,7 +560,7 @@ theorem estar_sq_le {L : ℕ} (hL : 1 ≤ L) : estar L ^ 2 ≤ 4 * L + 9 := by
   unfold estar at this ⊢
   omega
 
-/-! ### At the parameters of Theorem A.2 -/
+/-! ### At the parameters of Theorem A.1 -/
 
 section Top
 
@@ -591,7 +591,7 @@ theorem Y0_eq : Y0 n p r = (n + 1) * Prm.L n p + (n + p + 1) + r := rfl
 theorem Kh_le_qQ : Prm.Kh n p ≤ Prm.qQ n p :=
   Nat.clog_le_of_le_pow (Nat.succ_le_of_lt Nat.lt_two_pow_self)
 
-/-- **The linear envelope at the parameters of Theorem A.2**, with `Y = 1120 ((n+1) L + b + r)`. -/
+/-- **The linear envelope at the parameters of Theorem A.1**, with `Y = 1120 ((n+1) L + b + r)`. -/
 theorem envL_top : EnvL (1120 * Y0 n p r) (Prm.K₁ n p) (Prm.qQ n p) (Prm.Kh n p) r
     (Prm.D n p + 3) (Prm.L n p) (fieldDeg n) := by
   have hK := K₁_sharp n p
@@ -636,7 +636,7 @@ theorem addrW_lin : OW.jW n + 3 + OW.locW n p ≤ 5783 * Y0 n p r := by
   show Nat.size (Prm.J n) + 3 + (4 * Prm.K₁ n p + Prm.qQ n p) ≤ 5783 * Y0 n p r
   omega
 
-/-- **The elementary gates of the compiled circuit, Eq. (H.31)**: with the reference prepared once,
+/-- **The elementary gates of the compiled circuit, Eq. (H.13)**: with the reference prepared once,
 `gatesWR ≤ 2^43 (J + 1) ((n + 1) L + b + r) + 5484 r ⌈log₂(L + 1)⌉`, `b = n + p + 1`. -/
 theorem gatesWR_lin : gatesWR n p r ≤
     2 ^ 43 * ((Prm.J n + 1) * Y0 n p r) + 5484 * (r * Nat.clog 2 (Prm.L n p + 1)) := by
@@ -677,7 +677,7 @@ theorem gatesWR_lin : gatesWR n p r ≤
   rw [e2]
   omega
 
-/-- **The wires of the compiled circuit, Eq. (H.32)**: at most `2^25 (J + 1) ((n + 1) L + b + r)`,
+/-- **The wires of the compiled circuit, Eq. (H.14)**: at most `2^25 (J + 1) ((n + 1) L + b + r)`,
 `b = n + p + 1`. -/
 theorem qubitsW_lin : qubitsW n p r ≤ 2 ^ 25 * ((Prm.J n + 1) * Y0 n p r) := by
   have h := envL_top n p r
@@ -1046,7 +1046,7 @@ theorem R_fixed : rCh n p * Nat.clog 2 (Prm.L n p + 1) ≤
   calc rCh n p * Nat.clog 2 (Prm.L n p + 1) ≤ 2413 * (p + 1) ^ 2 * (c * c) := h1.trans h2
     _ ≤ 2413 * (p + 1) ^ 2 * ((n + 1) ^ 2 * c) := Nat.mul_le_mul_left _ h3
 
-/-- **Eq. (H.31) at fixed accuracy**: `O_p(n² log(n+1))` elementary gates at the precision of the
+/-- **Eq. (H.13) at fixed accuracy**: `O_p(n² log(n+1))` elementary gates at the precision of the
 channel theorems. -/
 theorem gatesWR_fixed : gatesWR n p (rCh n p) ≤
     2 ^ 62 * (p + 1) ^ 2 * ((n + 1) ^ 2 * Nat.clog 2 (n + 2)) := by
@@ -1077,7 +1077,7 @@ theorem gatesWR_fixed : gatesWR n p (rCh n p) ≤
   rw [hX] at hg h2
   omega
 
-/-- **Eq. (H.32) at fixed accuracy**: `O_p(n² log(n+1))` qubits at the precision of the channel
+/-- **Eq. (H.14) at fixed accuracy**: `O_p(n² log(n+1))` qubits at the precision of the channel
 theorems. -/
 theorem qubitsW_fixed : qubitsW n p (rCh n p) ≤
     2 ^ 44 * (p + 1) * ((n + 1) ^ 2 * Nat.clog 2 (n + 2)) := by

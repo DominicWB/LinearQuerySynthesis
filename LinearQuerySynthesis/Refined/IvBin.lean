@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Refined.WireOracle
 /-!
 # The preparation family with coefficient rotations on the words of `oracleBitWire`
 
-The coefficient record words `CoefR.cwC` keep the record part of Theorem A.1: the index of
+The coefficient record words `CoefR.cwC` keep the record part of the equal-register construction: the index of
 `(l, d, k)` in mixed radix, from which the left end and the length are read by a division. The
 words of the wire oracle, `CoefW.cwW`, store `l` and `d` in `q + 1` bits each and `k` in `β` bits,
 followed by the same coefficient fields (the width `h_d`, the flag coefficients and the phase

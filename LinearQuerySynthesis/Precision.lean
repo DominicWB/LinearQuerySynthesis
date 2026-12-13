@@ -303,7 +303,7 @@ theorem robust_row_bound {d s : ℕ} (hd : 0 < d) (hs : 128 * s ≤ d) {e : ℝ}
   nlinarith
 
 /-- **The robust row choice**. Let `Y` be the exact contraction and `Y'` a computed
-matrix with `‖Y' - Y‖ ≤ e ≤ 1/16`. Any rows passing the barrier certificate of Lemma B.1 for the
+matrix with `‖Y' - Y‖ ≤ e ≤ 1/16`. Any rows passing the barrier certificate of the moving-barrier lemma `lemma_2_1` for the
 rational frame `(16/17) Y'` give a block of the *exact* matrix of norm below `1/2`, and such rows
 exist. -/
 theorem robust_selection {ρ σ : Type*} [Fintype ρ] [Fintype σ] [DecidableEq ρ] [DecidableEq σ]

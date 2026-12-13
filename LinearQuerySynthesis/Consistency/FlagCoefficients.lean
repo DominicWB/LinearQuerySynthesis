@@ -1,7 +1,7 @@
 import LinearQuerySynthesis
 
 /-!
-# Appendix H.4 coefficients: the flag bounds for every interval length
+# Appendix H.2 coefficients: the flag bounds for every interval length
 
 * `Refined.CoefR.flagCN_err_all`, `flagSN_err_all`: the flag cosine and sine numerators are within
   `2^{-r}` of `cos(θ_d/2)`, `sin(θ_d/2)` for every `d`, the empty interval included (the package

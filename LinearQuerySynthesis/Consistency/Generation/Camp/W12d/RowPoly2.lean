@@ -174,7 +174,7 @@ theorem envWRBb_tn_le (A : Atoms n p r Λ Lg) :
 theorem envB_restr_envWRBb (A : Atoms n p r Λ Lg) : EnvB (restr snR stR (envWRBb n p r)) (Λ ^ 5000) :=
   envB_restr (envWRBb_en_le A) (envWRBb_tn_le A)
 
-/-- **The basic sizes at the index width of Theorem A.2**: `Λ = 2^(2000 v_{A.2})`, `r = r_Ch`. -/
+/-- **The basic sizes at the index width of Theorem A.1**: `Λ = 2^(2000 v_{A.1})`, `r = r_Ch`. -/
 theorem atoms_vA2 (n p : ℕ) : Atoms n p (RS.rCh n p) (2 ^ (2000 * vA2 n p)) (2000 * vA2 n p) := by
   have hv : vA2 n p = 1 + n + Nat.clog 2 (n + p + 3) := rfl
   have hc : n + p + 3 ≤ 2 ^ Nat.clog 2 (n + p + 3) := Nat.le_pow_clog (by norm_num) _

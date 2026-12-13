@@ -7,9 +7,9 @@ import LinearQuerySynthesis.Refined.StageLoc
 import LinearQuerySynthesis.Refined.IvBin
 
 /-!
-# The refined circuit with coefficient preparations for any evaluator (Appendix H.4)
+# The refined circuit with coefficient preparations for any evaluator (Appendix H.2)
 
-The recursion of `BinEvaluator.lean` for the circuit of Appendix H.4: every stage is the stage with
+The recursion of `BinEvaluator.lean` for the circuit of Appendix H.2: every stage is the stage with
 local reflections `stageCL` and the terminal is `termCX`, both with the preparations of a
 `PrepFamX`. The words of every level are those of the evaluator's records, and they are written as
 the words `OW.wordW` of the wire oracle at the fields of the register: the local field of the level
@@ -194,7 +194,7 @@ variable (J L nR K₁ KW : ℕ) {Q B : ℕ} [NeZero Q] [NeZero B] {F' : Type} [F
   [DecidableEq F'] (P : PrepFamX KW Q B F') (F : PrepFam KW Q B) (d₀ : ℕ) (hd0 : 1 ≤ d₀)
   (s : ℕ → ℕ) (RR : (s k : ℕ) → BGrid L nR × (Fin (L + 1) × Fin k) → Recs (TgR L s (Fin k)))
 
-/-- **The level specification of the circuit of Appendix H.4**: one circuit `c` on a register `R`
+/-- **The level specification of the circuit of Appendix H.2**: one circuit `c` on a register `R`
 (its index on `Fin d ⊕ Fin L`, the clean rest `rw₀`), words `wd o` from an evaluator output `o`,
 the grid points `hist y` of the levels and the local fields `loc t y` of a lookup `t` read from the
 register, such that the circuit is unitary, reads the tags of the levels up to `i`, makes
@@ -258,7 +258,7 @@ theorem levelSpecX_zero (hcw : P.cw = F.cw) (hd1 : 1 ≤ d₀) (hd : d₀ < 256)
     rw [tPortMX, basisEmb_compress] at h
     exact h
 
-/-- **One stage of the circuit of Appendix H.4 for any evaluator**: from a level-`i` circuit with
+/-- **One stage of the circuit of Appendix H.2 for any evaluator**: from a level-`i` circuit with
 error `α` for every output good for its target, the stage with local reflections `stageCL` has error
 `α + 16(4^{-L} + η + 8(ε_U + ε_Φ))` for every stage output meeting the stage tolerances whose
 children are good for the exact child targets at every phase point; its words are those of
@@ -381,7 +381,7 @@ theorem levelSpecX_succ (hcw : P.cw = F.cw) {𝔽 : Type*} [Field 𝔽] [Decidab
     simp only [Matrix.of_apply, Matrix.sub_apply, Matrix.submatrix_apply, Equiv.apply_symm_apply]
     rfl
 
-/-- **The induction over the stages of the circuit of Appendix H.4 for any evaluator**: along
+/-- **The induction over the stages of the circuit of Appendix H.2 for any evaluator**: along
 dimensions `d_{i+1} = d_i + s_{i+1}` with `1 ≤ d_0 < 256`, every level `i ≤ J` satisfies
 `LevelSpecX` for the output trees `EvalTree` and the tolerances `Good`, with error
 `L_{26} (ν + ε) + 16 i (4^{-L} + η + 8 ε)`, `ε = ε_U + ε_Φ`, and the words of `OW.wordW`. -/
@@ -428,13 +428,13 @@ theorem levelSpecX_chain (hcw : P.cw = F.cw) {𝔽 : Type*} [Field 𝔽] [Decida
 
 end Spec
 
-/-! ### The parameters of Theorem A.2 -/
+/-! ### The parameters of Theorem A.1 -/
 
 section Top
 
 variable (n p r : ℕ)
 
-/-- **The coefficient preparations of the circuit** at the parameters of Theorem A.2: the family
+/-- **The coefficient preparations of the circuit** at the parameters of Theorem A.1: the family
 `IvB.famXW` on the words of the wire oracle. -/
 noncomputable def famXP : PrepFamX (OW.KWW n p r) (Prm.Q n p) (Prm.B n p) (IvC.FW r) :=
   IvB.famXW (Prm.qQ n p) (Prm.Kh n p) r (Prm.D n p + 3) (Prm.hKh n p)
@@ -444,7 +444,7 @@ theorem famXP_cw : (famXP n p r).cw = (OW.famW n p r).cw := rfl
 theorem famXP_err : (famXP n p r).εU + (famXP n p r).εΦ = 32 * (1 / 2 ^ r) :=
   IvB.famXW_err _ _ _ _ _
 
-/-- **The circuit of Appendix H.4 at the parameters of Theorem A.2, for any evaluator**: at the top
+/-- **The circuit of Appendix H.2 at the parameters of Theorem A.1, for any evaluator**: at the top
 level `J`, error `L_{26} (ν + 32·2^{-r}) + 16 J (4^{-L} + η + 256·2^{-r})` for every output good at
 the top, with the words of `OW.wordW` for the family `OW.famW n p r` of the wire oracle. -/
 theorem levelSpecX_top :

@@ -182,7 +182,7 @@ variable {J L nR K₁ q Kh r β : ℕ} {cw : RecT (2 ^ q) (2 ^ β) → QC → Fi
   {hd0 : 1 ≤ d₀} {s : ℕ → ℕ}
   {RR : (s k : ℕ) → BGrid L nR × (Fin (L + 1) × Fin k) → Recs (TgR L s (Fin k))}
 
-/-- **One stage of Appendix H.4 in elementary gates**: from a level-`i` specification with error
+/-- **One stage of Appendix H.2 in elementary gates**: from a level-`i` specification with error
 `α` and implementation error `ε`, the stage with local reflections gives level `i + 1` with the
 error of `levelSpecX_succ` and implementation error `24 εg + ε`, `εg = 2·e_*·8·2^{-r}` (the
 grid transforms); the degree register on `K₁` wires. -/
@@ -510,7 +510,7 @@ section Top
 
 variable (n p r : ℕ)
 
-/-- **The circuit of Appendix H.4 at the parameters of Theorem A.2 in elementary gates**: at the
+/-- **The circuit of Appendix H.2 at the parameters of Theorem A.1 in elementary gates**: at the
 top level `J`, the logical error of `levelSpecX_top`, the implementation error
 `53 d₀·8·2^{-r} + J·24·2 e_*·8·2^{-r}` and the counts `wRX`, `wPX`, `gCX` of level `J`. -/
 theorem levelSpecXEIA_top :

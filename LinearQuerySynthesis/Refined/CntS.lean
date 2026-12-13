@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.StgW5
 import LinearQuerySynthesis.Elem.CostStg
 
 /-!
-# Gate counts of a stage of Appendix H.4 in elementary gates
+# Gate counts of a stage of Appendix H.2 in elementary gates
 
 * `length_pSubWC_le`, `length_crC_le`, `length_phC_le`, `length_nRιC_le`, `length_rυC_le`,
   `length_udC_le`; **`gates_pOpsW_le`**: a preparation with the words of the wire oracle uses at

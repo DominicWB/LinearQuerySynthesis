@@ -35,7 +35,7 @@ theorem numsInL_of_B {Bd Zw : ℕ → ℕ → ℕ} {m : ℕ} {f : (n p : ℕ) �
   calc c * Prm.Tb n p ≤ c * (d * Zw n p) := Nat.mul_le_mul_left _ (hd n p)
     _ = c * d * Zw n p := by ring
 
-/-- `NumsInL` at A.1's index width `ZwA1 = Tb`. -/
+/-- `NumsInL` at `A1`'s index width `ZwA1 = Tb`. -/
 theorem numsInL_A1_of_B : type_of% @_root_.LinearQuerySynthesis.IBC.W1k.numsInL_of :=
   @_root_.LinearQuerySynthesis.IBC.W1k.numsInL_of
 
@@ -152,7 +152,7 @@ theorem first_cost_Tb (c k : ℕ) (hk : 5 ≤ k) (n p : ℕ) (Uin : UM n p) (hA 
   rw [Nat.mul_add]
   exact le_trans h1 (by omega)
 
-/-! ### The first stage's inputs of A.1 on the V path -/
+/-! ### The first stage's inputs of `A1` on the V path -/
 
 /-- **`CoreInV2L (BdA1 k) ZwA1 T` for every `k ≥ 5`** from the fields of the other units (stronger form:
 the target is `k = 12`). -/

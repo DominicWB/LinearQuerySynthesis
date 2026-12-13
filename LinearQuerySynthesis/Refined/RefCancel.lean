@@ -13,7 +13,7 @@ An elementary word circuit in which every Fourier transform prepares its phase-g
 uses it and unprepares it, `P ++ C ++ P†`, evaluates to the circuit in which only the cores `C`
 remain, conjugated by `P`, when every other operation leaves the wires of `P` alone and every word
 ignores them: the operations between two transforms commute with `P`, so `P† · Y · P = Y` and the
-reference is prepared once (Appendix H.4, "Fourier phase from a reusable register").
+reference is prepared once (Appendix H.2, "Fourier phase from a reusable register").
 
 * `LocalOn S M`: `M` acts on the wires `S` only; **`LocalOn.comm`**: matrices acting on
   complementary sets of wires commute.

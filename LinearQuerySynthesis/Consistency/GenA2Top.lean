@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.GenA2ChainS
 import LinearQuerySynthesis.Consistency.GenA2TopG
 
-/-! # Theorem A.2, explicit chain: the clauses of `refined_wire_sharp_channel_addr` for the explicit circuit `osE` (`osE_clauses`) -/
+/-! # Theorem A.1, explicit chain: the clauses of `refined_wire_sharp_channel_addr` for the explicit circuit `osE` (`osE_clauses`) -/
 
 /-!
 * `levelE_chain` (`GenA2ChainS.lean`): the level specification at every level of the explicit chain;
@@ -32,7 +32,7 @@ section TopE
 
 variable (n p : ℕ)
 
-/-- **The explicit circuit of Theorem A.2, compiled** (`refined_wire_compiled_ref_addr` at
+/-- **The explicit circuit of Theorem A.1, compiled** (`refined_wire_compiled_ref_addr` at
 `r = rCh n p` for `osE n p`): `26 J + 106` queries, at most `gatesWR` gates and `qubitsW` qubits,
 the data on the wires `dWE n p` of the clean codes, and the clean block within the package's error of
 `U` for every admissible oracle table. -/

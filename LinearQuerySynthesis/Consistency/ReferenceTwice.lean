@@ -1,8 +1,8 @@
 /-
-Fix (with `Consistency/RefTwice*.lean`): the hybrid argument of Appendix H.4, "Fourier phase from a reusable
+Fix (with `Consistency/RefTwice*.lean`): the hybrid argument of Appendix H.2, "Fourier phase from a reusable
 register", for a whole elementary word circuit with the reference prepared once.
 
-Appendix H.4 (phase-gradient reference): replace the prepared reference by the ideal
+Appendix H.2 (phase-gradient reference): replace the prepared reference by the ideal
 one (cost `γ`), every later use returns the ideal reference exactly, undo the preparation (cost
 `γ`): the preparation error is paid twice in the complete circuit.
 
@@ -20,7 +20,7 @@ one (cost `γ`), every later use returns the ideal reference exactly, undo the p
 -/
 import LinearQuerySynthesis.Refined.CmpW
 
-/-! # Section H.4: the hybrid argument that pays the reference preparation twice -/
+/-! # Appendix H.2: the hybrid argument that pays the reference preparation twice -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
 
@@ -239,7 +239,7 @@ variable {Y W A T : Type*} [Fintype Y] [DecidableEq Y] [Fintype W] [DecidableEq 
   [DecidableEq A] {K : ℕ}
 
 /-- **The preparation error of the reference is paid twice in the complete circuit**
-(Appendix H.4). Let `V` be the ideal preparation, a unitary on the wires `S`, and let the
+(Appendix H.2). Let `V` be the ideal preparation, a unitary on the wires `S`, and let the
 elementary circuit `P` prepare the reference with clean-input error `γ`
 (`‖P · emb - V · emb‖ ≤ γ`). If the elementary word circuit `o` (any number of transform cores,
 lookups and other gates) implements the word circuit `c` within `ε₀` on the ideal reference

@@ -11,7 +11,7 @@ import LinearQuerySynthesis.Budget
 
 The ports of `LinearQuerySynthesis.stage_bound` (`Synthesis.lean`),
 `LinearQuerySynthesis.stage_bound_coherent` (`Budget.lean`), and
-`LinearQuerySynthesis.exact_encoder_blocks` (`Synthesis.lean`) to the binary grid of Appendix H.3. Lemma C.1 enters through
+`LinearQuerySynthesis.exact_encoder_blocks` (`Synthesis.lean`) to the binary grid of Appendix H.1. Lemma C.1 enters through
 `lemma_3_1_binary`; the condition `2L < M` of the prime grid holds automatically
 (`2L < 2^{e_*}`).
 
@@ -52,7 +52,7 @@ theorem binCtrlFeedback_eq (coord : F →+ (Fin nR → ZMod 2)) (α : Fin s → 
 
 namespace Bin
 
-/-- **One reduction with explicit constants on the binary grid** (Appendices C–E, Appendix H.3). -/
+/-- **One reduction with explicit constants on the binary grid** (Appendices C–E, Appendix H.1). -/
 theorem stage_bound (coord : F →+ (Fin nR → ZMod 2)) (α : Fin s → F)
     {V : Matrix (κ ⊕ Fin s) (κ ⊕ Fin s) ℂ}
     (hV : V ∈ unitaryGroup (κ ⊕ Fin s) ℂ) (hD : ‖blkD V‖ ≤ 1 / 2) (hL1 : 1 ≤ L)

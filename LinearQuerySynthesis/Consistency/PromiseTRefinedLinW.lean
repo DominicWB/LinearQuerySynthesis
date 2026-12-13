@@ -46,7 +46,7 @@ section Sharp
 
 variable (n p r : ℕ)
 
-/-- `Refined.RS.refined_wire_sharp` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_sharp_w`. -/
+/-- `Refined.RS.refined_wire_sharp` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_sharp_w`. -/
 theorem refined_wire_sharp_tau (hr : p + 93 + 2 * Nat.clog 2 (16384 * (n + p + 1)) ≤ r) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -147,7 +147,7 @@ section Channel
 
 variable (n p : ℕ)
 
-/-- `Refined.RS.refined_wire_sharp_channel` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_sharp_channel_w`. -/
+/-- `Refined.RS.refined_wire_sharp_channel` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_sharp_channel_w`. -/
 theorem refined_wire_sharp_channel_tau :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p (rCh n p)) A)))

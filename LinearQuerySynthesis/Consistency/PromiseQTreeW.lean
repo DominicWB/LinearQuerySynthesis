@@ -1,13 +1,13 @@
 import LinearQuerySynthesis.Consistency.PromiseTol
 
-/-! # Theorem A.1: the evaluator induction with the manuscript's 16-recurrence -/
+/-! # Equal-register synthesis: the evaluator induction with the manuscript's 16-recurrence -/
 
 /-!
-## Theorem A.1 (channel statements) at the operator tolerance `tolW`, hence at the manuscript `τ`
+## Equal-register synthesis (channel statements) at the operator tolerance `tolW`, hence at the manuscript `τ`
 
 * `Exec.qTree_good_tl`: `qTree_good` of `Exec/QEval.lean` (its own proof) with the level tolerance
   `τ₀ 17^{-i}` replaced by any `tl` with `16 tl(i+1) + 2^{-(Dτ+5(i+1))} ≤ tl i` under a cap: the
-  feedback recurrence `e_j ≤ 16 e_{j-1} + τ_j` of the manuscript (Eq. `classicalerrorsum`).
+  feedback recurrence `e_j ≤ 16 e_{j-1} + τ_j` of the manuscript (Eq. (E.41)).
 * `qEval_goodTop_w`: the package's evaluator `Prm.qEval` (unchanged) is good for `U` whenever
   `‖U_q - U‖ ≤ Prm.tolW n p` (level tolerance `Prm.sT`, cap `Prm.capW`).
 * `oracle_synthesis_bit_w`, `oracle_synthesis_bitX_w`, `oracle_synthesis_bit_cleanX_w`: the channel
@@ -503,7 +503,7 @@ theorem oracle_synthesis_bit_cleanX_w (n p : ℕ) :
   exact ⟨w₀, eR, C, hu, h⟩
 
 
-/-- `oracle_synthesis_bitX` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_bitX_w`. -/
+/-- `oracle_synthesis_bitX` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_bitX_w`. -/
 theorem oracle_synthesis_bitX_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 1 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × Unit ≃
@@ -590,7 +590,7 @@ theorem oracle_synthesis_bitX_of_w (n p : ℕ) :
   exact ⟨w₀, eR, C, hCU, hCq, hW, fun U Uin hU =>
     hC U Uin (Prm.tolW_of_entry n p _ Uin hU)⟩
 
-/-- `oracle_synthesis_bit_cleanX` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_bit_cleanX_w`. -/
+/-- `oracle_synthesis_bit_cleanX` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_bit_cleanX_w`. -/
 theorem oracle_synthesis_bit_cleanX_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 3 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × (Bool × Bool) ≃

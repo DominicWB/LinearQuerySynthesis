@@ -6,9 +6,9 @@ import LinearQuerySynthesis.Refined.GridQft
 import LinearQuerySynthesis.Elem.WLift
 
 /-!
-# Exact implementation on one shared phase reference (Appendix H.4)
+# Exact implementation on one shared phase reference (Appendix H.2)
 
-H.4 prepares the phase-gradient reference once and lets every Fourier transform of the circuit use
+H.2 prepares the phase-gradient reference once and lets every Fourier transform of the circuit use
 it: with the ideal reference every controlled translation returns it exactly, so its preparation
 error is paid twice in the whole circuit. A gate-by-gate implementation on basis encodings
 (`Elem.WImpl`) cannot state this, because the ideal reference is not a basis state. Here the

@@ -1,13 +1,13 @@
 import LinearQuerySynthesis.Consistency.AddressBuffer
 import LinearQuerySynthesis.Consistency.BitCircInputs
 
-/-! # Theorem A.1: the queried function on exactly its address-buffer input wires -/
+/-! # Evaluating the queried function on the address-buffer wires -/
 
 /-!
-Appendix E.4: "At each call, we correlate a zero-initialised oracle input
-buffer with the computational-basis values of the controls and the Hadamard-transformed mask, using
-CNOTs", and Theorem A.1: "a deterministic classical compiler constructs a Boolean circuit for a function
-`f`".
+Theorem A.1 requires a Boolean circuit for the oracle function `f`. Here we study
+a variant that computes the address on clean wires before each query and uncomputes
+it afterwards. The construction in Appendix H.2 uses the retained phase qubits
+directly for the history part of the oracle input.
 
 In `Consistency/AddressBuffer.lean` every query of the elementary circuit reads only the
 `Kq + awq = Prm.widthX` wires of the address buffer, and it is answered by `qOracleA`: the run of
@@ -101,7 +101,7 @@ theorem bitOKA {U : unitaryGroup (Fin (2 ^ n)) ℂ}
   obtain ⟨h1, -, h3, h4⟩ := Prm.bitCircA_spec n p Uin U hU
   exact ⟨h1, h3, fun a => h4 a⟩
 
-/-- **Theorem A.1 in elementary gates, the clean block, with the queried function on exactly its
+/-- **Equal-register synthesis in elementary gates, the clean block, with the queried function on exactly its
 buffer wires.** `thm11_elementary_addr_block`, the query being the run of the Boolean circuit
 `Prm.bitCircA U_in` on the `Kq + awq = Prm.widthX` wires of the address buffer (`qWordA`,
 `qOracleB`). -/
@@ -170,7 +170,7 @@ theorem thm11_elementary_buf_block_rz (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ),
   rw [qOracleB_eq]
   exact ⟨bitOKA n p hU, hV, hB⟩
 
-/-- **Theorem A.1 in elementary gates with the rotation synthesis, the queried function on exactly
+/-- **Equal-register synthesis in elementary gates with the rotation synthesis, the queried function on exactly
 its buffer wires.** `thm11_elementary_addr_bit_rz` for `qOracleB`: every query reads only the
 `Kq + awq` wires of the address buffer and is answered by the run of the Boolean circuit
 `Prm.bitCircA U_in` on those wires; the channel that discards the workspace is within diamond norm

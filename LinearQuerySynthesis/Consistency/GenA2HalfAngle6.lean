@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Exec.ChildCost
 
-/-! # Theorem A.2, generation: the half-angle chain at precision b >= 6 -/
+/-! # Theorem A.1, generation: the half-angle chain at precision b >= 6 -/
 
 /-!
 Copies of `Exec.halfAngle_err`, `Exec.halfAngle_bd` and `Exec.halfAngleC_cost` with the hypothesis

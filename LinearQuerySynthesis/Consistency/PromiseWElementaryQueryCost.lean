@@ -117,7 +117,7 @@ end Gen
 namespace Elem
 
 /--
- **Theorem A.1 in elementary gates, three calls, with the queried function generated at a
+ **Equal-register synthesis in elementary gates, three calls, with the queried function generated at a
 closed cost.** `thm11_elementary_amp_gen` with the cost of the counted generator
 `Gen.qOracleC n p U_in W_d n_In cs` bounded by `2^102 N⁴ T^24` bit operations
 (`N = 2^n`, `T = 2000 (n + p + 1)`).

@@ -7,9 +7,9 @@ Route. No P1 statement is used.
   `l̃ = r̃ (15·2^b R) r̃† ≥ 0` for every integer row `r̃` (`lN_nonneg_of_pd`). Hence
   `D = 120·2^{b+2c} + σ̂ l̃ ≥ 2^{b+2c}`: on rejection `σ̂ = 1` and `l̃ ≥ 0`; on acceptance
   `σ̂ = -7` and `x₁ ≥ 0` gives `8 l̃ < 135·2^{b+2c}`.
-* `|15·2^b R_{aj}| ≤ 15·2^b Tr R ≤ 15·2^{b+14} s` (`lfScan_rtr_le`, `c Tr R ≤ m₀`, after Eq. (H.18)),
-  `0 ⪯ G ⪯ I` (`lfScan_G`, before Eq. (H.13)), and the copy has norm at most `1` (the steps of
-  `Exec.lfRows_spec`, Appendix H.2, before Eq. (H.12)).
+* `|15·2^b R_{aj}| ≤ 15·2^b Tr R ≤ 15·2^{b+14} s` (`lfScan_rtr_le`, `c Tr R ≤ m₀`, after Eq. (H.33)),
+  `0 ⪯ G ⪯ I` (`lfScan_G`, before Eq. (H.28)), and the copy has norm at most `1` (the steps of
+  `Exec.lfRows_spec`, Appendix H.5, before Eq. (H.27)).
 * `lfSel_eq`: the accepted rows of the scan, as indices, are the rows with acceptance bit `1`
   (`lf_acc_map`), and the first `s` of them are those with `C_u < s` (`SelC.take_filter`).
 -/
@@ -17,7 +17,7 @@ import LinearQuerySynthesis.Consistency.LargeFractionDefs
 import LinearQuerySynthesis.Consistency.LargeFractionBounds
 
 /-!
-# Appendix H.2: the semantic bounds of the scan and the selection bits
+# Appendix H.5: the semantic bounds of the scan and the selection bits
 
 Uses `LFBounds` imported from `Consistency/LargeFractionBounds.lean`.
 -/
@@ -99,7 +99,7 @@ theorem shift_onGrid (b : ℕ) (M : Matrix (Fin s) (Fin s) QC) (a c : Fin s) :
     · simp only [QC.sub_re, QC.mul_re, Matrix.one_apply_ne h, hm, QC.zero_re, QC.zero_im]; ring
     · simp only [QC.sub_im, QC.mul_im, Matrix.one_apply_ne h, hn, QC.zero_re, QC.zero_im]; ring
 
-/-- Every entry of the stored inverse after a step of the H.2 scan is on the grid. -/
+/-- Every entry of the stored inverse after a step of the H.5 scan is on the grid. -/
 theorem lfStep_onGrid (b : ℕ) (X : Matrix ρ (Fin s) QC) (st : LFState ρ s) (i : ρ)
     (a c : Fin s) : OnGrid b ((lfStep b X st i).R a c) := by
   simp only [lfStep, QArr.get_ofMat]
@@ -199,14 +199,14 @@ theorem lf_state_bounds [Fintype ρ] [DecidableEq ρ] {b : ℕ} {X : Matrix ρ (
 
 end Aux
 
-/-! ### The copy and the mesh of the H.2 instance (the steps of `Exec.lfRows_spec`) -/
+/-! ### The copy and the mesh of the H.5 instance (the steps of `Exec.lfRows_spec`) -/
 
 section Copy
 
 variable {k s : ℕ}
 
 /-- The selection copy `(255/256) rnd(V'_{:,S})` is a contraction (`Exec.lfRows_spec`,
-Appendix H.2, before Eq. (H.12): `(255/256)(1 + 1/1024 + 1/1024) < 1`). -/
+Appendix H.5, before Eq. (H.27): `(255/256)(1 + 1/1024 + 1/1024) < 1`). -/
 theorem lfCopy_norm_le (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
     {e : ℝ} (hUe : ‖cm V' - U‖ ≤ e) (he1 : e ≤ 1 / 1024) : ‖cm (lfCopy V')‖ ≤ 1 := by
@@ -254,7 +254,7 @@ theorem lfCopy_norm_le (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1
   rw [this]
   nlinarith [norm_nonneg Y0]
 
-/-- The mesh of the H.2 instance: `8 (16 s) s 2^{-b} ≤ 1/2048` (`Exec.lfRows_spec`). -/
+/-- The mesh of the H.5 instance: `8 (16 s) s 2^{-b} ≤ 1/2048` (`Exec.lfRows_spec`). -/
 theorem lf_mesh (hs1 : 1 ≤ s) (h16 : 16 * s ≤ k + s) :
     8 * (16 * (s : ℝ)) * s * (1 / 2 : ℝ) ^ onePassMeshBits (k + s) s ≤ 1 / 2048 := by
   have hd0 : (0 : ℝ) < ((k + s : ℕ) : ℝ) := by exact_mod_cast (show 0 < k + s by omega)
@@ -392,10 +392,10 @@ section P3
 variable {k s : ℕ}
 
 /--
- **The bounds hold for the H.2 scan** of the first `16 s` rows of the copy (from
-`lfScan_potential` (`R` positive definite), `lfScan_rtr_le` (`c Tr R ≤ m₀`, after Eq. (H.18)),
-`lfScan_G` (`G = I - Σ x x†`, before Eq. (H.13)), the copy's `‖·‖ ≤ 1`, `lfTruth`, `lfAcc_truth`). The
-hypotheses are those of `Exec.lfRows_spec` (Appendix H.2, hypotheses before and after Eq. (H.12): `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`),
+ **The bounds hold for the H.5 scan** of the first `16 s` rows of the copy (from
+`lfScan_potential` (`R` positive definite), `lfScan_rtr_le` (`c Tr R ≤ m₀`, after Eq. (H.33)),
+`lfScan_G` (`G = I - Σ x x†`, before Eq. (H.28)), the copy's `‖·‖ ≤ 1`, `lfTruth`, `lfAcc_truth`). The
+hypotheses are those of `Exec.lfRows_spec` (Appendix H.5, hypotheses before and after Eq. (H.27): `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`),
 and the input words hold the copy's numerators.
 -/
 theorem lfBounds_copy (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)

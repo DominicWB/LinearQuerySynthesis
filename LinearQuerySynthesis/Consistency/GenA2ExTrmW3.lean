@@ -1,7 +1,7 @@
 /- Supporting definitions and lemmas (`xatt_small_impl`, `xtrm_att_impl`). -/
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
-/-! ## Theorem A.2, explicit chain: explicit-definition terminal attenuation lemmas corresponding to `Refined.TrmW3` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition terminal attenuation lemmas corresponding to `Refined.TrmW3` -/
 
 /-!
 Re-proves `xatt_small_impl` and `xtrm_att_impl` under the explicit definitions of `Ex.Defs`.

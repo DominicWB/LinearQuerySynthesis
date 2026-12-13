@@ -5,12 +5,12 @@ set_option autoImplicit false
 /-!
 **Change.** In `CoreInV2.cost` and `TStageInV2.tmpl` the stage cost is `stepsCostV … (c * Zw n p) …` for some
 `c` chosen by the stage (`∃ c C`), as the stage's `xpLtV` bound already is. `GenOfV2` takes these inputs;
-**`genA2_of_genOfV2`** (proved) gives Theorem A.2's generation time from `GenOfV2` and the inputs at
-`Bd = SA2 · v_{A.2}²`, `Zw = v_{A.2}` through the proved `genA2_of_genStmtV` (`GenStmtV` unchanged:
+**`genA2_of_genOfV2`** (proved) gives Theorem A.1's generation time from `GenOfV2` and the inputs at
+`Bd = SA2 · v_{A.1}²`, `Zw = v_{A.1}` through the proved `genA2_of_genStmtV` (`GenStmtV` unchanged:
 `cB (c · v) ≤ 36 (c + 1)² v²`).
 
 The constant `c` is left to each stage: a fixed small `c` (any `c ≥ 6` meets `F1bV`'s frame `Zs ≥ 18` at
-`v_{A.2} ≥ 3`) makes every stage prove its narrow constants narrow at that width with tight constants, while the
+`v_{A.1} ≥ 3`) makes every stage prove its narrow constants narrow at that width with tight constants, while the
 composition can take the maximum of the stages' `c` and pass down with `xpBg_anti'` (`W12b/EVC2.lean`).
 -/
 

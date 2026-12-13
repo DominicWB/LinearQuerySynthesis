@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Refined.BinaryField
 /-!
 # Fourier analysis on the binary grid and the frequency support of the encoder columns
 
-The port of `LinearQuerySynthesis.Fourier` to the binary grid of Appendix H.3 (namespace
+The port of `LinearQuerySynthesis.Fourier` to the binary grid of Appendix H.1 (namespace
 `Refined.Bin`): the same statements with the characters `chiB`, the label frequencies `freqB` and
 the phase matrices `binPhase`.
 

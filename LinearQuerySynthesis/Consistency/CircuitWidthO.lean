@@ -2,10 +2,10 @@ import LinearQuerySynthesis.CircuitSynthesis
 import LinearQuerySynthesis.GateCost
 
 /-!
-# Theorem A.1: the qubit bound in the manuscript's O-form
+# Equal-register synthesis: an explicit qubit bound
 
 * `oracle_synthesis_circuit_O`, `oracle_synthesis_circuit_disc_O`: the two logical endpoints of
-  Theorem A.1 with the closed width bound `480500 (n+1) ℓ (n + ⌈log₂(ℓ+1)⌉)`,
+  the equal-register construction with the closed width bound `480500 (n+1) ℓ (n + ⌈log₂(ℓ+1)⌉)`,
   `ℓ = 1 + p + ⌈log₂(n+1)⌉` (the additive term `Prm.Kx` bounded).
 -/
 
@@ -52,7 +52,7 @@ theorem Kx_le (n p : ℕ) :
 
 end Prm
 
-/-- **Theorem A.1 with its oracle as one Boolean circuit, clean workspace, closed qubit bound.**
+/-- **Equal-register synthesis with its oracle as one Boolean circuit, clean workspace, closed qubit bound.**
 `oracle_synthesis_circuit` with the total width bounded by
 `480500 (n+1) ℓ (n + ⌈log₂(ℓ+1)⌉)`. -/
 theorem oracle_synthesis_circuit_O (n p : ℕ) :
@@ -90,7 +90,7 @@ theorem oracle_synthesis_circuit_O (n p : ℕ) :
   have hK := Prm.Kx_le n p
   exact ⟨w₀, eR, C, hCU, hCq, by omega, hC⟩
 
-/-- **Theorem A.1 with its oracle as one Boolean circuit, discarded workspace, closed qubit
+/-- **Equal-register synthesis with its oracle as one Boolean circuit, discarded workspace, closed qubit
 bound.** `oracle_synthesis_circuit_disc` with the total width bounded by
 `480500 (n+1) ℓ (n + ⌈log₂(ℓ+1)⌉)`. -/
 theorem oracle_synthesis_circuit_disc_O (n p : ℕ) :

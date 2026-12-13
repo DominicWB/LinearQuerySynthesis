@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.ChainX
 import LinearQuerySynthesis.Refined.GridQft
 
 /-!
-# The address of a lookup of the circuit of Appendix H.4 in the wire oracle
+# The address of a lookup of the circuit of Appendix H.2 in the wire oracle
 
 The wire oracle `OW.oracleBitWire` reads its address as the mask, the depth and kind fields, the
 local field and the retained phase history, each grid point in the block layout of `OW.zAt` (the

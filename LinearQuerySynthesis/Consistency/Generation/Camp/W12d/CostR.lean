@@ -9,17 +9,17 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1m.SzReal
 set_option autoImplicit false
 
 /-!
-# The stage cost of the row stage at the index width `c · v_{A.2}` (GenV2 form)
+# The stage cost of the row stage at the index width `c · v_{A.1}` (GenV2 form)
 
 `stepsCostV = stepV.cost + (szXP (ob + 1) + W + 1) cB(c v) + szXP · xpBg(c v) · cB(T_b)`, with
 
 * `stepV.cost` = the counted evaluation (`evc2_strong` at `(c v, c T_b)`, through `progRBX_ltV`) and the
  let-compile (`GenX.xletsCompC_cost_le` at width `c v`, its size `≤ szXP (ob + 1)` by `xp_size_le`);
-* `ob ≤ 9246469086026815186 · S_{A.2}` (`progRBX_ob_SA2`), `W ≤ 4438100 (n + p + 1)` (`WWrS_le_lin`);
+* `ob ≤ 9246469086026815186 · S_{A.1}` (`progRBX_ob_SA2`), `W ≤ 4438100 (n + p + 1)` (`WWrS_le_lin`);
 * `xpBg(c v) ≤ xpC fR ≤ 11000000 · N² (N + p) v²` (`progRBX_xpBg_le`, `progRBX_cnt_np`: the flagged constants
  along the branch actually taken), and `cB(c T_b) = O((n + p + 1)²)`.
 
-* **`SRB_stepsCostV_le`**: `stepsCostV … ≤ C · S_{A.2} v_{A.2}² = C · BdA2` (stronger: no gate or size term);
+* **`SRB_stepsCostV_le`**: `stepsCostV … ≤ C · S_{A.1} v_{A.1}² = C · BdA2` (stronger: no gate or size term);
 * **`SRB_costV2`**: the `TStageInV2.tmpl` cost field for `SRB` form.
 -/
 
@@ -50,7 +50,7 @@ theorem P_le_S (n p : ℕ) : n + p + 1 ≤ SA2 n p := by
   have : n + p + 1 ≤ (n + p + 1) ^ 2 := Nat.le_self_pow (by norm_num) _
   omega
 
-/-- `S_{A.2} < 2^(5 v)`: every factor is below `2^v`. -/
+/-- `S_{A.1} < 2^(5 v)`: every factor is below `2^v`. -/
 theorem S_lt (n p : ℕ) : SA2 n p ≤ (2 ^ vA2 n p) ^ 5 := by
   have hc : n + p + 3 ≤ 2 ^ Nat.clog 2 (n + p + 3) := Nat.le_pow_clog (by norm_num) _
   have hv : vA2 n p = 1 + n + Nat.clog 2 (n + p + 3) := rfl
@@ -67,7 +67,7 @@ theorem S_lt (n p : ℕ) : SA2 n p ≤ (2 ^ vA2 n p) ^ 5 := by
     _ = V ^ 5 := by ring
 
 set_option maxHeartbeats 2000000 in
-/-- **The stage cost of the row stage at the index width `cR · v_{A.2}`**: at most `C · S_{A.2} v_{A.2}²`. -/
+/-- **The stage cost of the row stage at the index width `cR · v_{A.1}`**: at most `C · S_{A.1} v_{A.1}²`. -/
 theorem SRB_stepsCostV_le (n p : ℕ) (W : ℕ) (hW : W ≤ 4438100 * (n + p + 1)) :
     stepsCostV W (WireR.nIn n p (RS.rCh n p) * W) (WireR.nIn n p (RS.rCh n p) * W + 1) (cR * vA2 n p)
         (Prm.Tb n p) [(progRBX, envWRBb n p (RS.rCh n p), 0)] (initS W (WireR.nIn n p (RS.rCh n p))) ≤
@@ -172,7 +172,7 @@ abbrev CR : ℕ :=
     (28218 * 9246469086026815187 + 4438101) * (36 * (cR + 1) ^ 2) +
     28218 * 11000000 * (4 * (4000 * cR + 1) ^ 2) + 28218 * 11000000 * (4 * (4000 * 1 + 1) ^ 2)
 
-/-- **The cost field of `TStageInV2.tmpl` for the row stage** (GenV2, `Zw = v_{A.2}`, `Bd = BdA2`), with the
+/-- **The cost field of `TStageInV2.tmpl` for the row stage** (GenV2, `Zw = v_{A.1}`, `Bd = BdA2`), with the
 template `progRBX` and the environment `envWRBb`: `c = cR`, and the bound is `C · BdA2` alone (stronger: no
 gate or size term, no promise). -/
 theorem SRB_costV2 : ∃ c C : ℕ, ∀ (n p : ℕ) (Uin : UM n p), AddrP.Adm n p Uin →

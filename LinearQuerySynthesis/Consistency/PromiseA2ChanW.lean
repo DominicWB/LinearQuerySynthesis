@@ -2,7 +2,7 @@ import LinearQuerySynthesis.Consistency.PromiseAddrLeafW
 import LinearQuerySynthesis.Refined.ChanW
 import LinearQuerySynthesis.Consistency.PromiseA2WireFull
 
-/-! # Theorem A.2 under the operator tolerance: the declarations of `Refined/ChanW.lean` re-threaded -/
+/-! # Theorem A.1 under the operator tolerance: the declarations of `Refined/ChanW.lean` re-threaded -/
 
 /-! ## `LinearQuerySynthesis.Refined.ChanW` re-threaded at `tolW` -/
 /-

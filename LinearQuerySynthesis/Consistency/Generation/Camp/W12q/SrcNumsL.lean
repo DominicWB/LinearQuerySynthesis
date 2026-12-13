@@ -7,19 +7,19 @@ set_option autoImplicit false
 /-!
 # The source and number templates of the later stages within the index width (`SrcInL`, `NumsInL`)
 
-**Theorem A.2, `Zw = vA2`**:
+**Theorem A.1, `Zw = vA2`**:
 
 **Stronger: every wider index width.** `srcL_widen`, `numsL_widen`: `SrcInL`/`NumsInL` at `Zw` give them at
 every `Zw'` with `Zw ≤ k · Zw'`.
 
-**Theorem A.1, `Zw = Tb`** (`ZwA1 n p = Prm.Tb n p`): stronger, `envA1_allV` gives the `src` and `nums`
+**`A1`, `Zw = Tb`** (`ZwA1 n p = Prm.Tb n p`): stronger, `envA1_allV` gives the `src` and `nums`
 fields of `ST`, `SC`, `SR`, `SQ` at `BdA1 k` already within `vA2` (`numsTL_v`, …: `W_T, W_C, W_R ≤ 256 V²`,
 `o_T < n_T + |progT| ≤ 5140 V⁶`, `o_C`, `o_q` polynomial), and `envA1_allL` the fields at `Tb` by widening
 (`vA2 ≤ Tb`).
 
 **The first stage** (`CoreInV2L.nums`): `coreNumsL_v` within `vA2` from a generator of the environment
 `envG [W_h, n_in, J, o_A, A_w] [] [] []` (`numsFirst` templates); `coreNumsL_lin` at every linear width
-(A.1's `Tb`) from any `NumsInB` (`numsL_of_lin`).
+(`A1`'s `Tb`) from any `NumsInB` (`numsL_of_lin`).
 -/
 
 namespace LinearQuerySynthesis
@@ -144,7 +144,7 @@ theorem coreNumsL_v {Bd : ℕ → ℕ → ℕ} {T : ℕ}
   · show OW.width n p (RS.rCh n p) + 5 ≤ _; omega
   · show OW.width n p (RS.rCh n p) ≤ _; omega
 
-/-! ### The numbers `W, nIn, uo` of the A.2 stages -/
+/-! ### The numbers `W, nIn, uo` of the `A2` stages -/
 
 section Nums
 
@@ -230,7 +230,7 @@ theorem outR_v : WireR.outR n p (RS.rCh n p) ≤ 2 ^ (219 * vA2 n p) := by
 
 end Nums
 
-/-! ### Theorem A.2 at `Zw = vA2`, every budget -/
+/-! ### Theorem A.1 at `Zw = vA2`, every budget -/
 
 theorem nT_Mv (n p : ℕ) : WireT.nT n p (RS.rCh n p) ≤ Mv n p := le_Mv (nT_v n p) (by norm_num)
 theorem nInR_Mv (n p : ℕ) : WireR.nIn n p (RS.rCh n p) ≤ Mv n p := le_Mv (nInR_v n p) (by norm_num)
@@ -298,7 +298,7 @@ theorem numsQL_envQ {Bd : ℕ → ℕ → ℕ} {T : ℕ} (hT : 2 ≤ T)
         (NE.lt_of_pow (a := 16) (Z := vA2 n p) (_root_.LinearQuerySynthesis.IBC.W12f.v_pos n p) (W12f.envQ_v n p).1 (BndCD.nil _) (W12j.tQ j))⟩
 
 /--
- **The source and number fields of `TStageInV2L` for the four later stages of Theorem A.2 at `BdA2`,
+ **The source and number fields of `TStageInV2L` for the four later stages of Theorem A.1 at `BdA2`,
 `Zw = vA2`**, at one table count `T ≥ 6`, from the target generator statements at `BdA2` (`envA2_all`
 with the index-width bound).
 -/
@@ -321,7 +321,7 @@ theorem envA2_allL (hfit : W1jB.BdG_fit) (hQ : W1jB.GenQ) (hSQ : W1jB.GenSrcQ)
     numsTAL_of nTA T, numsCAL_of nCA T, numsRBL_of nRB T,
     numsQL_envQ (by omega) (fun g hg => D12.W12b.genQ_A2 hfit hQ T (by omega) g hg)⟩
 
-/-!  ### Theorem A.1: the stages within `vA2` (stronger than A.1 width `Tb`) -/
+/-!  ### `A1`: the stages within `vA2` (stronger than `A1` width `Tb`) -/
 
 section NumsA1
 
@@ -385,28 +385,28 @@ theorem Wq_v : WireQ.Wq n p ≤ 2 ^ (17 * vA2 n p) := by
 
 end NumsA1
 
-/-- **The numbers of A.1's terminal stage `ST` within `vA2`** (`c = 221`), at every budget. -/
+/-- **The numbers of `A1`'s terminal stage `ST` within `vA2`** (`c = 221`), at every budget. -/
 theorem numsTL_v {Bd : ℕ → ℕ → ℕ} (h : W12jG.GenNums3 Bd W1k.ST) (T : ℕ) :
     NumsInL Bd vA2 3 (fun n p Uin j => [W1k.ST.W n p Uin, W1k.ST.nIn n p Uin, W1k.ST.uo n p Uin].getD j 0) T :=
   numsL3_of_v h (fun n p _ _ => ⟨le_Mv (WT_v n p) (by norm_num), nT_Mv n p, le_Mv (outT_v n p) (by norm_num)⟩) T
 
-/-- **The numbers of A.1's column stage `SC` within `vA2`**, at every budget. -/
+/-- **The numbers of `A1`'s column stage `SC` within `vA2`**, at every budget. -/
 theorem numsCL_v {Bd : ℕ → ℕ → ℕ} (h : W12jG.GenNums3 Bd W1k.SC) (T : ℕ) :
     NumsInL Bd vA2 3 (fun n p Uin j => [W1k.SC.W n p Uin, W1k.SC.nIn n p Uin, W1k.SC.uo n p Uin].getD j 0) T :=
   numsL3_of_v h (fun n p _ _ => ⟨le_Mv (WW_v n p) (by norm_num), nC_Mv n p, le_Mv (outC_v n p) (by norm_num)⟩) T
 
-/-- **The numbers of A.1's row stage `SR` within `vA2`**, at every budget. -/
+/-- **The numbers of `A1`'s row stage `SR` within `vA2`**, at every budget. -/
 theorem numsRL_v {Bd : ℕ → ℕ → ℕ} (h : W12jG.GenNums3 Bd W1k.SR) (T : ℕ) :
     NumsInL Bd vA2 3 (fun n p Uin j => [W1k.SR.W n p Uin, W1k.SR.nIn n p Uin, W1k.SR.uo n p Uin].getD j 0) T :=
   numsL3_of_v h (fun n p _ _ => ⟨le_Mv (WWr_v n p) (by norm_num), nInR_Mv n p, le_Mv (outR_v n p) (by norm_num)⟩) T
 
-/-- **The numbers of A.1's permutation stage `SQ` within `vA2`** (from `envN3 SQ`), at every budget. -/
+/-- **The numbers of `A1`'s permutation stage `SQ` within `vA2`** (from `envN3 SQ`), at every budget. -/
 theorem numsQ1L_v {Bd : ℕ → ℕ → ℕ} (h : W12jG.GenNums3 Bd W1k.SQ) (T : ℕ) :
     NumsInL Bd vA2 3 (fun n p Uin j => [W1k.SQ.W n p Uin, W1k.SQ.nIn n p Uin, W1k.SQ.uo n p Uin].getD j 0) T :=
   numsL3_of_v h (fun n p _ _ => ⟨le_Mv (Wq_v n p) (by norm_num), nInq_Mv n p, le_Mv (outq_v n p) (by norm_num)⟩) T
 
-/-- **The source and number fields of the four later stages of Theorem A.1 at `BdA1 k`, index width `vA2`**
-(stronger than A.1's `Tb`), at one table count `T ≥ 6`, from the target generator statements at `BdA1 k`. -/
+/-- **The source and number fields of the four later stages of `A1` at `BdA1 k`, index width `vA2`**
+(stronger than `A1`'s `Tb`), at one table count `T ≥ 6`, from the target generator statements at `BdA1 k`. -/
 theorem envA1_allV (k : ℕ)
     (h1 : W12jG.GenSrc1 (W1k.BdA1 k)) (hR : W12jG.GenSrcR (W1k.BdA1 k)) (hC : W12jG.GenSrcC (W1k.BdA1 k))
     (hSQ : ∀ T, 3 ≤ T → ∀ g, 4 ≤ g →
@@ -426,10 +426,10 @@ theorem envA1_allV (k : ℕ)
   ⟨src1L_of h1 T, srcCL_of hC T hT, srcRL_of hR T, srcQL_of (by omega) (hSQ T (by omega)),
     numsTL_v nT T, numsCL_v nC T, numsRL_v nR T, numsQ1L_v nQ T⟩
 
-/-!  ### Theorem A.1 at `Zw = Tb` (`ZwA1`) -/
+/-!  ### `A1` at `Zw = Tb` (`ZwA1`) -/
 
 /--
- **The first stage's numbers at every linear width** (`CoreInV2L.nums` at A.1's `Tb` from `NumsInB`;
+ **The first stage's numbers at every linear width** (`CoreInV2L.nums` at `A1`'s `Tb` from `NumsInB`;
 an instance of `numsL_of_lin`).
 -/
 theorem coreNumsL_lin {Bd Zw : ℕ → ℕ → ℕ} {T : ℕ} (hZ : ∃ k : ℕ, ∀ n p, n + p + 1 ≤ k * Zw n p)
@@ -439,7 +439,7 @@ theorem coreNumsL_lin {Bd Zw : ℕ → ℕ → ℕ} {T : ℕ} (hZ : ∃ k : ℕ,
       WireP.oA n p (RS.rCh n p), Aw n p].getD j 0) T :=
   numsL_of_lin hZ h
 
-/--  **The source and number fields of the four later stages of Theorem A.1 at `BdA1 k`, `Zw = Tb`** (`ZwA1`), at one table count `T ≥ 6`: `envA1_allV` widened (`vA2 ≤ Tb`). -/
+/--  **The source and number fields of the four later stages of `A1` at `BdA1 k`, `Zw = Tb`** (`ZwA1`), at one table count `T ≥ 6`: `envA1_allV` widened (`vA2 ≤ Tb`). -/
 theorem envA1_allL (k : ℕ)
     (h1 : W12jG.GenSrc1 (W1k.BdA1 k)) (hR : W12jG.GenSrcR (W1k.BdA1 k)) (hC : W12jG.GenSrcC (W1k.BdA1 k))
     (hSQ : ∀ T, 3 ≤ T → ∀ g, 4 ≤ g →

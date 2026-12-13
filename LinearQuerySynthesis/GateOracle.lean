@@ -6,7 +6,7 @@ import LinearQuerySynthesis.GateDense
 import LinearQuerySynthesis.CleanBit
 
 /-!
-# Theorem A.1 with the complete gate-level records
+# Equal-register synthesis with the complete gate-level records
 
 The executable oracle bit of `OracleBit.lean` with **complete** records (`GateRecord.lean`): every
 word of the synthesis circuit is replaced by its complete word `gWord`, which appends to the record
@@ -19,7 +19,7 @@ search) have a zero record part and get zero gate fields (`gRec_zero`).
   addresses (the mask grows by the `Kx` gate-field bits).
 * `Prm.oracleBit_eq_oracleBitX`: **ignoring the gate fields recovers the original oracle bit** at
   every address (`xAddr` sets the mask bits of the gate fields to zero).
-* `oracle_synthesis_bitX`, `oracle_synthesis_bit_cleanX`: Theorem A.1 (discarded workspace, and
+* `oracle_synthesis_bitX`, `oracle_synthesis_bit_cleanX`: Equal-register synthesis (discarded workspace, and
   clean workspace with the joint channel) with the oracle `Prm.oracleBitX`: the same queries, the
   same accuracy `2^{-p}`, and `Kx` more qubits. The circuits are those of `oracle_synthesis_bit` and
   `oracle_synthesis_bit_clean` moved to the larger addresses.
@@ -146,11 +146,11 @@ theorem oracleBit_eq_oracleBitX (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (
 
 end Prm
 
-/-! ### Theorem A.1 with the complete records -/
+/-! ### Equal-register synthesis with the complete records -/
 
 section Main
 
-/-- **Theorem A.1 with the oracle bit of the complete records.** The circuit of
+/-- **Equal-register synthesis with the oracle bit of the complete records.** The circuit of
 `oracle_synthesis_bit` on `Prm.widthX n p = Prm.width n p + Kx`-bit addresses: at most
 `4680 n + 106` queries to `Prm.oracleBitX n p Uin`, whose words carry the interval widths and flag
 residues of all records, and diamond-norm error `2^{-p}` for every unitary `U` and every dyadic
@@ -285,7 +285,7 @@ end TopBitCleanX
 
 section MainClean
 
-/-- **Theorem A.1 with the oracle bit of the complete records and clean workspace.** As
+/-- **Equal-register synthesis with the oracle bit of the complete records and clean workspace.** As
 `oracle_synthesis_bit_clean`, with the oracle `Prm.oracleBitX n p Uin` on
 `Prm.widthX n p = Prm.width n p + Kx`-bit addresses: the circuit maps `ψ ⊗ |w₀⟩` to
 `(U ψ) ⊗ |w₀⟩` within `2^{-p}` in operator norm, and its joint channel is within diamond norm

@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1i.Stmt
 set_option autoImplicit false
 
 /-!
-# Two-width template compiler interfaces for `O(S v²)` generation (Theorem A.2)
+# Two-width template compiler interfaces for `O(S v²)` generation (Theorem A.1)
 
 Separates the small wire-identifier width `Zs` (for indices, wire numbers, and word positions) from the
 large constant width `Zb` (for wide integer constants `.cst z`) so per-gate compilation pays `O(v²)`
@@ -59,7 +59,7 @@ def cstW : XK → ℤ → ℕ
 /-!  ## One constant instruction, divide-and-conquer bit extraction -/
 
 /--
- **The constant twin**. Appendix H.5, “Evaluation and generation”: the public constants are part of the work counted in
+ **The constant twin**. Appendix H.3, “Evaluation and generation”: the public constants are part of the work counted in
 `S`; their bits are written by fixed loops. One program family `P b a` writes the `W` constant gates of the
 instruction `cst c` (the value of the package's `xcompInsC`: `natG W (c mod 2^W)`, wires `k, …, k + W - 1`),
 stores the result word at row `m`, advances the gate counter by `W`, and keeps the frame, at index width `Zs`,

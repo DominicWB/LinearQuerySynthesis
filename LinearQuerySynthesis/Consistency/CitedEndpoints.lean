@@ -448,7 +448,7 @@ open Matrix SLC
 set_option synthInstance.maxSize 100000 in
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 400000 in
-/-- **Eq. (`eq:elementarygatebound`) from the published statements** [sk, Sec. 3] and
+/-- **Eq. (E.34) from the published statements** [sk, Sec. 3] and
 [boykin, Sec. 3]: one constant `c ≥ 0` of `Cited.rzSynthWith_four_of_published'` (exponent `4`)
 serves `thm11_elementary_bit_ms_rz4` at every `n`, `p`. -/
 theorem thm11_elementary_bit_ms_rz4_of_published (hD : Cited.DawsonNielsen_Sec3)

@@ -4,10 +4,10 @@ import LinearQuerySynthesis.Elem.Addr
 import LinearQuerySynthesis.Consistency.BitCircBasics
 
 /-!
-# Theorem A.1: evaluating one bit of the written oracle circuit with memory access charged
+# Equal-register synthesis: evaluating one bit of the written oracle circuit with memory access charged
 
-* `Prm.bitEval_spec`, `Prm.bitEval_cost_le`: the clause of Theorem A.1 on the cost of evaluating one bit
-  of the compiled circuit, in the bit-cost model of Section E.6.6 that charges indexing, reads and
+* `Prm.bitEval_spec`, `Prm.bitEval_cost_le`: the cost of evaluating one bit
+  of the compiled circuit, in the bit-cost model of Appendix A.1 that charges indexing, reads and
   writes: for any unitary `U` and dyadic input `U_in` with `‖(U_in i j).toC - U i j‖ ≤ 2^{-800(n+p+1)}`
   entrywise, the indexed evaluator `BitEval.evalBits` run on the serialised gate list of `Prm.bitCircL U_in`
   (which appends `Gt.and bitOut bitOut` to `Prm.bitCirc U_in` to copy the designated output to the final wire)
@@ -15,7 +15,7 @@ import LinearQuerySynthesis.Consistency.BitCircBasics
 -/
 
 /-!
-The A.1 analogue of `Refined.BitEval.refined_val` / `refined_cost`: under the entrywise input promise
+The equal-register analogue of `Refined.BitEval.refined_val` / `refined_cost`: under the entrywise input promise
 `‖(U_in i j).toC - U i j‖ ≤ 2^{-800(n+p+1)}` to a unitary `U`, the generic indexed evaluator
 `BitEval.evalBits` (tape bits, indexed reads and writes and cursor steps all charged) run on the
 serialised gate list of `Prm.bitCircL U_in` (appending `Gt.and bitOut bitOut` to `Prm.bitCirc U_in`)

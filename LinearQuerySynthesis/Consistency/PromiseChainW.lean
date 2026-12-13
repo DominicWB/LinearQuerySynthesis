@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.PromiseTol
 import LinearQuerySynthesis.FbCirc.Chain
 
-/-! # Theorem A.1: the Boolean-circuit chain with the manuscript's 16-recurrence -/
+/-! # Equal-register synthesis: the Boolean-circuit chain with the manuscript's 16-recurrence -/
 
 /-! ## The chain invariant of the generated Boolean circuit at the level tolerance `sT` -/
 

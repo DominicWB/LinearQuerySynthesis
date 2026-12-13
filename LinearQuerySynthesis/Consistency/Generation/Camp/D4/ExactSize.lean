@@ -15,7 +15,7 @@ product (`mulCostAux W 0 W`), none for a shift, `W + 2 + W(8W + 5)` for a quotie
   word length `W_T ≥ (prec + 3)(b_B + 1) ≥ 2p²`, so the circuit `WireM.oracleCircW n p r U_in` has
   at least `20 p⁴` gates, for every `n`, `r` and every input matrix;
 * **`oracleCircW_not_table`**: no constant `C` bounds the size of `oracleCircW` by
-  `C N² (N + p + 1) (n + p + 1)²` (Eq. (A.9) of the manuscript), already at `n = 0`.
+  `C N² (N + p + 1) (n + p + 1)²` (Eq. (A.8) of the manuscript), already at `n = 0`.
 -/
 
 set_option autoImplicit false
@@ -275,7 +275,7 @@ theorem oracleCircW_gates_ge : 20 * p ^ 4 ≤ (oracleCircW n p r Uin).gates.leng
   simp only [oracleCircW, gT, List.length_append, List.length_map]
   omega
 
-/-- **The size of `oracleCircW` is not of the form of Eq. (A.9)**: for every constant `C` there is
+/-- **The size of `oracleCircW` is not of the form of Eq. (A.8)**: for every constant `C` there is
 a `p` such that at `n = 0`, for every coefficient precision and every input matrix, the circuit has
 more than `C N² (N + p + 1) (n + p + 1)²` gates. -/
 theorem oracleCircW_not_table (C : ℕ) :

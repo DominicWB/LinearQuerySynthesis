@@ -6,9 +6,9 @@ import LinearQuerySynthesis.Refined.StageX
 import LinearQuerySynthesis.TerminalCircuitF
 
 /-!
-# The terminal with coefficient preparations (Appendix H.4)
+# The terminal with coefficient preparations (Appendix H.2)
 
-The flagged terminal `termCF` of Theorem A.1 with the column preparation `PrepX.stdPrepS` of a
+The flagged terminal `termCF` of the equal-register construction with the column preparation `PrepX.stdPrepS` of a
 `PrepFamX`: the flag of the preparation is a flag register `F` (the flag and the rotation
 workspace), and its interval unitaries and phase gates are right only approximately, on the clean
 input. The uniform-row unitary `uRowGateE` and the attenuation rotation `attGateE` stay explicit

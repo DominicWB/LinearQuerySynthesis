@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Elem.MainEG
 /-!
 # Eq. (E.34): the elementary gate bound with the rotation word length explicit
 
-* `Elem.gatesE_le_ms`, `Elem.thm11_elementary_bit_ms`: the elementary gate count of Theorem A.1 is at
+* `Elem.gatesE_le_ms`, `Elem.thm11_elementary_bit_ms`: the elementary gate count of the equal-register construction is at
   most `11·10⁹ (J+1)[(J+1) X + X²](b⁴ + L_w)`, `X = Elem.XE n p`, `b = Elem.bE n p`, for rotation words
   of length at most `L_w`; `Elem.gatesE_le_ms_of_word` is the printed form of Eq. (E.34) for
   `L_w ≤ c b⁴`.
@@ -12,7 +12,7 @@ import LinearQuerySynthesis.Elem.MainEG
 -/
 
 /-!
-## The elementary gate count of Theorem A.1 in the form of Eq. (elementarygatebound)
+## The elementary gate count of the equal-register construction in the form of Eq. (E.34)
 
 The manuscript's bound is `O((J+1)[(J+1)(K+b_work) + (K+b_work)²](1+b_work)⁴)`, the last factor
 being the length of the rotation words. `Elem.gatesE_le` bounds the same count by `Z⁶ (Lw + 1)`
@@ -27,7 +27,7 @@ small parameters:
 * **`Elem.gatesE_le_ms`**:
   `gatesE n p Lw ≤ 11·10⁹ (J+1)[(J+1) X + X²](b⁴ + Lw)` for rotation words of length at most `Lw`;
 * `Elem.gatesE_le_ms_of_word`: for `Lw ≤ c b⁴` this is `11·10⁹ (c+1) (J+1)[(J+1) X + X²] b⁴`,
-  the expression of Eq. (elementarygatebound);
+  the expression of Eq. (E.34);
 * **`Elem.thm11_elementary_bit_ms`**: `Elem.thm11_elementary_bit` with that gate bound.
 -/
 
@@ -229,13 +229,13 @@ theorem gates_arith (J X B Lw kk k T S Q N Pt Lk : ℕ) (hB1 : 1 ≤ B) (hBX : B
   rw [e1, mul_assoc]
   omega
 
-/-! ### The parameters of Theorem A.1 -/
+/-! ### The equal-register parameters -/
 
 section Final
 
 variable (n p : ℕ)
 
-/-- **The bit length of Theorem A.1** (the manuscript's `b_work`): it bounds every preparation
+/-- **The bit length of the equal-register construction** (the manuscript's `b_work`): it bounds every preparation
 parameter, the grid modulus bits `K_M`, `⌈log₂(L+1)⌉` and `⌈log₂(J+1)⌉`. -/
 def bE : ℕ := Prm.K₂ n p + Prm.KM n p + mbT n p
 
@@ -351,7 +351,7 @@ theorem clog_nTB_le : Nat.clog 2 (nTB (ppT n p) (Prm.KM n p) (Prm.L n p) (mbT n 
   have hPPP : 1 ≤ P * (P * P) := Nat.mul_pos (by omega) (Nat.mul_pos (by omega) (by omega))
   omega
 
-/-- **The elementary gates of Theorem A.1 in the form of Eq. (elementarygatebound)**: at most
+/-- **The elementary gates of the equal-register construction in the form of Eq. (E.34)**: at most
 `11·10⁹ (J+1)[(J+1) X + X²](b⁴ + Lw)` for rotation words of length at most `Lw`, with `X = XE n p`
 the register wires of one stage (`K + b_work`) and `b = bE n p` the bit length (`b_work`). -/
 theorem gatesE_le_ms (Lw : ℕ) :
@@ -403,8 +403,8 @@ theorem gatesE_le_ms (Lw : ℕ) :
   exact gates_arith (Prm.J n) (XE n p) (bE n p) Lw ((Prm.L n p + 1) * Prm.KM n p) (Prm.KM n p)
     _ _ _ _ _ _ hB1 (bE_le_XE n p) (grid_le_XE n p) hKM hT hS hQ hN hP hLk
 
-/-- **Eq. (elementarygatebound)**: for rotation words of length at most `c b⁴`, the elementary
-gates of Theorem A.1 are at most `11·10⁹ (c+1) (J+1)[(J+1) X + X²] b⁴`. -/
+/-- **Eq. (E.34)**: for rotation words of length at most `c b⁴`, the elementary
+gates of the equal-register construction are at most `11·10⁹ (c+1) (J+1)[(J+1) X + X²] b⁴`. -/
 theorem gatesE_le_ms_of_word {Lw c : ℕ} (hLw : Lw ≤ c * bE n p ^ 4) :
     gatesE n p Lw ≤ 11000000000 * (c + 1) *
       ((Prm.J n + 1) * ((Prm.J n + 1) * XE n p + XE n p ^ 2)) * bE n p ^ 4 := by
@@ -422,8 +422,8 @@ set_option synthInstance.maxSize 100000
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 400000
 
-/-- **Theorem A.1 in elementary gates with the compiled Boolean oracle, with the gate count of
-Eq. (elementarygatebound).** `thm11_elementary_bit` with the gate count
+/-- **Equal-register synthesis in elementary gates with the compiled Boolean oracle, with the gate count of
+Eq. (E.34).** `thm11_elementary_bit` with the gate count
 `gatesE n p Lw ≤ 11·10⁹ (J+1)[(J+1) X + X²](b⁴ + Lw)` (`X = XE n p`, `b = bE n p`). -/
 theorem thm11_elementary_bit_ms (n p : ℕ) {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η)
     {Lw : ℕ} (hwL : ∀ β, (wd β).length ≤ Lw) :

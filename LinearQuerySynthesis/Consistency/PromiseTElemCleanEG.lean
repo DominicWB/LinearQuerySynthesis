@@ -32,7 +32,7 @@ variable {X Y : Type*} [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]
 
 end Iso
 
-/-- `Elem.thm11_elementary_clean1` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_clean1_w`. -/
+/-- `Elem.thm11_elementary_clean1` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_clean1_w`. -/
 theorem thm11_elementary_clean1_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 10 * p + 65 : ℕ) : ℝ) ^ k⌉₊) ∧

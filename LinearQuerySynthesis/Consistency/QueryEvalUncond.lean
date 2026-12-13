@@ -1,17 +1,17 @@
 import LinearQuerySynthesis.Consistency.ElementaryQueryEval
 import LinearQuerySynthesis.Consistency.BitCircInputs
 
-/-! # Theorem A.1: size, generation and one-bit evaluation cost of the queried function, no adapter hypotheses -/
+/-! # Size, generation and one-bit evaluation costs for the elementary circuit's own adapter -/
 
 /-!
-Theorem A.1 (Appendix A.2): "The time to compile `f`, its
-Boolean circuit size and the cost of evaluating one bit are each bounded by `N⁴ poly(n+p)` bit
-operations or gates, as appropriate."
+The bounds proved here for the elementary construction are `N⁴ poly(n+p)` for circuit
+size, compilation time and the time to evaluate one bit. Theorem A.1 gives sharper
+bounds for the refined evaluator in and after Eq. (A.8).
 
 `Gen.qOracleC_length_closed`, `Gen.qOracleC_cost_closed`, `Gen.qEval_cost_le` assume
 `n_In ≤ T⁸` and `W_d + 1 ≤ T⁴`, and `Gen.qEval_cost_le_adapter` assumes
-`n_In ≤ 10⁶ (1300 (n+p+1))⁶` and `W_d = awq + 1`, for a generic adapter. Here the three clauses are
-stated for the circuits that Theorem A.1 actually uses, with no hypothesis on their parameters.
+`n_In ≤ 10⁶ (1300 (n+p+1))⁶` and `W_d = awq + 1` for a generic adapter. For the specific
+circuits below we establish the cost bounds without hypotheses on the adapter parameters.
 
 * **`Elem.thm11_elementary_amp_query`**: the elementary circuit of `Elem.thm11_elementary_amp`
   (under `RzSynth`), with, for its own adapter (`n_In`, `W_d`, `eIn`, `cf`) and every promised
@@ -85,7 +85,7 @@ end Gen
 
 namespace Elem
 
-/-- **Theorem A.1 in elementary gates, three calls: size, compile cost and one-bit evaluation cost
+/-- **Equal-register synthesis in elementary gates, three calls: size, compile cost and one-bit evaluation cost
 of the queried function, for the circuit's own adapter.** The statement of `thm11_elementary_amp`
 (under `RzSynth`) and, for the adapter of that circuit (its `n_In` input words of `W_d` bits in the
 order `eIn`, with the coefficients `cf`) and every input `U_in` with entries in

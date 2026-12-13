@@ -10,7 +10,7 @@ Shows that the row records `Bin.PrmB.RR` carry residue `0`, so the amplitude-ora
 
 * `RR_res_zero`: every record of `PrmB.RR` read by `recOfR` has residue `0` (`rowRecsB` stores
   zero phases);
-* `cwA_RR`: at the Theorem A.2 parameters (`OWA.cwP`), `CoefA.cwA ρ 0` equals `CoefW.cwW ρ`
+* `cwA_RR`: at the Theorem A.1 parameters (`OWA.cwP`), `CoefA.cwA ρ 0` equals `CoefW.cwW ρ`
   (via `CoefA.cwA_zero_eq`).
 -/
 
@@ -31,7 +31,7 @@ theorem RR_res_zero (n p s k : ℕ)
   simp [recOfR, RR, rowRecsB]
 
 /-- **Row-record word compatibility (`cwA_RR`)**: at the parameters
-of Theorem A.2, a row record with the amplitude `0` gives `CoefW.cwW` of the same record. -/
+of Theorem A.1, a row record with the amplitude `0` gives `CoefW.cwW` of the same record. -/
 theorem cwA_RR (n p r s k : ℕ)
     (t : BGrid (Prm.L n p) (fieldDeg n) × (Fin (Prm.L n p + 1) × Fin k))
     (x : TgR (Prm.L n p) s (Fin k)) :

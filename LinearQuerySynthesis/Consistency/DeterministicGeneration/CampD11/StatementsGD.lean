@@ -15,10 +15,10 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.Statements
 import LinearQuerySynthesis.Consistency.Generation.Camp.W1k.GenAB
 
 /-!
-# The generation side of `oracleCircD` (Theorem A.2, `O(S v²)`), interface statements
+# The generation side of `oracleCircD` (Theorem A.1, `O(S v²)`), interface statements
 
-Theorem A.2: "generating the list takes $\mathcal{O}(Sv^2)$";
-see Appendix H.5, “Evaluation and generation”, and the odd powers of the labels in “Decoding at the requested depth”.
+Theorem A.1: "generating the list takes $\mathcal{O}(Sv^2)$";
+see Appendix H.3, “Evaluation and generation”, and the odd powers of the labels in “Decoding at the requested depth”.
 -/
 
 set_option autoImplicit false
@@ -123,7 +123,7 @@ def GenStmtVD (Bd Zw : ℕ → ℕ → ℕ) (S₁ S₂ : TStage) (S₃ : TStageY
       K * ((GwGD S₁ S₂ S₃ S₄ n p Uin).length + HwGD S₁ S₂ S₃ S₄ n p Uin) * cB (c * Zw n p) + K * Bd n p
 
 
-/--  **The A.2 reduction** (`genA2_of_genStmtV`, the same proof). -/
+/--  **The `A2` reduction** (`genA2_of_genStmtV`, the same proof). -/
 theorem genA2_of_genStmtVD (S₁ S₂ : TStage) (S₃ : TStageY) (S₄ : TStage)
     (G : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → List Gt)
     (hS : GenStmtVD BdA2 vA2 S₁ S₂ S₃ S₄)

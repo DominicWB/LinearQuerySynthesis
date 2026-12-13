@@ -96,7 +96,7 @@ theorem comp_inl_num {A B : Type*} [Enum A] [Enum B] :
     ((num : A ⊕ B → ℕ) ∘ Sum.inl) = (num : A → ℕ) :=
   funext fun a => num_inl a
 
-/-- **The precomputation charge covers the numbering tables**: under the clauses of Theorem A.2
+/-- **The precomputation charge covers the numbering tables**: under the clauses of Theorem A.1
 the three-call circuit has at most `2^46 (n + p + 1)^3 ≤ preU5 n p / 2` wires. -/
 theorem card_XTop_le_pre (n p : ℕ) (hc : ClausesE n p) :
     2 * Fintype.card (XTop n p) ≤ preU5 n p := by

@@ -22,7 +22,7 @@ operation charged `cN`/`cQ` by operand size):
   `W = K₂ + Kh + b + size Q + 8`;
 * `Dense.bitXC`, `Prm.oracleBitXC`: the counted oracle bits with complete records (`bitXC_val`,
   `oracleBitXC_val`), costing the counted bit of the original oracle plus `cGate W⁵`
-  (`bitXC_cost_le`, `oracleBitXC_cost_le`). For Theorem A.1 this keeps the bound
+  (`bitXC_cost_le`, `oracleBitXC_cost_le`). For the equal-register construction this keeps the bound
   `O(2^{4n} (n + p + 1)^8)` per bit.
 -/
 
@@ -547,7 +547,7 @@ theorem oracleBitXC_val (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n 
   · rw [Cnt.val_mk, gWordC_val, pathC_val]
   · exact Cnt.val_mk _ _
 
-/-- The size parameter of the gate fields of Theorem A.1. -/
+/-- The size parameter of the gate fields of the equal-register construction. -/
 def TG : ℕ := K₂ n p + Kh n p + bF n p + Nat.size (Q n p) + Nat.size (B n p) + 8
 
 theorem TG_le : TG n p ≤ 8 * Tb n p := by

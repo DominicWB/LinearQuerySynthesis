@@ -9,7 +9,7 @@ mesh bits `b ≤ 2L + 14`, copy bits `c = L + 19`, offset `offB ≤ 2^{6L+62}`; 
 -/
 import LinearQuerySynthesis.Consistency.LargeFractionDefs
 
-/-! # Appendix H.2: the word length and the offset of the scan instance -/
+/-! # Appendix H.5: the word length and the offset of the scan instance -/
 
 set_option autoImplicit false
 
@@ -170,7 +170,7 @@ theorem lfMv_le_pow {s c b L B : ℕ} (hs : (s : ℤ) ≤ 2 ^ L) (hb : b ≤ 2 *
   unfold Mv
   linarith
 
-/-- `(2s + 400) Mv² ≤ 2^{29L + 329}` for the H.2 parameters, whenever `d ≤ 2^L`. -/
+/-- `(2s + 400) Mv² ≤ 2^{29L + 329}` for the H.5 parameters, whenever `d ≤ 2^L`. -/
 theorem lfLT_le {k s L : ℕ} (hdN : k + s ≤ 2 ^ L) (hb : onePassMeshBits (k + s) s ≤ 2 * L + 14)
     (hc : lfC (k + s) = L + 19) :
     LTb s (Mv s (lfC (k + s)) (onePassMeshBits (k + s) s) (offB k s)) ≤ 2 ^ (29 * L + 329) := by

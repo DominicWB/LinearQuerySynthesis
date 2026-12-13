@@ -52,7 +52,7 @@ finite product of `H` and `σ_z^{1/4}` that approximates it to this desired degr
 `σ_j^α = e^{iπα/2} e^{-iπασ_j/2}`.)
 
 Reading: neither `H` nor `T` has determinant one, so the approximation is up to a scalar phase
-(the manuscript's "projectively universal", Appendix E.5, `eq:synthesislength`). The word uses `H` and `T` only. -/
+(the manuscript's "projectively universal", Appendix E.5, Eq. (E.40)). The word uses `H` and `T` only. -/
 def Boykin_Sec3 : Prop :=
   ∀ U ∈ specialUnitaryGroup (ZMod 2) ℂ, ∀ ε : ℝ, 0 < ε →
     ∃ (l : List OG) (θ : ℝ), (∀ g ∈ l, g ≠ OG.Tdg) ∧

@@ -174,7 +174,7 @@ section Level
 
 variable {k s L m : ℕ} {𝔽 : Type*} [Field 𝔽]
 
-/-- The selection program at the bits of Lemma H.1. -/
+/-- The selection program at the bits of Lemma B.1. -/
 def selPL (k s e W : ℕ) : List XE :=
   SelC.selProg k s e (onePassSelBits (k + s)) (onePassMeshBits (k + s) s) W (SelC.selB k s)
 

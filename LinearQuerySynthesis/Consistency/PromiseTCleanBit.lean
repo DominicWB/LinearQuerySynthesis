@@ -59,7 +59,7 @@ end TopBitClean
 
 section Main
 
-/-- `oracle_synthesis_bit_clean` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_bit_clean_w`. -/
+/-- `oracle_synthesis_bit_clean` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_bit_clean_w`. -/
 theorem oracle_synthesis_bit_clean_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.width n p + 3 - n)))
       (eR : ((Fin (Prm.width n p) → ZMod 2) × ZMod 2) × (Bool × Bool) ≃

@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.ElementaryGateBound
 /-!
 # Elementary gate bound with rotation word length from `RzSynthWith`
 
-Derives the elementary gate bound of Eq. (`eq:elementarygatebound`) with the rotation word length
+Derives the elementary gate bound of Eq. (E.34) with the rotation word length
 of `RzSynthWith c e` (`e ≤ 4` for the `O((1 + b_work)⁴)` bound).
 -/
 
@@ -99,8 +99,8 @@ theorem rzLen_le_bE {c : ℝ} (hc : 0 ≤ c) {e : ℕ} (he : e ≤ 4) (n p : ℕ
       _ = ((⌈256 * c⌉₊ * bE n p ^ 4 : ℕ) : ℝ) := by push_cast; ring
   exact Nat.ceil_le.2 h4
 
-/-- **Theorem A.1 in elementary gates with the compiled Boolean oracle, the gate count of
-Eq. (elementarygatebound) and the rotation synthesis.** For constants `c`, `e` of the cited
+/-- **Equal-register synthesis in elementary gates with the compiled Boolean oracle, the gate count of
+Eq. (E.34) and the rotation synthesis.** For constants `c`, `e` of the cited
 rotation synthesis (`RzSynthWith c e`) and every `n`, `p`, with rotation words of length at most
 `⌈c (4n + 5p + 65)^e⌉`: the circuit of `thm11_elementary_bit_ms` at the rotation precision `ηE n p`
 has at most `11·10⁹ (J+1)[(J+1) X + X²](b⁴ + ⌈c (4n + 5p + 65)^e⌉)` elementary gates
@@ -143,11 +143,11 @@ theorem thm11_elementary_bit_ms_rz {c : ℝ} {e : ℕ} (hRz : RzSynthWith c e) (
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.le_succ p)
   linarith
 
-/-- **Eq. (elementarygatebound) for a rotation synthesis of exponent at most four.** For
+/-- **Eq. (E.34) for a rotation synthesis of exponent at most four.** For
 `RzSynthWith c e` with `e ≤ 4` (rotation words of length `O((1 + b_work)⁴)`, the manuscript's
 choice), the circuit of `thm11_elementary_bit_ms_rz` has at most
 `11·10⁹ (⌈256 c⌉ + 1) (J+1)[(J+1) X + X²] b⁴` elementary gates (`X = XE n p`, the manuscript's
-`K + b_work`; `b = bE n p`, its `b_work`): the expression of Eq. (elementarygatebound) with an
+`K + b_work`; `b = bE n p`, its `b_work`): the expression of Eq. (E.34) with an
 explicit constant. -/
 theorem thm11_elementary_bit_ms_rz4 {c : ℝ} {e : ℕ} (hRz : RzSynthWith c e) (he : e ≤ 4)
     (n p : ℕ) :

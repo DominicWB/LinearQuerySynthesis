@@ -9,7 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# Counting and precision lemmas of the cubic compiler (Appendix H.5)
+# Counting and precision lemmas of the cubic compiler (Appendix H.3)
 
 * Decoder work. At multiplicity bit `j` the Hankel system has `t_j = min(s, ⌊L/2^j⌋)` rows.
   `sum_decRank_lt`: `∑_{j ≤ L} t_j < 2L`, so the decoder makes `O(L)` field inversions;

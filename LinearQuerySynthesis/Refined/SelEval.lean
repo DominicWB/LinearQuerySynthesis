@@ -11,7 +11,7 @@ open scoped Matrix Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 /-!
 # The selection circuit for the evaluator's supplied matrices
 
-Lemma H.1 assumes that the last `s` columns of the supplied matrix are within
+Lemma B.1 assumes that the last `s` columns of the supplied matrix are within
 operator distance `1/16` of a rectangular contraction, with `s ≥ 1` and `64 s ≤ d`.
 At the precisions `onePassSelBits` and `onePassMeshBits`, `copy_norm_cols`
 shows that the selection copy is a contraction and `mesh_le` bounds the mesh.
@@ -33,7 +33,7 @@ open SLC XC Exec Exec.OnePass Matrix
 
 variable {k s : ℕ}
 
-/-- **The selection copy at the bits of Lemma H.1 is a contraction, under the lemma's own
+/-- **The selection copy at the bits of Lemma B.1 is a contraction, under the lemma's own
 hypothesis** on the last `s` columns (`copy_norm` assumes closeness of the whole matrix). -/
 theorem copy_norm_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     {Y : Matrix (Fin k ⊕ Fin s) (Fin s) ℂ} (hY : ‖Y‖ ≤ 1)
@@ -77,7 +77,7 @@ theorem copy_norm_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1
   rw [this]
   nlinarith [norm_nonneg Y0]
 
-/-- The selection copy at the bits of Lemma H.1 is a contraction. -/
+/-- The selection copy at the bits of Lemma B.1 is a contraction. -/
 theorem copy_norm (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
     {ε : ℝ} (hUe : ‖cm V' - U‖ ≤ ε) (he1 : ε ≤ 1 / 16) :
@@ -87,7 +87,7 @@ theorem copy_norm (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 
   rw [h]
   exact (norm_submatrix_le _ Function.injective_id Sum.inr_injective).trans hUe
 
-/-- The mesh of Lemma H.1 is fine enough: `8 d s 2^{-b} ≤ 1/2048`. -/
+/-- The mesh of Lemma B.1 is fine enough: `8 d s 2^{-b} ≤ 1/2048`. -/
 theorem mesh_le (hs1 : 1 ≤ s) :
     8 * ((k + s : ℕ) : ℝ) * s * (1 / 2 : ℝ) ^ onePassMeshBits (k + s) s ≤ 1 / 2048 := by
   have hd0 : (0 : ℝ) < ((k + s : ℕ) : ℝ) := by exact_mod_cast (show 0 < k + s by omega)
@@ -110,7 +110,7 @@ theorem mesh_le (hs1 : 1 ≤ s) :
         field_simp
         ring
 
-/-! ### The size hypotheses at the bits of Lemma H.1 -/
+/-! ### The size hypotheses at the bits of Lemma B.1 -/
 
 /-- The scanned prefix of `u ≤ d` rows. -/
 theorem prefix_facts (u : ℕ) (hu : u ≤ k + s) :
@@ -209,7 +209,7 @@ theorem selBounds_of_copy (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {
         linarith
       exact_mod_cast this
 
-/-- **The size hypotheses hold** for the supplied matrix of a stage at the bits of Lemma H.1. -/
+/-- **The size hypotheses hold** for the supplied matrix of a stage at the bits of Lemma B.1. -/
 theorem selBounds (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {e : ℕ}
     (hden : ∀ x y, DenC (2 ^ e) (V' x y)) (hs1 : 1 ≤ s)
     {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
@@ -226,7 +226,7 @@ theorem selBounds (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {e : ℕ}
   have hn := (norm_apply_le_norm (cm V') (ChildC.toIx x hx) (ChildC.toIx y hy)).trans hVn
   exact ⟨ChildC.num_abs_le (Or.inl (by rw [hz])) hn, ChildC.num_abs_le (Or.inr (by rw [hz])) hn⟩
 
-/-- The offset of the floor quotients at the bits of Lemma H.1. -/
+/-- The offset of the floor quotients at the bits of Lemma B.1. -/
 def selB (k s : ℕ) : ℕ := 2 ^ (onePassMeshBits (k + s) s + 24) * (k + s + 1) ^ 4
 
 /-- **The offset keeps the divided numbers nonnegative.** -/
@@ -283,7 +283,7 @@ theorem vrOf_perm {e : ℕ} (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
     dite_eq_left (show _ ∧ _ from ⟨hx, hy⟩), dite_eq_left (show _ ∧ _ from ⟨hp, hy⟩)]
   simp [StageC.toIx_ix, permRowsQ]
 
-/-- The full permutation circuit copies every supplied numerator when its input words fit and the selected columns satisfy Lemma H.1. -/
+/-- The full permutation circuit copies every supplied numerator when its input words fit and the selected columns satisfy Lemma B.1. -/
 theorem sel_perm_out_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {e W : ℕ}
     (hden : ∀ x y, DenC (2 ^ e) (V' x y)) (hs1 : 1 ≤ s) (h64 : 64 * s ≤ k + s)
     {Y : Matrix (Fin k ⊕ Fin s) (Fin s) ℂ} (hY : ‖Y‖ ≤ 1)
@@ -325,9 +325,9 @@ theorem sel_perm_out_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {
   exact ⟨d1, d2⟩
 
 /-- **The Boolean circuit of the one-pass selection and the row permutation of a stage.** For a
-supplied matrix `V'` with entries at scale `2^e`, under the hypotheses of Lemma H.1 (`s ≥ 1`,
+supplied matrix `V'` with entries at scale `2^e`, under the hypotheses of Lemma B.1 (`s ≥ 1`,
 `64 s ≤ d`, a contraction `U` with `‖V' - U‖ ≤ ε ≤ 1/16`) and a word length with
-`(2d + 6) Mv² < 2^{W-1}`, the circuit at the bits of Lemma H.1 is well formed and on the numerators
+`(2d + 6) Mv² < 2^{W-1}`, the circuit at the bits of Lemma B.1 is well formed and on the numerators
 of `V'` its output words hold the numerators of `permRowsQ (onePassPerm V') V'`, the rows of `V'` in
 the order of the evaluator's one-pass permutation. -/
 theorem sel_perm_out (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {e W : ℕ}

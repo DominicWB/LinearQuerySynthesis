@@ -3,11 +3,11 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D4.Statements
 import LinearQuerySynthesis.Consistency.Generation.CampD10.Statements
 
 /-!
-# The row stage `WireRD.circRD`, the circuit `WireD.oracleCircD`, Eq. (H.33)
+# The row stage `WireRD.circRD`, the circuit `WireD.oracleCircD`, Eq. (H.16)
 
 the cubic compiler cost analysis in Appendix H (subsec:cubic-bits). The row stage with the bit-level decoder
 `DecC.DPar.LevD` (`CampD11.Statements`), the generic four-slot assembly `oracleCircG` (`oracleCircB` is an instance, `rfl`), `oracleCircD` with the new row slot, its value (`= oracleCircB`'s),
-its table (A.9), Eq. (H.33) term by term, and Theorem A.2's classical clauses.
+its table (A.8), Eq. (H.16) term by term, and Theorem A.1's classical clauses.
 -/
 
 set_option autoImplicit false
@@ -101,7 +101,7 @@ noncomputable def oracleCircG : BCirc (OW.width n p r) where
   out := bXG n p r Uin T C R Q + 2
 
 
-/-- **The classical circuit of Theorem A.2 with the Boolean-block decoder (`oracleCircD`)**: `oracleCircG`
+/-- **The classical circuit of Theorem A.1 with the Boolean-block decoder (`oracleCircD`)**: `oracleCircG`
 with `rowSlotD`, instantiated at `WireBA.termSlotA` and `WireBA.colSlotA`. -/
 noncomputable def oracleCircD : BCirc (OW.width n p r) :=
   oracleCircG n p r Uin T C (rowSlotD n p r) (permSlot n p r)

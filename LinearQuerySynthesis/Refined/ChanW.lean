@@ -10,7 +10,7 @@ import LinearQuerySynthesis.Elem.AmpEG
 
 The circuit of `refined_wire_compiled` has `n` explicit data wires `dW`: its clean codes hold the
 data on `dW` and `0` on every other wire. So the clean block of the circuit is the block `J† V` of
-the Theorem A.1 route (`Elem.cleanJ`, `Elem.cleanV`), and the channel lemmas of that route apply
+the equal-register route (`Elem.cleanJ`, `Elem.cleanV`), and the channel lemmas of that route apply
 unchanged.
 
 * `rCh n p = p + 97 + 2 ⌈log₂(16384 (n + p + 1))⌉`: four bits above the precision of

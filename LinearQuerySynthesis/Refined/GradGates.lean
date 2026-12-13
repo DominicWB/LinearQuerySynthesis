@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Refined.PhaseGradient
 import LinearQuerySynthesis.Elem.Perm
 
 /-!
-# The phase-gradient Fourier transform in elementary gates (Appendix H.4)
+# The phase-gradient Fourier transform in elementary gates (Appendix H.2)
 
 The binary Fourier transform on `k` data wires as a list of `H`, `T`, `T†` and CNOT gates: for each
 Hadamard, one controlled modular addition into the most significant bits of a shared `E`-qubit

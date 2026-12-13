@@ -5,7 +5,7 @@ import LinearQuerySynthesis.Refined.ColW
 # The amplitude-coefficient block and the terminal block without angle blocks
 
 `CfA.CoefA`: the coefficient block of one word computed from its length `d` and the selected
-amplitude numerators `(X, Y)` (Appendix H.5, “Roots of unity and state preparation data”: "dividing its real and
+amplitude numerators `(X, Y)` (Appendix H.3, “Roots of unity and state preparation data”: "dividing its real and
 imaginary parts by its modulus gives the two coefficients of its phase; a zero entry receives the
 fixed default"): the flag words of `CfB.Coef` unchanged (`CfB.flE`), then thirteen words for
 `Coeffs.phaseCoeffs r X (-Y)` (one square sum, two quotients, two integer square roots, the signs, the
@@ -16,7 +16,7 @@ No powering of a root of unity, no angle block: `O(1)` products at word length `
 lengths, label code, the selected entry `(X, Y)`), then two `CoefA` blocks, then the parities of the
 two words of `Bin.OWA.oracleBitWireA` (label code, `l`, `d`, the zero residue field contributes
 nothing, the coefficient fields) and the tag selection. The angle blocks `AngC.Ang`, the record index
-and the gate blocks `GtC.Gate` of `TmC.Term` (Theorem A.1's words) are not part of the block.
+and the gate blocks `GtC.Gate` of `TmC.Term` (the equal-register words) are not part of the block.
 -/
 
 set_option linter.unusedSectionVars false
@@ -166,7 +166,7 @@ open SLC SLC.WExp XC Exec Bin ChainC
 variable (n p r : ℕ)
 
 /-- **The word length of the new terminal stage**: `WireT.WT` without the angle term
-`(prec + 3)(b_B + 1)`, without the gate blocks of Theorem A.1, and with the coefficient term for
+`(prec + 3)(b_B + 1)`, without the gate blocks of the equal-register construction, and with the coefficient term for
 `4^r X²` (`2r + 2E + O(1)` bits) in place of the powering term `4 b_P`. Linear in `n + p + r`. -/
 def WTA : ℕ :=
   41 * (WireT.tP n p r 0).V0 + WireT.dT n + Prm.K₁ n p + (WireT.KRq n p + CoefR.KF r - 1) +

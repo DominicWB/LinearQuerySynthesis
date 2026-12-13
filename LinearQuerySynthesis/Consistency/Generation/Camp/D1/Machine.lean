@@ -5,9 +5,9 @@ set_option autoImplicit false
 /-!
 # The indexed bit-cost model: a deep-embedded machine
 
-The manuscript's model for classical times ("Charging indexing, reads and writes by the lengths of the
-indices and values, as well as the time to write the gate identifiers (we call this the indexed bit-cost
-model)", Appendix E.6.6), as a machine whose programs are first-order syntax and whose
+The indexed bit-cost model of Appendix A.1 charges for memory accesses by the lengths of
+the indices and values and for writing the gate identifiers. We formalise this model
+as a machine whose programs are first-order syntax and whose
 cost is assigned by the interpreter alone.
 
 * **State** (`IBC.St`): registers `reg : ℕ → ℤ`, indexed arrays `arr : ℕ → ℕ → ℤ` (array `A`, index `i`) of

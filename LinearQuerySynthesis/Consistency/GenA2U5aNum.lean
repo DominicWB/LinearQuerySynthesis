@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.GenA2U5a
 import LinearQuerySynthesis.Consistency.GenA2Statements
 
-/-! # Theorem A.2 uniform quantum-circuit generation: the numbered arguments of the grid transforms, counted -/
+/-! # Theorem A.1 uniform quantum-circuit generation: the numbered arguments of the grid transforms, counted -/
 
 /-!
 * `regsF`, `gridListsN`: the registers as consecutive blocks of numbers; **`num_grid_inr`** (from

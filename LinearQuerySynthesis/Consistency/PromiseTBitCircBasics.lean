@@ -26,7 +26,7 @@ namespace Prm
 
 variable (n p : ℕ)
 
-/-- `Prm.bitOut_lt` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `bitOut_lt_w`. -/
+/-- `Prm.bitOut_lt` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `bitOut_lt_w`. -/
 theorem bitOut_lt_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :

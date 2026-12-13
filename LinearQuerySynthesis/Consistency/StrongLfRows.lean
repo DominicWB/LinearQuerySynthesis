@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.LargeFractionRows
 
-/-! # Appendix H.2: the larger-fraction row choice for every `s` -/
+/-! # Appendix H.5: the larger-fraction row choice for every `s` -/
 
 /-! ## Section definitions (`lfRows_spec_strong`, `lfRows_spec_of_strong`, `lfPerm_spec_strong`, `lfPerm_spec_128_strong`, `lfPerm_spec_of_strong`, ...) -/
 
@@ -16,7 +16,7 @@ section Selector
 
 variable {k s : ℕ}
 
-/-- **Appendix H.2, executable form, for every `s`** (`lfRows_spec` without `1 ≤ s`). -/
+/-- **Appendix H.5, executable form, for every `s`** (`lfRows_spec` without `1 ≤ s`). -/
 theorem lfRows_spec_strong (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
     (h16 : 16 * s ≤ k + s) {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
     {e : ℝ} (hUe : ‖cm V' - U‖ ≤ e) (he1 : e ≤ 1 / 1024) :
@@ -49,7 +49,7 @@ theorem lfPerm_spec_strong (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
   obtain ⟨hnd, hlen, hnorm⟩ := lfRows_spec_strong V' (by omega) hU hUe he1
   exact (blkD_permOfList_le U hnd hlen).trans_lt hnorm
 
-/-- **Appendix H.2, final paragraph, with `s = ⌊d/128⌋`, for every `d`** (`lfPerm_spec_128` without `256 ≤ k + s`). -/
+/-- **Appendix H.5, final paragraph, with `s = ⌊d/128⌋`, for every `d`** (`lfPerm_spec_128` without `256 ≤ k + s`). -/
 theorem lfPerm_spec_128_strong (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
     (hs : s = (k + s) / 128) {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
     {e : ℝ} (hUe : ‖cm V' - U‖ ≤ e) (he1 : e ≤ 1 / 1024) :

@@ -16,14 +16,14 @@ import LinearQuerySynthesis.Consistency.UniformQGen.TW18.PrefTwin
 import LinearQuerySynthesis.Consistency.UniformQGen.TW8.Amp3Final
 
 /-!
-# Complete uniform quantum circuit generation for Theorems A.2 and A.1
+# Complete uniform quantum circuit generation for Theorem A.1 and its weaker corollary
 
 Assembles all 16 component twin rows into `TwinRows`, instantiates `oE_twin_pf` and
 `genA2_machine_u5_pf`, and closes both uniform polynomial-time generation endpoints:
 
-* `refined_wire_gen_pf : UniformQGen GoodA2` (Theorem A.2 uniform quantum circuit generator)
+* `refined_wire_gen_pf : UniformQGen GoodA2` (Theorem A.1 uniform quantum circuit generator)
 * `goodA2_goodA1_pf : ∀ n p o, GoodA2 n p o → GoodA1 n p o`
-* `thm_main_gen_pf : UniformQGen GoodA1` (Theorem A.1 uniform quantum circuit generator)
+* `thm_main_gen_pf : UniformQGen GoodA1` (`GoodA1` uniform quantum circuit generator)
 
 Every endpoint depends only on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 -/
@@ -74,12 +74,12 @@ theorem genA2_machine_final : ∃ (P : IBC.Prog) (C k : ℕ), ∀ n p : ℕ,
       (C * (n + p + 1) ^ k) :=
   genA2_machine_u5_pf twinRows_pf
 
-/-- **Theorem A.2 uniform polynomial-time circuit generation (`refined_wire_gen_pf`)**. -/
+/-- **Theorem A.1 uniform polynomial-time circuit generation (`refined_wire_gen_pf`)**. -/
 theorem refined_wire_gen_pf : UniformQGen GoodA2 := by
   obtain ⟨P, C, k, hP⟩ := genA2_machine_final
   exact ⟨P, C, k, fun n p => ⟨(genA2 cmD1 n p).val, genA2_val cmD1 n p, genA2_code_lt cmD1 n p, hP n p⟩⟩
 
-/-- **Theorem A.1 uniform polynomial-time circuit generation (`thm_main_gen_pf`)**. -/
+/-- **`GoodA1` uniform polynomial-time circuit generation (`thm_main_gen_pf`)**. -/
 theorem thm_main_gen_pf : UniformQGen GoodA1 :=
   refined_wire_gen_pf.mono goodA2_goodA1_pf
 

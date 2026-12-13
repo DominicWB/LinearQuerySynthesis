@@ -20,7 +20,7 @@ namespace Prm
 end Prm
 
 /--
- **Theorem A.1 with its oracle as one Boolean circuit, clean workspace, closed qubit bound.**
+ **Equal-register synthesis with its oracle as one Boolean circuit, clean workspace, closed qubit bound.**
 `oracle_synthesis_circuit` with the total width bounded by
 `480500 (n+1) ℓ (n + ⌈log₂(ℓ+1)⌉)`.
 -/
@@ -59,7 +59,7 @@ theorem oracle_synthesis_circuit_O_w (n p : ℕ) :
   exact ⟨w₀, eR, C, hCU, hCq, by omega, hC⟩
 
 /--
- **Theorem A.1 with its oracle as one Boolean circuit, discarded workspace, closed qubit
+ **Equal-register synthesis with its oracle as one Boolean circuit, discarded workspace, closed qubit
 bound.** `oracle_synthesis_circuit_disc` with the total width bounded by
 `480500 (n+1) ℓ (n + ⌈log₂(ℓ+1)⌉)`.
 -/

@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Refined.LinDeg
 import LinearQuerySynthesis.Refined.RefCancel
 
 /-!
-# A stage of Appendix H.4 in elementary gates: the gates of the encoder registers
+# A stage of Appendix H.2 in elementary gates: the gates of the encoder registers
 
 * `QA`, `ιQ`, `qftX`, `qftAdjX`: the grid Fourier transform of `GridQ.refGridQft_impl` (the
   reference prepared and unprepared by coefficient rotations) on the phase wires and pool wires.

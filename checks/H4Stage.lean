@@ -4,7 +4,7 @@ import LinearQuerySynthesis.CheckAudit
 
 open scoped Matrix
 
-/-! One amplified stage of the refined construction with coefficient records (Appendix H.4).
+/-! One amplified stage of the refined construction with coefficient records (Appendix H.2).
 
 `Refined.PrepX`: Lemma D.1 with a flag register `F` (the flag and a rotation workspace), interval
 unitaries `U_w` and phase gates `Φ_w` read from the record word, each unitary for every word. If at the

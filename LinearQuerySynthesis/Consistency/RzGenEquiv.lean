@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Elem.RzGen
 
 /-!
-# Section E.5: the costed rotation-synthesis interface `RzGen` follows from `RzSynth`
+# Appendix E.5: the costed rotation-synthesis interface `RzGen` follows from `RzSynth`
 
 * `Elem.rzGen_of_rzSynth`: `RzSynth → Nonempty RzGen` (with zero cost annotation). The bare
   `Elem.RzGen.cost_le` field therefore carries no machine-time executability constraint.

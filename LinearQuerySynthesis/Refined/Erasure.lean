@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.DecoderGF
 
 /-!
-# Erasure labels from the binary-grid decoder (Appendix H.3)
+# Erasure labels from the binary-grid decoder (Appendix H.1)
 
 The encoders erase the saved visit index with the uniform state over the distinct visited labels,
 padded by dummy labels when a visit is repeated. From a decoded multiset `μ` of local eliminated

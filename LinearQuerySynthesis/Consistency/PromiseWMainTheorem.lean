@@ -36,7 +36,7 @@ end Schedule
 section Main
 
 /--
- **Theorem A.1** (queries, width, accuracy and input precision, for the target-independent
+ **Equal-register synthesis** (queries, width, accuracy and input precision, for the target-independent
 circuit `C_{n,p}`). For every `n` and `p` there is one oracle circuit `C` on a finite address set
 `A`, whose gates are fixed unitaries and which makes at most `4680 n + 106` Boolean queries
 `O_f |a, b⟩ = |a, b ⊕ f(a)⟩`, whose register and addresses fit in
@@ -85,7 +85,7 @@ theorem oracle_synthesis_w (n p : ℕ) :
   exact hf
 
 /--
- **Theorem A.1, in diamond norm**: the same circuit, with
+ **Equal-register synthesis, in diamond norm**: the same circuit, with
 `‖Tr_W (C[F U'] · C[F U']†) - U · U†‖_⋄ ≤ 2^{-p}` for the diamond norm `Channels.diamondNorm`
 (the supremum over all finite reference systems of the induced trace norms), for every unitary `U`
 and every `U'` satisfying the whole-matrix operator-norm bound `‖U' - U‖ ≤ Prm.tolW n p` (for any complex matrix `U'`).
@@ -108,7 +108,7 @@ theorem oracle_synthesis_diamond_w (n p : ℕ) :
     Channels.diamondNorm_le_ofReal (by positivity) (hC U U' hU')⟩
 
 /--
- **Theorem A.1, the clean isometry and the joint channel**: for every `n`
+ **Equal-register synthesis, the clean isometry and the joint channel**: for every `n`
 and `p` there is one oracle circuit `C` with at most `3(4680 n + 106)` queries and register in
 `464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)` bits and a map `F` from supplied matrices to oracles such
 that for every unitary `U` and every `U'` satisfying the whole-matrix operator-norm bound `‖U' - U‖ ≤ Prm.tolW n p` (for any complex matrix `U'`),

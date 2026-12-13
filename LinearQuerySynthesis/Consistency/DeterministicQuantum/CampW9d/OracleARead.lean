@@ -172,7 +172,7 @@ theorem wordWA_desc (zs : ℕ → BGrid L nR) (x mm aa : ℕ) (off : Fin Q) (lab
 
 end DescendA
 
-/-! #### The oracle at the parameters of Theorem A.2 -/
+/-! #### The oracle at the parameters of Theorem A.1 -/
 
 section OracleRead
 

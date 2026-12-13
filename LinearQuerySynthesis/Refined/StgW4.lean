@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.StgW3
 import LinearQuerySynthesis.Refined.LinPort
 
 /-!
-# A stage of Appendix H.4 in elementary gates: the exchange with the child and the reflections
+# A stage of Appendix H.2 in elementary gates: the exchange with the child and the reflections
 
 The child register is stored with its index (`κ ⊕ Fin L`) as the binary number of its enumeration
 on `K₁` known wires (`ChildIdxE`), its other wires depending only on the rest. The reflections of

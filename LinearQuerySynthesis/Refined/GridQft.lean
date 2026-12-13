@@ -7,10 +7,10 @@ import LinearQuerySynthesis.Refined.BinEncoderPhysical
 import LinearQuerySynthesis.Elem.GridFourier
 
 /-!
-# The product Fourier transform of the binary grid in elementary gates (Appendix H.4)
+# The product Fourier transform of the binary grid in elementary gates (Appendix H.2)
 
-In H.4 each register transform costs `O(e²)` gates and the reversed circuit gives the inverse
-transform; with `∑_u e_u² < 6L` from H.3 the entire product transform on an ideal reference state
+In H.2 each register transform costs `O(e²)` gates and the reversed circuit gives the inverse
+transform; with `∑_u e_u² < 6L` from H.1 the entire product transform on an ideal reference state
 takes `O((n+1)L)` elementary gates, and the preparation error of the reference is paid twice,
 independently of how many transforms are made.
 
@@ -377,7 +377,7 @@ theorem fourM_bgrid :
 noncomputable def bgQft : ECirc (Xg (GW L m) (estar L)) :=
   qftP (estar L) (bgLists L m)
 
-/-- **The grid Fourier transform in elementary gates** (H.4): the reference of `e_*` qubits
+/-- **The grid Fourier transform in elementary gates** (H.2): the reference of `e_*` qubits
 prepared by coefficient rotations with coefficients `ab`, the transforms of all registers, and the
 reference unprepared, implement `Bin.fourierMat` on clean wires to `2·e_*·8·2^{-r}`. -/
 theorem refGridQft_impl {r : ℕ} {ab : Fin (estar L) → ℤ × ℤ} (hab : CoefOK r (estar L) ab) :

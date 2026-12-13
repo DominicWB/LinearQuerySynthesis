@@ -11,7 +11,7 @@ import LinearQuerySynthesis.Consistency.VMWPolyTimeGen
 This module exports three families of public corollaries assembled from already-proved modules
 with standard Lean axioms only (`[propext, Classical.choice, Quot.sound]`):
 
-1. **All-`n` sharp Theorem A.2 / queried-generator endpoints** (`Refined.RS`):
+1. **All-`n` sharp Theorem A.1 / queried-generator endpoints** (`Refined.RS`):
    * `refined_wire_sharp_channel_addr_D_sharp_all_n`: exact sharp gate and qubit bounds
      (`2^50 B + 5484 R`, `2^32 B`, `2^52 B + 16452 R`, `2^34 B`) wired to `WireD.oracleCircD`
      for every `n, p : ℕ` (including `n = 0`).
@@ -42,7 +42,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 8192
 set_option synthInstance.maxHeartbeats 1000000
 
-/-! ## Part 1: All-`n` sharp Theorem A.2 and queried-generator endpoints -/
+/-! ## Part 1: All-`n` sharp Theorem A.1 and queried-generator endpoints -/
 
 namespace LinearQuerySynthesis.Refined.RS
 

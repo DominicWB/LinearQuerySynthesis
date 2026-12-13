@@ -31,7 +31,7 @@ theorem arith_pos (b : ℕ) : 1 ≤ cm.arith b := by
   omega
 
 /-- **The cost of the generator, explicitly** (for every family `G` and every cost interface),
-under the clauses of Theorem A.2. -/
+under the clauses of Theorem A.1. -/
 theorem genA2G_cost_explicit (n p : ℕ) (hc : ClausesE n p) :
     (genA2G G cm n p).cost ≤
       2 ^ 120 * ((G.c₀ + 1) * (G.aC + 1) * (n + p + 1) ^ (7 + G.aK) *
@@ -223,7 +223,7 @@ end Explicit
 /-- Auxiliary specification `genA2`. -/
 noncomputable def genA2 (cm : CostIface) (n p : ℕ) : Exec.Cnt QOut := genA2G u5 cm n p
 
-/-- **Generator value**: the generator's output has every clause of Theorem A.2. -/
+/-- **Generator value**: the generator's output has every clause of Theorem A.1. -/
 theorem genA2_val (cm : CostIface) (n p : ℕ) : GoodA2 n p (genA2 cm n p).val := by
   rw [genA2, genA2G_val]
   exact goodA2_oE_of n p (osE_clauses_pf n p)

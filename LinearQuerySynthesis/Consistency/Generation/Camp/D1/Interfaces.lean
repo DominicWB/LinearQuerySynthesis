@@ -276,14 +276,14 @@ noncomputable def Hw (n p : ℕ) (Uin : UM n p) : ℕ :=
     stH (WireQ.Wq n p) (WireQ.nInq n p) (WireQ.progQ n p)
 
 
-/-! ## Compilation time for Theorem A.1 and fixed-precision Theorem A.2
+/-! ## Compilation time: the auxiliary quartic bound and Theorem A.1 at fixed precision
 
 `IBC.compileA1_time : GenTimeA1 Aw Gw` and `IBC.genA2_time_fixed : GenTimeA2Fixed Aw Gw` follow from
 `A1_gen`, `RS.oracleCircW_gates_ch` (fixed `p`), `A1_gates_cube` (every `p`), and the polynomial bound on
 `Hw`. -/
 
 
-/- Arbitrary-accuracy Theorem A.2 generation time (`IBC.genA2_time_oracleCircB`) is proved in `Generation/AFExtra/Frozen.lean`. -/
+/- Arbitrary-accuracy Theorem A.1 generation time (`IBC.genA2_time_oracleCircB`) is proved in `Generation/AFExtra/Frozen.lean`. -/
 
 end IBC
 

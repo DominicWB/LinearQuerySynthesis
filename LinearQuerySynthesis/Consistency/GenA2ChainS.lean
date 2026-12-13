@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.GenA2Zero
 import LinearQuerySynthesis.Consistency.GenA2Succ
 
-/-! # Theorem A.2, explicit chain: the level specification at every level -/
+/-! # Theorem A.1, explicit chain: the level specification at every level -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker

@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.GenA2ExTrmW1
 import LinearQuerySynthesis.Consistency.GenA2ExTrmW3
 import LinearQuerySynthesis.Consistency.GenA2ExTrmW4
 
-/-! ## Theorem A.2, explicit chain: explicit-definition terminal assembly lemmas corresponding to `Refined.TrmW5` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition terminal assembly lemmas corresponding to `Refined.TrmW5` -/
 
 /-!
 Re-proves `gates_tUnOpsX_le`, `gates_trmOpsX_le`, `length_gvPC_le`, `xtrm_un_wimpl`, and `xtrm_wimpl` under the explicit definitions of `Ex.Defs`.

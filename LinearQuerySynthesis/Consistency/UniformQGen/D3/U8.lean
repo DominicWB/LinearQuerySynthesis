@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.UniformQGen.D3.Statements
 
 /-!
-# Theorem A.1 generation clauses from Theorem A.2
+# `GoodA1` generation clauses from Theorem A.1
 
 * `refined_width_le_qA1`: the refined wire bound `2^32 (J + 1)((n + 1) L + n + p + 1)` is at most
   `2^45 qA1 n p`.
@@ -66,7 +66,7 @@ theorem refined_width_le_qA1 (n p : ℕ) :
   rw [← Nat.mul_assoc]
   exact Nat.mul_le_mul_right _ (by norm_num)
 
-/-- **The clauses of Theorem A.2 imply those of Theorem A.1 (`goodA2_goodA1_pf`)**: `GoodA2 n p o → GoodA1 n p o`. -/
+/-- **The clauses of Theorem A.1 imply those of `GoodA1` (`goodA2_goodA1_pf`)**: `GoodA2 n p o → GoodA1 n p o`. -/
 theorem goodA2_goodA1_pf (n p : ℕ) (o : QOut) (h : GoodA2 n p o) : GoodA1 n p o := by
   obtain ⟨W, A, iW, jW, iA, jA, os, sel, dW, aw, eR, ν,
     hν, hlt3, hlt, hw0, hw3, hops, hops3, hdata, haddr, hrespW,
@@ -143,7 +143,7 @@ theorem goodA2_goodA1_pf (n p : ℕ) (o : QOut) (h : GoodA2 n p o) : GoodA1 n p 
   obtain ⟨h1, h2, -, h4, h5, h6⟩ := hU U Uin hUin
   exact ⟨h1, h2, h4, h5, h6⟩
 
-/-- **Theorem A.1 generation from Theorem A.2 generation.** -/
+/-- **`GoodA1` generation from Theorem A.1 generation.** -/
 theorem thm_main_gen_of (h : UniformQGen GoodA2) : UniformQGen GoodA1 :=
   h.mono goodA2_goodA1_pf
 

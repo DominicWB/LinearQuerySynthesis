@@ -12,7 +12,7 @@ mixed-radix number `r + c_R (u + 2^n τ)` of the whole register, and its record 
 mixed-radix index of `(l, d, k)`. A quantum circuit must then convert its register into that
 number at every query, and decode `l` and `d` from the index at every preparation. This file
 defines a second oracle, `oracleBitWire`, for which neither conversion is needed; `oracleBitC` and
-the route of Theorem A.1 are unchanged.
+the route of the equal-register construction are unchanged.
 
 **The record words** (`CoefW`). The record part stores `l`, `d` in `q + 1` bits each (both can be
 `Q = 2^q`) and `k` in `β` bits, followed by the coefficient fields of `CoefR.cwC` (the width
@@ -35,7 +35,7 @@ per level, the top level first, each block register by register in the order of
   index, the target `(z_j, m, a)`, the offset and the label word from the local field). A field
   that the kind reads and that is out of range gives the word `0`.
 * **`oracleBitWire n p r U_in`**: the parity of the mask with `wordW` of the evaluator's tree
-  `PrmB.qEval n p (Prm.inQC n p U_in)` and the family `famW` (`famCW` at the parameters of Theorem A.2); `0` when the
+  `PrmB.qEval n p (Prm.inQC n p U_in)` and the family `famW` (`famCW` at the parameters of Theorem A.1); `0` when the
   depth field exceeds `J`.
 * **`oracleBitWire_suffix`**: a site of level `j ≥ 1` reads only the blocks of the levels
   `J, …, j`: changing any bit after them (the history of the levels below `j`, whatever it holds,
@@ -327,7 +327,7 @@ theorem wordW_qTreeB (zs : ℕ → BGrid L nR) (x mm aa : ℕ) (off : Fin Q) (la
 
 end Descend
 
-/-! ### The oracle at the parameters of Theorem A.2 -/
+/-! ### The oracle at the parameters of Theorem A.1 -/
 
 variable (n p r : ℕ)
 
@@ -335,7 +335,7 @@ variable (n p r : ℕ)
 abbrev KWW : ℕ := CoefW.KW (Prm.qQ n p) (Prm.Kh n p) r (Prm.D n p + 3)
 
 /-- **The family of the wire oracle**: the exact-angle family on the binary coefficient record
-words, at the parameters of Theorem A.2 (`Q = 2^q`, `B = 2^{D+3}`). -/
+words, at the parameters of Theorem A.1 (`Q = 2^q`, `B = 2^{D+3}`). -/
 noncomputable def famW : PrepFam (KWW n p r) (Prm.Q n p) (Prm.B n p) :=
   CoefW.famCW (Prm.qQ n p) (Prm.Kh n p) r (Prm.D n p + 3)
 

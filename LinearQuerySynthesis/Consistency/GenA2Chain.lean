@@ -1,10 +1,10 @@
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 import LinearQuerySynthesis.Consistency.AddressWires
 
-/-! # Theorem A.2, explicit chain: the circuit `GenA2.osE` level by level (definitions) -/
+/-! # Theorem A.1, explicit chain: the circuit `GenA2.osE` level by level (definitions) -/
 
 /-!
-## The explicit chain of Theorem A.2: definitions
+## The explicit chain of Theorem A.1: definitions
 
 The circuit of `RS.refined_wire_sharp_channel_addr` (Consistency/AddressWires.lean) is a witness
 inside proofs of existentials: `levelSpecXEI_succ` obtains the previous level from `∃`. This file
@@ -348,7 +348,7 @@ def eoE : (i : ℕ) → i ≤ Prm.J n → List (EOp (Fin (Prm.J n + 1) × Fin 8)
 def PcE : ECirc (WRE n p (Prm.J n) ⊕ (WPE n p ⊕ QA (rCh n p) (Prm.L n p))) :=
   prefX (rCh n p) (Prm.L n p) (abE (rCh n p) (estar (Prm.L n p))) (WRE n p (Prm.J n)) (WPE n p)
 
-/-- **The circuit of Theorem A.2, explicitly** (`refined_wire_compiled_ref_addr`, l.797): the
+/-- **The circuit of Theorem A.1, explicitly** (`refined_wire_compiled_ref_addr`, l.797): the
 reference prepared once around the top level's circuit with the cores of its transforms, every
 lookup compiled with its address computation (`Explicit.convA`, the address wires in increasing
 order). -/

@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Exec.RowSelect
 import LinearQuerySynthesis.Construction
 
 /-!
-# The executable row permutation (Appendix B)
+# The executable row permutation (Appendix B ordering, auxiliary moving-barrier selector)
 
 The evaluator moves the selected rows to the last `s` indices, keeping the other rows in the scan
 order. The permutation is built from lists, with decidable checks only.

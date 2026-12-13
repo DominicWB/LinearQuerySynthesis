@@ -2,17 +2,17 @@ import LinearQuerySynthesis.Combined.BitEvaluation
 import LinearQuerySynthesis.Consistency.PromiseA2ChanW
 
 /-!
-# Theorem A.2: evaluation of the oracle that the wire circuit queries
+# Theorem A.1: evaluation of the oracle that the wire circuit queries
 
 The general evaluation theorems assume the operator-norm promise `AddrP.AdmW`.
 The original entrywise results follow by `AddrP.Adm.admW`.
 
-* `Refined.BitEval.wireEval_val`, `wireEval_cost`: the evaluation-time clause of Theorem A.2 (`O(Sv)`)
+* `Refined.BitEval.wireEval_val`, `wireEval_cost`: the evaluation-time clause of Theorem A.1 (`O(Sv)`)
   for the Boolean function the quantum circuit of the refined wire route queries,
   `WireM.oracleCircW` / `OW.oracleBitWire`, in the indexed bit-cost model of
   `Combined/BitEvaluation.lean`: at most `A (2v+2) + G (6v+8)` operations.
 * `Refined.BitEval.wireEval_cost_fixed`: `O_p(N³ (n+1)³)` at the precision `rCh n p` and fixed `p`.
-  Generation time and the arbitrary-accuracy size of Eq. (A.9) are not covered.
+  Generation time and the arbitrary-accuracy size of Eq. (A.8) are not covered.
 -/
 
 set_option autoImplicit false

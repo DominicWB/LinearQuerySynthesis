@@ -54,7 +54,7 @@ section Final
 
 variable (n p : ℕ)
 
-/-- `Elem.thm11_elementary_poly` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_poly_w`. -/
+/-- `Elem.thm11_elementary_poly` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_poly_w`. -/
 theorem thm11_elementary_poly_tau {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}
     (hwL : ∀ β, (wd β).length ≤ Lw) :
     ∃ (Wr A : Type) (_ : Fintype Wr) (_ : DecidableEq Wr) (_ : Fintype A) (_ : DecidableEq A)
@@ -106,7 +106,7 @@ theorem thm11_elementary_poly_of_w {wd : ℝ → List OG} {η : ℝ} (hwd : Word
 
 end Final
 
-/-- `Elem.thm11_elementary_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_rz_w`. -/
+/-- `Elem.thm11_elementary_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_rz_w`. -/
 theorem thm11_elementary_rz_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 5 * p + 65 : ℕ) : ℝ) ^ k⌉₊) ∧

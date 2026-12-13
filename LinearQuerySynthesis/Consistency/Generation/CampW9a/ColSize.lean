@@ -365,7 +365,7 @@ end Envelope
 /-! ### The table form -/
 
 /--
- From a word length `O(n + p + 1)` and a program size `O(N² (N + p))` to `S_{A.2}` (as
+ From a word length `O(n + p + 1)` and a program size `O(N² (N + p))` to `S_{A.1}` (as
 `UC3.table_of`, with the constant of the word length as a parameter).
 -/
 theorem table_of' {n p W S G cW c : ℕ} (hW : W ≤ cW * (n + p + 1))

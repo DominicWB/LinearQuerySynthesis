@@ -5,7 +5,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1k.A1
 set_option autoImplicit false
 
 /-!
-**Why.** `TStageInB.W` and `TStageInV2L.W` ask `W ≤ c (n + p + 1)`; for A.1's terminal and column
+**Why.** `TStageInB.W` and `TStageInV2L.W` ask `W ≤ c (n + p + 1)`; for `A1`'s terminal and column
 stages `W` grows quadratically in `p`, so linear-`W` stage interfaces do not apply directly.
 The V path (`F1bV`: no register `2^W`, no `W < Z`) uses only `1 ≤ W`.
 
@@ -64,10 +64,10 @@ theorem genOfV2L_of_genOfV2W (h : GenOfV2W) : GenOfV2L :=
   fun Bd Zw T S₁ S₂ S₃ S₄ hC h₁ h₂ h₃ h₄ hw => h Bd Zw T S₁ S₂ S₃ S₄ hC (tStageInV2W_of_L h₁) (tStageInV2W_of_L h₂) (tStageInV2W_of_L h₃)
     (tStageInV2W_of_L h₄) hw
 
-/-- A.1's index width. -/
+/-- `A1`'s index width. -/
 def ZwA1 (n p : ℕ) : ℕ := Prm.Tb n p
 
-/-- **The inputs of A.1 on the V path** at `Bd = BdA1 k`, `Zw = Tb`. -/
+/-- **The inputs of `A1` on the V path** at `Bd = BdA1 k`, `Zw = Tb`. -/
 structure A1InputsV (k T : ℕ) : Prop where
   core : CoreInV2L (BdA1 k) ZwA1 T
   stT : TStageInV2W (BdA1 k) ZwA1 ST T
@@ -78,7 +78,7 @@ structure A1InputsV (k T : ℕ) : Prop where
 /-- **`A1_gen` against its V-path inputs.** -/
 def A1OfV : Prop := ∀ k T, A1InputsV k T → A1Stmt
 
-/-- **A.1 from the V-path composition** (proved). -/
+/-- **`A1` from the V-path composition** (proved). -/
 theorem A1_of_genOfV2W (hV : GenOfV2W) : A1OfV := by
   intro k T hI
   obtain ⟨cs, hcs⟩ := size_A1

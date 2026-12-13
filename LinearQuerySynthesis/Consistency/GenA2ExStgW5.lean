@@ -2,7 +2,7 @@
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 import LinearQuerySynthesis.Consistency.GenA2ExStgW4
 
-/-! ## Theorem A.2, explicit chain: explicit-definition stage implementation lemmas corresponding to `Refined.StgW5` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition stage implementation lemmas corresponding to `Refined.StgW5` -/
 
 /-!
 Re-proves `xst_refRel` and `xst_wimpl` under the explicit definitions of `Ex.Defs`.
@@ -57,7 +57,7 @@ variable {K₁ q Kh r β L nR mb s : ℕ} {κ : Type*} [Fintype κ] [DecidableEq
   [DecidableEq Wch] (h : StOK (ppW K₁ q Kh r β) L s mb κ) (Ech : Enc CW Wch) {CWr : Type*}
   {idxEq : CW ≃ (κ ⊕ Fin L) × CWr} {WP : Type*} [Fintype WP] [DecidableEq WP]
 
-/-- **A stage of Appendix H.4 in elementary gates**: for reference coefficients `ab` admissible at
+/-- **A stage of Appendix H.2 in elementary gates**: for reference coefficients `ab` admissible at
 `r`, a child index on known wires, a clean index `a₀` of number `0`, and a child circuit
 implemented within `εc` on its register wires, the pool and the reference, the elementary word
 circuit `stOpsX` implements the stage with local reflections and the preparations of the wire

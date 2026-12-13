@@ -2,7 +2,7 @@ import LinearQuerySynthesis.Consistency.PromiseQTreeW
 import LinearQuerySynthesis.Consistency.PromiseChainW
 import LinearQuerySynthesis.Consistency.InputPromise
 
-/-! # Theorem A.1 under the manuscript's input promise (`oracle_synthesis_circuit_coord_tau`) -/
+/-! # Equal-register synthesis under the manuscript's input promise (`oracle_synthesis_circuit_coord_tau`) -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator
@@ -1847,7 +1847,7 @@ section
 
 open SLC
 
-/-- `oracle_synthesis_circuit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_w`. -/
+/-- `oracle_synthesis_circuit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_w`. -/
 theorem oracle_synthesis_circuit_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 3 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × (Bool × Bool) ≃
@@ -1994,7 +1994,7 @@ theorem oracle_synthesis_circuit_of_w (n p : ℕ) :
   exact ⟨w₀, eR, C, hCU, hCq, hW, fun U Uin hU =>
     hC U Uin (Prm.tolW_of_entry n p _ Uin hU)⟩
 
-/-- `oracle_synthesis_circuit_disc` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_disc_w`. -/
+/-- `oracle_synthesis_circuit_disc` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_disc_w`. -/
 theorem oracle_synthesis_circuit_disc_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 1 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × Unit ≃

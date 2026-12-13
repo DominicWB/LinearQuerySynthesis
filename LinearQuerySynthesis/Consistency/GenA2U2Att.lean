@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.GenA2U2Acc
 
-/-! # Theorem A.2, generation: the computed attenuation and Givens coefficients -/
+/-! # Theorem A.1, generation: the computed attenuation and Givens coefficients -/
 
 /-!
 * `attQ_err`, `att_round`, and `attE_ok`: from `cosPi106_spec` (`cosPi106 (r + 20) ∈ [0.9985, cos(π/106)]`

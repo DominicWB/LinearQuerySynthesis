@@ -8,7 +8,7 @@ import LinearQuerySynthesis.CheckAudit
 
 open scoped Matrix
 
-/-! The two gadgets of Appendix H.4 as lists of `H`, `T`, `T†` and CNOT gates on wires.
+/-! The two gadgets of Appendix H.2 as lists of `H`, `T`, `T†` and CNOT gates on wires.
 
 `Refined.CoefG`: one amplification round `roundW cw k` of the coefficient-selected rotation, on the
 system wires `X` (with the record wires `cw : Fin (2r + 5) ↪ X`: the bits of `|a|`, `|b|`, their signs,

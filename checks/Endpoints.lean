@@ -69,16 +69,16 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Sec6.labelled_columns, Sec6.interval_columns, Sec6.labelled_columns_one_event,
     Sec6.FlagRotProof.flagRotCircuits_of_primitives]
 
--- Refined route (Theorem A.2): components verified so far. Lemma H.1 (one-pass row selection,
+-- Refined route (Theorem A.1): components verified so far. Lemma B.1 (one-pass row selection,
 -- correctness part) and the reduction step and evaluator with a row-selector argument. These are
--- not the endpoints of Theorem A.2.
+-- not the endpoints of Theorem A.1.
 #lqs_detail
 #endpoint_report
   []
   [Exec.OnePass.opScan_spec, Exec.OnePass.opScan_words, Exec.onePassRows_spec, Exec.onePassPerm_spec,
     Exec.reduceStep_spec_sel, Exec.qTreeSel_good, Exec.qTreeSel_greedy]
 
--- Refined route (Theorem A.2): the binary phase grid and its decoder (Appendix H.3), over the
+-- Refined route (Theorem A.1): the binary phase grid and its decoder (Appendix H.1), over the
 -- computable field F_{2^m}, m = max(1, n), with labels the binary expansions of 1, ..., s. The
 -- decoder is total; its specification covers every address of the grid.
 #lqs_detail
@@ -95,7 +95,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.sum_chiB_mul_star, Refined.sum_eu_lt, Refined.sum_eu_sq_lt, Refined.estar_le,
     Refined.erasureAt_eq_some_iff, Refined.length_erasureLabels, Refined.nodup_erasureLabels]
 
--- Refined route (Theorem A.2): the gadgets of the shorter-register circuit (Appendix H.4), as
+-- Refined route (Theorem A.1): the gadgets of the shorter-register circuit (Appendix H.2), as
 -- operators on the gadget's registers.
 #lqs_detail
 #endpoint_report
@@ -104,8 +104,8 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.Gadget.ctrl_clean_error, Refined.Gradient.qftG_mul_refPort,
     Refined.Coeffs.flag_clean_error, Refined.Coeffs.phase_clean_error]
 
--- Refined route (Theorem A.2): the same two gadgets as lists of H, T, T† and CNOT gates on wires
--- (Appendix H.4). `CoefG.roundW_impl`: one amplification round of the coefficient-selected rotation,
+-- Refined route (Theorem A.1): the same two gadgets as lists of H, T, T† and CNOT gates on wires
+-- (Appendix H.2). `CoefG.roundW_impl`: one amplification round of the coefficient-selected rotation,
 -- with the coefficients read from record wires, implements the rotation of every record to
 -- `8·2^{-r}` on the clean workspace (`2666r + 4396` gates, `10r + 13` workspace wires);
 -- `GradG.qftWS_mul_refJ`: the Fourier transform by controlled modular additions into the reference
@@ -120,7 +120,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.GradG.qftW_mul_refJ, Refined.GradG.qftWS_mul_refJ, Refined.GradG.length_qftW_le,
     Refined.GradG.length_qftWS_le]
 
--- Refined route (Theorem A.2): the phase-gradient reference prepared in the same gates (Appendix H.4),
+-- Refined route (Theorem A.1): the phase-gradient reference prepared in the same gates (Appendix H.2),
 -- one Hadamard and one coefficient rotation by `c_j I - i s_j Z` per reference qubit, with the
 -- coefficients given as `r`-bit integers satisfying the hypothesis `RefP.CoefOK` (`RefP.abR_ok`: the
 -- exact rounded values `RefP.abR` satisfy it; their exact computation is not formalised in `RefPrep`, whereas computed admissible coefficients `GenA2.abE` are proved in `Consistency/GenA2U2{Acc,Cost}.lean`). `RefP.refConj_impl`: a
@@ -136,8 +136,8 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.RefP.refQftS_impl, Refined.RefP.abR_ok, Refined.RefP.length_refConj_le,
     Refined.RefP.card_Wf]
 
--- Refined route (Theorem A.2): the product Fourier transform of the binary grid in the same gates
--- (Appendix H.4). `GridQ.Kick.append`, `GridQ.Kick.adj`, `GridQ.kick_data`: actions on the ideal
+-- Refined route (Theorem A.1): the product Fourier transform of the binary grid in the same gates
+-- (Appendix H.2). `GridQ.Kick.append`, `GridQ.Kick.adj`, `GridQ.kick_data`: actions on the ideal
 -- reference compose, reverse, and pass circuits on the data wires, so `GridQ.refConj_kick_impl` pays
 -- the preparation error twice for any number of transforms. `GridQ.fourM_bgrid`: on the binary
 -- encoding of the grid the transforms of the registers are `Bin.fourierMat`, the grid transform of the
@@ -151,8 +151,8 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.GridQ.refConj_kick_impl, Refined.GridQ.kick_qftP, Refined.GridQ.fourM_bgrid,
     Refined.GridQ.refGridQft_impl, Refined.GridQ.length_refGridQft_le, Refined.GridQ.card_gridWf]
 
--- Refined route (Theorem A.2): the coefficient rotation with its record written into clean record
--- wires by a lookup and erased by the same lookup (Appendix H.4). `CoefL.lookRound_impl`: if every
+-- Refined route (Theorem A.1): the coefficient rotation with its record written into clean record
+-- wires by a lookup and erased by the same lookup (Appendix H.2). `CoefL.lookRound_impl`: if every
 -- word of the lookup on the clean codes is the record word of valid coefficients, the unit implements
 -- `⊕_ρ D_ρ` on every superposition of records to `8·2^{-r}`; `CoefL.lookRound_adj_impl`: the reversed
 -- round gives `⊕_ρ D_ρ†`. The hypothesis on the words is stated explicitly for every record.
@@ -162,7 +162,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   [Refined.CoefL.look_clean, Refined.CoefL.lookRound_impl, Refined.CoefL.lookRound_adj_impl,
     Refined.CoefL.lookE_looks, Refined.CoefL.lookE_roundW_gates]
 
--- Refined route (Theorem A.2): operations conditioned on a bit (Appendix H.4). `CtrlG.calH_Z`:
+-- Refined route (Theorem A.1): operations conditioned on a bit (Appendix H.2). `CtrlG.calH_Z`:
 -- `𝓗 σ_z 𝓗† = H` for `𝓗 = (SH)T(SH)†`; `CtrlG.ctrlC_mul`: every circuit of `H`, `T`, `T†` and CNOT
 -- gates, controlled gate by gate with one clean ancilla, is exactly `|0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ c`;
 -- `CtrlG.length_ctrlC_le`: at most `39` gates per gate; `CtrlG.Impl.ctrlC`: implementations carry
@@ -174,7 +174,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.CtrlG.length_ctrlC_le, Refined.CtrlG.Impl.ctrlC, Refined.CtrlG.ctrlRound_impl,
     Refined.CtrlG.length_ctrlRound_le]
 
--- Refined route (Theorem A.2): one amplified stage with coefficient records (Appendix H.4).
+-- Refined route (Theorem A.1): one amplified stage with coefficient records (Appendix H.2).
 -- `PrepX.prepCircX_approx`, `PrepX.stdPrepS_cleanR`: Lemma D.1 with a flag register (flag and
 -- rotation workspace); the interval unitaries and phase gates need only be within `ε_U`, `ε_Φ` of their
 -- targets on the clean input at the record words of nonempty labels, and the workspace is not reset
@@ -208,7 +208,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.Bin.CoefO.PrmC.oracleBitC_apply, Refined.Bin.CoefO.PrmC.oracleC_site,
     Refined.Bin.CoefO.PrmC.oracleC_flagSite]
 
--- Refined route (Theorem A.2): the stage with local reflections (Appendix H.4). `Bin.stageCL` reflects on
+-- Refined route (Theorem A.1): the stage with local reflections (Appendix H.2). `Bin.stageCL` reflects on
 -- the encoder registers of the stage only (`liftR reflInL`, `liftR reflOutL`), never on the child's
 -- register. The unamplified encoders act as the identity on the child register, so on the clean-child
 -- slice the full and local reflections give the same amplified encoder (`Bin.oaa_withZero`,
@@ -225,8 +225,8 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.Bin.stageCL_boundR_adj, Refined.Bin.stageCoefL_bound, Refined.Bin.stageCoefL_bound_adj,
     Refined.Bin.stageCoefL_queries, Refined.Bin.isUnitary_stageCL, Refined.Bin.gate₆_mul_gate₅]
 
--- Refined route (Theorem A.2): counting and precision lemmas used in the bit cost of the cubic
--- compiler (Appendix H.5). The Boolean circuit of the refined evaluator and its gate count are the
+-- Refined route (Theorem A.1): counting and precision lemmas used in the bit cost of the cubic
+-- compiler (Appendix H.3). The Boolean circuit of the refined evaluator and its gate count are the
 -- reports `Refined.refined_oracle_circuit` and `Refined.GateX.oracleCircR_gates_le` below.
 #lqs_detail
 #endpoint_report
@@ -235,7 +235,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.Numerics.table_error, Refined.Numerics.table_error_le, Refined.Numerics.halfAngle_error,
     Refined.Numerics.normalEq_bounds]
 
--- Refined route (Theorem A.2): Lemma C.1 (field maps and the sandwich bound, Eq. (C.16)) and the
+-- Refined route (Theorem A.1): Lemma C.1 (field maps and the sandwich bound, Eq. (C.16)) and the
 -- selected blocks of the input and output encoders (Appendix D.1) on the binary grid, for an
 -- abstract field of characteristic two with labels and binary coordinates (`Refined.Bin.Code`).
 #lqs_detail
@@ -245,7 +245,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.Bin.prep_norm_sq_le_four_ninths, Refined.Bin.rowAmp_norm_sq,
     Refined.Bin.inEncoderBlock_eq_gf, Refined.Bin.outEncoderBlock_eq_gf]
 
--- Refined route (Theorem A.2): one binary recursion level. The stage circuit `stageCF` on the
+-- Refined route (Theorem A.1): one binary recursion level. The stage circuit `stageCF` on the
 -- binary grid reads the column and erasure records, calls the child coherently (its words read
 -- at the stage's phase register, a history wire of the address) and undoes the row permutation:
 -- `26` queries besides the child's; its own lookups ignore the child's register, whatever it
@@ -262,14 +262,14 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.Bin.queries_stageCF, Refined.Bin.stageWordRF_suffix, Refined.Bin.stageCF_boundR,
     Refined.Bin.stageCF_bound, Refined.Bin.one_level]
 
--- Refined route (Theorem A.2): end-to-end logical synthesis. The mathematical evaluator
--- specification `Refined.Bin.PrmB.qEval` (one-pass row selection of Lemma H.1 and binary-phase
+-- Refined route (Theorem A.1): end-to-end logical synthesis. The mathematical evaluator
+-- specification `Refined.Bin.PrmB.qEval` (one-pass row selection of Lemma B.1 and binary-phase
 -- column records; execution and cost belong to the generated Boolean circuits) meets the column
 -- and terminal tolerances along every addressed history (`PrmB.qEval_goodTop`), while the separate
 -- binary erasure-record family `RR` is supplied and discharged by `PrmB.RR_good` (`Refined/BinMain.lean`, applied in `refined_synthesis_dyadic`).
 -- The refined Boolean oracle `PrmB.oracleBit` (paired with `AddrM.oracleCircR` in `Refined/AddrMainR.lean:158`) gives the discarded-output
 -- theorem and, with the same oracle, the clean and joint-output theorem. The parameters are those
--- of Theorem A.1 (`Prm`) with the binary phase grid; `PrmB.oracleBit` is a noncomputable
+-- of the equal-register construction (`Prm`) with the binary phase grid; `PrmB.oracleBit` is a noncomputable
 -- definition because its record words are read through the preparation family `Prm.famF`.
 #lqs_detail
 #check @Refined.Bin.PrmB.oracleBit
@@ -282,7 +282,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.Bin.refined_synthesis_bit_clean, Refined.Bin.refined_synthesis_bit_round,
     Refined.Bin.refined_synthesis_bit_clean_round]
 
--- Refined route (Theorem A.2), Appendix H.5: the rounded Cholesky factorisation of the feedback
+-- Refined route (Theorem A.1), Appendix H.3: the rounded Cholesky factorisation of the feedback
 -- normal equations and the solve for all right-hand sides together, for any roundings `rq` (of
 -- quotients) and `rs` (of square roots) within `h`. Positive pivots and the factor residual
 -- (`chol_spec`), the residuals of the two substitutions (`solve_spec`) and the forward error of
@@ -295,7 +295,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   [Refined.Chol.chol_spec, Refined.Chol.solve_spec, Refined.Chol.solve_forward,
     Refined.Chol.chol_normalEq, Refined.Chol.chol_normalEq_solve]
 
--- Refined route (Theorem A.2), Appendix H.5: the Boolean circuit of the fixed-point Cholesky solve.
+-- Refined route (Theorem A.1), Appendix H.3: the Boolean circuit of the fixed-point Cholesky solve.
 -- `udiv_spec` and `usqrt_spec` are restoring division and square root with `O(W²)` gates;
 -- `xletCirc_spec` compiles let-programs with these two operations (at most `32W²` gates per
 -- instruction). `chol_circuit` and `chol_circuit_out`: under the word-range hypotheses `Ranges`
@@ -314,7 +314,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.CholC.chol_circuit_out, Refined.Chol.solve_bound, Refined.CholC.ranges_of_cond,
     Refined.CholC.chol_bits]
 
--- Refined route (Theorem A.2), Appendix H.5: the feedback solve of the evaluator. `feedbackC` rounds
+-- Refined route (Theorem A.1), Appendix H.3: the feedback solve of the evaluator. `feedbackC` rounds
 -- `M = D'Z̃` and `C'` down to the mesh `2^{-f}`, forms the normal equations exactly at scale `4^{-f}`
 -- (`ofNum_g`, `ofNum_b`) and solves them with `rqF`, `rsF` (`cm_solveC`: the solution is read from
 -- the integer parts that `chol_bits` computes). `feedbackC_err`: for `‖Z‖ ≤ 1`, outer blocks of norm
@@ -327,7 +327,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   [Refined.CholE.feedbackC_err, Refined.CholE.stepC_params, Refined.CholE.cm_solveC,
     Refined.Bin.reduceStepB_of_blkD]
 
--- Refined route (Theorem A.2), Appendix H.5: the Boolean circuit of one feedback update. The
+-- Refined route (Theorem A.1), Appendix H.3: the Boolean circuit of one feedback update. The
 -- let-program `childProg` reads the numerators of the stored matrix `V` (scale `2^e`) and of the
 -- phases `Z̃` (scale `2^q`), forms `M̂ = rnd_f(D'Z̃)`, `Ĉ = rnd_f(C')` and the normal equations,
 -- runs the Cholesky program on them and computes `rnd_b(A' + B'Z̃X)`. `feedbackC_num`: these are
@@ -340,7 +340,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   []
   [Refined.ChildC.child_circuit_gates, Refined.ChildC.feedbackC_num, Refined.ChildC.child_cond]
 
--- Refined route (Theorem A.2), Appendix H.5: the Boolean circuit of the phases of one stage. On the
+-- Refined route (Theorem A.1), Appendix H.3: the Boolean circuit of the phases of one stage. On the
 -- words `z_0 = z.1`, `z_{1+um+h} = z_{u,h}` of a point of the binary grid, the program computes for
 -- every label `j` the exponent `(pairB (freqB j) z).val` (`cV_grid`), its bits, and the rounded
 -- powering of the half-angle root from the top bit; `phB_circuit`: for `b ≥ 9`, the step condition
@@ -351,7 +351,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   []
   [Refined.PhaseC.phB_circuit, Refined.PhaseC.ph_circuit]
 
--- Refined route (Theorem A.2), Appendix H.5: one stage of the evaluator as one Boolean circuit. The
+-- Refined route (Theorem A.1), Appendix H.3: one stage of the evaluator as one Boolean circuit. The
 -- program `stProg` runs the phase program on the words of a grid point, lays out the diagonal phase
 -- matrix next to the numerators of the permuted stored matrix, and runs the feedback program on
 -- them. `childQB_circuit`: for the supplied matrix `V'` (entries at scale `2^e`), a row permutation
@@ -365,7 +365,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   []
   [Refined.StageC.childQB_circuit, Refined.StageC.stage_circuit_gates]
 
--- Refined route (Theorem A.2), Lemma H.1 and Appendix H.5: the one-pass selection and the row
+-- Refined route (Theorem A.1), Lemma B.1 and Appendix H.3: the one-pass selection and the row
 -- permutation as one Boolean circuit. The program `selProg` computes the selection copy, runs the
 -- scan of `Exec.OnePass.opScan` in integer numerators (the Sherman–Morrison update rounded Hermitian with
 -- floor quotients by the positive denominator, `opStep_num`), counts the accepted rows, selects the
@@ -378,7 +378,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   []
   [Refined.SelC.sel_circuit, Refined.SelC.opStep_num]
 
--- `sel_perm_out`: at the bits of Lemma H.1 and under its hypotheses (`s ≥ 1`, `64 s ≤ d`, a
+-- `sel_perm_out`: at the bits of Lemma B.1 and under its hypotheses (`s ≥ 1`, `64 s ≤ d`, a
 -- contraction within `ε ≤ 1/16` of the supplied matrix with entries at scale `2^e`), the size
 -- hypotheses hold (`selBounds`, `offset_ok`) and the output words are the numerators of
 -- `permRowsQ (onePassPerm V') V'`: the positions of the scan are those of `permOfList` of the first
@@ -388,7 +388,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   []
   [Refined.SelC.sel_perm_out]
 
--- Refined route (Theorem A.2), Appendix H.5: one level of the evaluator as one Boolean circuit. The
+-- Refined route (Theorem A.1), Appendix H.3: one level of the evaluator as one Boolean circuit. The
 -- program `lvProg` runs the selection program on the numerators of the supplied matrix, lays out
 -- the permuted matrix and the grid words in an adapter block, and runs the stage program.
 -- `level_circuit`: for the supplied matrix `V'` of a stage (entries at scale `2^e`) within
@@ -400,7 +400,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   []
   [Refined.LevelC.level_circuit]
 
--- Refined route, Appendix H.5: the levels along an addressed history as one Boolean circuit.
+-- Refined route, Appendix H.3: the levels along an addressed history as one Boolean circuit.
 -- `chain_circuit`: the program `chP` runs the programs of the levels `i+1, …, 1` one after the
 -- other, each reading the words of its grid point and the child words of the level above through
 -- an adapter of copies. On a schedule with `d ≥ 256`, `s = ⌊d/128⌋` at every level, children at
@@ -414,7 +414,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
   []
   [Refined.ChainC.chain_circuit, Refined.ChainC.chain_gates]
 
--- Refined route (Theorem A.2), Appendix H.5: the history of the refined evaluator as one Boolean
+-- Refined route (Theorem A.1), Appendix H.3: the history of the refined evaluator as one Boolean
 -- circuit at an explicit word length. `lvW_all`: the word length `Wh n p = O(n + p)` meets the
 -- conditions of every level of the construction (`tb_le`, `bd_le`, `tph_le`). `history_circuit`:
 -- for `n ≥ 8` (at least one stage), every unitary `U`, every admissible input `U_in` and every
@@ -424,7 +424,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
 -- dimensions sum to at most `86 N³` (`sum_cube_le`) and the circuit has at most
 -- `2 + 32 Wh² (415552 N³ + 38 N (2 + L m + e_*))` gates: `O(N³ n²)` at fixed accuracy, while at
 -- fixed `n` the second term grows like `p³`. `history_gates_table`: with `Wh ≤ 11182 (n + p + 1)`
--- (`Wh_le`) the bound is at most `C N² (N + p + 1) (n + p + 1)²`, the form of the evaluator size `S` of Eq. (A.9) at
+-- (`Wh_le`) the bound is at most `C N² (N + p + 1) (n + p + 1)²`, the form of the evaluator size `S` of Eq. (A.8) at
 -- arbitrary accuracy.
 #lqs_detail
 #endpoint_report
@@ -680,7 +680,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
     Refined.WireM.oracleCircW_gates_fixed]
 
 -- The elementary quantum circuit on the wire oracle. `WireA.refined_wire_logical`: the logical word
--- circuit of Appendix H.4 at the parameters of Theorem A.2, unitary, with `26 J + 106` lookups that read
+-- circuit of Appendix H.2 at the parameters of Theorem A.1, unitary, with `26 J + 106` lookups that read
 -- the words of `oracleBitWire` at the wire addresses `WireA.addrAt`; for every input within
 -- `2^{-800(n+p+1)}` of a unitary `U` its block is within `2^{-(p+1)}/8 + (32 L_26 + 4096 J) 2^{-r}` of
 -- `U`. `RS.levelSpecXE_zero`, `RS.levelSpecXE_succ`, `RS.levelSpecXE_chain`, `RS.levelSpecXE_top`: every
@@ -739,7 +739,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem LinearQuerySynthesis.Sec6
 -- with at most `2^50 (J+1)((n+1) L + b) + 5484 rCh ⌈log₂(L+1)⌉` gates and `2^32 (J+1)((n+1) L + b)`
 -- qubits (three calls: `2^52 …`, `16452 …`, `2^34 …`). `RS.gatesWR_fixed`, `RS.qubitsW_fixed`,
 -- `RS.sharp_channel_fixed`: at fixed `p` these are `O_p((n+1)² ⌈log₂(n+2)⌉)`. For general `r` the
--- qubit count has `(J+1) r` in place of the additive `r` of Eq. (H.32) (every level keeps its own
+-- qubit count has `(J+1) r` in place of the additive `r` of Eq. (H.14) (every level keeps its own
 -- coefficient-word scratch). These are not the full resource statement of Table 1.
 #lqs_detail
 #endpoint_report

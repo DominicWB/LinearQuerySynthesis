@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Elem.CleanEG
 
 /-!
-# Theorem A.1 in elementary gates: three calls at the same precision and oracle
+# Equal-register synthesis in elementary gates: three calls at the same precision and oracle
 
 The one-traversal circuit `ops` of `thm11_elementary_bit_block` (wires `X`, data wires `dW`) has a
 clean block `B = J†V` within `δ` of `U`. Attenuating by `½` with two Hadamard ancillas and one round
@@ -28,7 +28,7 @@ reflection, `-(1 - 2ΠΠ†)`, of its negation.
 * `amp3Call`, `refl0`, `refl1`, `amp3Ops`: the call, the two reflections and the three-call circuit.
 * **`amp3Ops_mul_e0`**: on states with clean reflection work wires, the three-call circuit is the
   amplification round `oaaRound (M ⊗ had2) ι ι` of the attenuated call.
-* **`thm11_elementary_amp`**: Theorem A.1 in elementary gates with clean isometry error `2^{-p}/2`
+* **`thm11_elementary_amp`**: Equal-register synthesis in elementary gates with clean isometry error `2^{-p}/2`
   and joint-channel error `2^{-p}`, at the precision parameter `p`, with the compiled oracle
   `Prm.bitCirc n p U_in` and the input `U_in` of `thm11_elementary_bit_block` (entries in
   `DyC (Prm.inExp n p)` within `2^{-800(n+p+1)}` of those of `U`), and at most `3 (4680 n + 106)`
@@ -811,9 +811,9 @@ theorem amp3_clean {T : Type*} {K : ℕ} (G : T → St X → Fin K → ZMod 2) (
 
 end Amp
 
-/-! ### Theorem A.1 with three calls at the precision parameter `p` -/
+/-! ### Equal-register synthesis with three calls at the precision parameter `p` -/
 
-/-- **Theorem A.1 in elementary gates: clean isometry and joint channel with three calls, at the
+/-- **Equal-register synthesis in elementary gates: clean isometry and joint channel with three calls, at the
 precision parameter `p` and with the oracle compiled at `p`.** Under `RzSynth` there are `c ≥ 0`
 and `k` such that for every `n` and `p`, with the rotation words of the parameters `(n, p)` (length
 at most `ℓ = ⌈c (4n + 5p + 65)^k⌉`): the one-traversal circuit `ops`, data wires `dW` and address

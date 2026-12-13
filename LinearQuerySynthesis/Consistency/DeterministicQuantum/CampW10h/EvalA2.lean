@@ -12,7 +12,7 @@ namespace Refined
 
 namespace WireS
 
-/-- The size bound `S` of Eq. (A.9) is positive. -/
+/-- The size bound `S` of Eq. (A.8) is positive. -/
 theorem SA2_pos (n p : ℕ) : 0 < IBC.SA2 n p := by
   unfold IBC.SA2
   positivity
@@ -142,7 +142,7 @@ theorem fieldWidth_le (n p A G c : ℕ) (h : A + G + 1 ≤ c * IBC.SA2 n p) :
   unfold EvaluateBit.width
   omega
 
-/-! ### The classical clauses of Theorem A.2 -/
+/-! ### The classical clauses of Theorem A.1 -/
 
 
 /-- The arithmetic of the cost bound: `A (2w+2) + G (6w+8) ≤ 9 c (C_A + C_G) S V` when `A ≤ C_A S`,

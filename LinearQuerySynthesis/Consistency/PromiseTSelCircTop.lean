@@ -22,7 +22,7 @@ namespace SelC
 
 open SLC Exec Matrix
 
-/-- `SelC.top_stage_circuit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `top_stage_circuit_w`. -/
+/-- `SelC.top_stage_circuit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `top_stage_circuit_w`. -/
 theorem top_stage_circuit_tau (n p : ℕ) {k s : ℕ} (e : Fin k ⊕ Fin s ≃ Fin (2 ^ n))
     (hd : 256 ≤ k + s) (hs : s = (k + s) / 128) (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)))

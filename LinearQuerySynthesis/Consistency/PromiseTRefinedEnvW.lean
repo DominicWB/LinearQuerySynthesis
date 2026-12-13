@@ -37,7 +37,7 @@ section Top
 
 variable (n p r : ℕ)
 
-/-- `Refined.RS.refined_wire_final_poly` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_final_poly_w`. -/
+/-- `Refined.RS.refined_wire_final_poly` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_final_poly_w`. -/
 theorem refined_wire_final_poly_tau :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))

@@ -20,12 +20,12 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1t.ObRBX
 set_option autoImplicit false
 
 /-!
-# The traffic of the row-stage template, `obY progRDY ≤ C · S_{A.2}`
+# The traffic of the row-stage template, `obY progRDY ≤ C · S_{A.1}`
 
 * `envWRD_tnB_eq`: the bounds of every table other than `5`, `6` are `envWRBb`'s; `envWRD_tnB5`
  (`bR ≤ min (2^n) L + 1`), `envWRD_tnB6` (`bS ≤ N + L + 2`), `envWRD_tnB1`, `envWRD_tnB14` (`≤ L + 1`);
 * `dec_arithD`: the decoder part `J · obDY ≤ 3700 c N³ (L+1)²` from `J (m+1)⁴ ≤ c N` (`dec_arith` shape);
-* **`progRDY_ob_SA2`**: `ob progRDY (envWRD n p (rCh n p)) [] ≤ 9246469086026815186 · S_{A.2}`, the constant of
+* **`progRDY_ob_SA2`**: `ob progRDY (envWRD n p (rCh n p)) [] ≤ 9246469086026815186 · S_{A.1}`, the constant of
  `progRBX_ob_SA2` (`final_arith`).
 -/
 
@@ -186,7 +186,7 @@ theorem dec_arithD {N L m s A B R e X J c : ℕ} (hN : 1 ≤ N) (hAN : A ≤ N) 
   rw [e]
   omega
 
-/-! ### The count of the row stage against `S_{A.2}` -/
+/-! ### The count of the row stage against `S_{A.1}` -/
 
 theorem rEnvB_envWRD (n p r : ℕ) : rEnvB (envWRD n p r) = rEnvB (envWRBb n p r) := by
   unfold rEnvB
@@ -215,7 +215,7 @@ theorem obExD_le (J K1 q dec R c1 c2 : ℕ) : obExD J K1 q dec R c1 c2 ≤ obEx 
   have := Nat.mul_le_mul_left J this
   omega
 
-/--  **`ob progRDY ≤ C · S_{A.2}`** in the environment of the row stage, the constant. -/
+/--  **`ob progRDY ≤ C · S_{A.1}`** in the environment of the row stage, the constant. -/
 theorem progRDY_ob_SA2 (n p : ℕ) :
     progRDY.ob (envWRD n p (RS.rCh n p)) [] ≤ 9246469086026815186 * IBC.SA2 n p := by
   have b11 : (envWRD n p (RS.rCh n p)).tnB 11 ≤ 2 ^ n := by
@@ -273,7 +273,7 @@ theorem progRDY_ob_SA2 (n p : ℕ) :
     hdec' hR hc1 hc2
 
 /--
- **The traffic of the row-stage template at `c · v_{A.2}`** (the first term of `stepCostVY` for the
+ **The traffic of the row-stage template at `c · v_{A.1}`** (the first term of `stepCostVY` for the
 template `progRDY` in `envWRD`, the model's `szY = szYP`, `obY = ob`): `(szY (obY + 1) + W + 1) · cB (c v) ≤
 C · BdA2`.
 -/

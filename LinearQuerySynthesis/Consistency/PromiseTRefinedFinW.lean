@@ -26,7 +26,7 @@ namespace RS
 
 open Matrix SLC Elem Bin
 
-/-- `Refined.RS.refined_wire_final` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_final_w`. -/
+/-- `Refined.RS.refined_wire_final` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_final_w`. -/
 theorem refined_wire_final_tau (n p r : ℕ) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))

@@ -11,7 +11,7 @@ import LinearQuerySynthesis.Consistency.LargeFractionP4Ent
 import LinearQuerySynthesis.Consistency.LargeFractionP5a
 import LinearQuerySynthesis.Consistency.LargeFractionKill
 
-/-! # Appendix H.2: the Boolean gate count of the larger-fraction scan (`lf_scan_gates`) -/
+/-! # Appendix H.5: the Boolean gate count of the larger-fraction scan (`lf_scan_gates`) -/
 
 set_option autoImplicit false
 
@@ -180,7 +180,7 @@ theorem lf_circuit (hm : m ≤ rows.length) (hm16 : m ≤ 16 * s)
 
 end Assembly
 
-/-! ### The H.2 instance -/
+/-! ### The H.5 instance -/
 
 section Instance
 
@@ -261,13 +261,13 @@ theorem lfW_count : 4 * (16 * s + s) < 2 ^ (lfW (k + s) - 1) := by
   omega
 
 /--
- **The gate count of the larger-fraction scan.** The final paragraph of Appendix H.2 (`subsec:fraction`):
+ **The gate count of the larger-fraction scan.** The final paragraph of Appendix H.5 (`subsec:fraction`):
 "The second matrix--vector product and the update of `G_j` change only the constant in the bit cost
 `O(d s² (1 + log d)²)`." The Boolean circuit `lfScanCirc k s` (words of `lfW d = 40⌈log₂ d⌉ + 480`
 bits) has at most `2^32 d s² (1 + ⌈log₂ d⌉)²` gates, is well formed, and on the numerators of the
 selection copy (`lfIn V'`) its output word of row `u < 16 s` is `1` iff the row is among the rows
 `lfRows V'` chosen by the scan `lfScan` (`Exec.lfRows_spec` gives `‖Y_I‖ < 0.497`).
-Hypotheses: those of `Exec.lfRows_spec` (`‖U‖ ≤ 1`, whole-matrix closeness `‖V' - U‖ ≤ ε ≤ 1/1024`, `m₀ = 16 s ≤ d`); the manuscript's column hypothesis (Appendix H.2, before Eq. (H.12): `‖Y' - Y‖ ≤ 1/1024`) is `lf_scan_gates_cols`;
+Hypotheses: those of `Exec.lfRows_spec` (`‖U‖ ≤ 1`, whole-matrix closeness `‖V' - U‖ ≤ ε ≤ 1/1024`, `m₀ = 16 s ≤ d`); the manuscript's column hypothesis (Appendix H.5, before Eq. (H.27): `‖Y' - Y‖ ≤ 1/1024`) is `lf_scan_gates_cols`;
 no dyadic hypothesis on `V'` is needed (the input is the copy, which is dyadic by construction).
 -/
 theorem lf_scan_gates (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)

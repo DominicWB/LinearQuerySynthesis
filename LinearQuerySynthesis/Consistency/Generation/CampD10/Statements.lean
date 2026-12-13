@@ -2,13 +2,13 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D4.Statements
 import LinearQuerySynthesis.Consistency.PromiseAddrLeafW
 
 /-!
-# The decoder of the Theorem A.2 evaluator at bit level, and the restated targets
+# The bit-level decoder for the evaluator of Theorem A.1
 
-* Eq. (A.9): "A deterministic classical compiler constructs a single
- bounded-fan-in Boolean evaluator of size $S=\mathcal{O}\!\left(N^2[N+\log(1/\eps)]\log^2(N/\eps)\right)$."
-* Theorem A.2, after Eq. (A.9): "In the indexed bit-cost model, evaluating its explicit gate list at one input takes
- $\mathcal{O}(Sv)$ bit operations and generating the list takes $\mathcal{O}(Sv^2)$..."
-* Appendix H.5, “Decoding at the requested depth”: "Gaussian elimination can be unrolled with fixed pivot
+* Theorem A.1 gives a single bounded-fan-in Boolean evaluator of size
+  `S = O(N² [N + log(1/ε)] log²(N/ε))` by Eq. (A.8).
+* Evaluating the gate list at one input costs `O(S v)` indexed bit operations.
+  Generating the list costs `O(S v²)`, with `v` as in Eq. (A.7c).
+* Appendix H.3, “Decoding at the requested depth”: "Gaussian elimination can be unrolled with fixed pivot
  scans and masked row interchanges; this takes $\mathcal{O}(t^3)$ field operations, with at most
  $\mathcal{O}(t)$ field inversions. Evaluating the polynomial at every label costs $\mathcal{O}(s t)$
  field operations." and "a field product costs $\mathcal{O}(m^2)$ Boolean gates".
@@ -16,7 +16,7 @@ import LinearQuerySynthesis.Consistency.PromiseAddrLeafW
 * `prBB`, `rrBB` (pivot row, row of the pivot index), `srBB` (source rows), `elBB` (eliminated rows,
  through `addMulEB`), `nwBB` (new matrix), and `e2BB` (locator values): the blocks cubic in `t`;
 * `ivBB`, `nrBB`, `sBB` (inversion chain, normalised row, squares of the power sums, through `mulEB`):
- not needed for Eq. (A.9), but then no product of two bits is left and the `W²` term of the gate table
+ not needed for Eq. (A.8), but then no product of two bits is left and the `W²` term of the gate table
  drops from `(m+1)⁴` to `(m+1)` (via `LevB_mulCnt_le_sharp` and `LevB_size_le_sharp` in
  `Generation/AFExtra/Counts.lean`, converted to gates by `XC.xwcirc_length` and the exact identity `XC.xcomp_length` (`LinearQuerySynthesis/Consistency/Generation/Camp/D4/ExactSize.lean:173`, under its width premise)).
 -/
@@ -255,7 +255,7 @@ def Slot.SpecA (S : Slot) (n p r : ℕ) (Ad : Matrix (Fin (2 ^ n)) (Fin (2 ^ n))
         Below (S.nIn * S.W + S.circ.length) S.out
 
 /-- **Slot interface `Slot.SpecW`**: at the operator tolerance `AddrP.AdmW`, which contains the
-manuscript's promise `τ` (Appendix E.6.3; `Prm.tauMs_le_tolW`). -/
+manuscript's promise `τ` (Appendix E.6.2; `Prm.tauMs_le_tolW`). -/
 abbrev Slot.SpecW (S : Slot) (n p r : ℕ)
     (v : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → (Fin (OW.width n p r) → ZMod 2) → ℤ) :
     Prop :=
@@ -323,9 +323,9 @@ noncomputable def bQ : ℕ := bR n p r Uin T C + (gS n p r Uin (rowSlot n p r) (
 noncomputable def bX : ℕ :=
   bQ n p r Uin T C + (gS n p r Uin (permSlot n p r) (bQ n p r Uin T C)).length
 
-/-- **The classical circuit of Theorem A.2 with the bit-level decoder**: the first stage, the terminal
+/-- **The classical circuit with the bit-level decoder**: the first stage, the terminal
 slot `T`, the column slot `C`, the row stage `circRB`, the permutation stage, and the sum of their four
-output bits (the layout of `WireM.oracleCircW`). The Theorem A.2 witness is
+output bits (the layout of `WireM.oracleCircW`). The instance with amplitude records is
 `oracleCircB n p (rCh n p) U_in (T n p) (C n p)` with `WireBA.termSlotA` and `WireBA.colSlotA`. -/
 noncomputable def oracleCircB : BCirc (OW.width n p r) where
   gates := WireM.gates1 n p r Uin ++ (gS n p r Uin T (WireM.base2 n p r Uin) ++
@@ -352,16 +352,16 @@ variable {n p r : ℕ} {Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp
 
 end WireB
 
-/-! ## The classical clauses of Theorem A.2 for the assembled circuit -/
+/-! ## The classical clauses of Theorem A.1 for the assembled circuit -/
 
 namespace BitEval
 
 open SLC Gen Exec RandomSubcubic Bin
 
-/-- **The classical clauses of Theorem A.2 for a family `G` of circuits, a queried bit `f` and an
+/-- **The classical clauses of Theorem A.1 for a family `G` of circuits, a queried bit `f` and an
 admissibility predicate `Ad`** (`ClassicalA2` with `OW.oracleBitWire` replaced by `f` and `AddrP.Adm` by
 `Ad`; replacing the terminal and column slots with `WireBA.termSlotA` and `WireBA.colSlotA` changes the
-queried bit to `OWA.oracleBitWireA`, and Theorem A.2's quantum endpoint at the manuscript promise uses
+queried bit to `OWA.oracleBitWireA`, and Theorem A.1's quantum endpoint at the manuscript promise uses
 `AddrP.AdmW`). -/
 def ClassicalA2F
     (Ad : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → Prop)

@@ -1,7 +1,7 @@
 /- Definitions and lemmas for `LinearQuerySynthesis.Consistency.LargeFractionBounds` (`LFBounds`). -/
 import LinearQuerySynthesis.Consistency.LargeFractionDefs
 
-/-! ## Appendix H.2: the structure `LFBounds` -/
+/-! ## Appendix H.5: the structure `LFBounds` -/
 
 set_option autoImplicit false
 

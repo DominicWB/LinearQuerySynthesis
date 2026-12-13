@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.RefPrep
 
 /-!
-# The coefficient rotation with its record written by lookups (Appendix H.4)
+# The coefficient rotation with its record written by lookups (Appendix H.2)
 
 In the shorter-register circuit the coefficients of a rotation are not stored: a lookup XORs the
 record `(a, b)` of the current node into clean record wires, the rotation of `CoefG` reads them, and
@@ -214,7 +214,7 @@ theorem look_clean (S : ClnSys r cw R) {a b : R → ℤ} (ha : ∀ ρ, (a ρ).na
 
 variable [Fintype R] [DecidableEq R]
 
-/-- **The coefficient rotation with its record from lookups** (Appendix H.4): for every
+/-- **The coefficient rotation with its record from lookups** (Appendix H.2): for every
 superposition of records, the lookup of the record word, one amplification round and the same
 lookup implement `⊕_ρ D_ρ` on the clean wires to `8·2^{-r}`. -/
 theorem lookRound_impl (S : ClnSys r cw R) (k : PK) {a b : R → ℤ} {c s : R → ℝ}

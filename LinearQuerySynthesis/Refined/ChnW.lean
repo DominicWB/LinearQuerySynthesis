@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.TrmW5
 
 /-!
-# The circuit of Appendix H.4 in elementary gates: the induction and the top level
+# The circuit of Appendix H.2 in elementary gates: the induction and the top level
 
 * `LevelSpecXE.mono`: weakening the two errors and the four counts.
 * `wRX`, `wPX`, `gCX`, `gOX`: the register wires, the pool wires (with the reference) and the
@@ -14,7 +14,7 @@ import LinearQuerySynthesis.Refined.TrmW5
 * **`levelSpecXE_chain`**: every level `i ≤ J` satisfies `LevelSpecXE` with the logical error of
   `levelSpecX_chain`, the implementation error `53 d₀·8·2^{-r} + i·24·2 e_*·8·2^{-r}` and the
   counts `wRX`, `wPX`, `gCX`, `gOX` of level `i`.
-* **`levelSpecXE_top`**: the top level at the parameters of Theorem A.2, with the coefficients
+* **`levelSpecXE_top`**: the top level at the parameters of Theorem A.1, with the coefficients
   `RefP.abR` of the grid transforms.
 -/
 
@@ -157,7 +157,7 @@ section Top
 
 variable (n p r : ℕ)
 
-/-- **The circuit of Appendix H.4 at the parameters of Theorem A.2 in elementary gates**: at the
+/-- **The circuit of Appendix H.2 at the parameters of Theorem A.1 in elementary gates**: at the
 top level `J`, the logical error of `levelSpecX_top`, the implementation error
 `53 d₀·8·2^{-r} + J·24·2 e_*·8·2^{-r}` and the counts `wRX`, `wPX`, `gCX` of level `J`. -/
 theorem levelSpecXE_top :

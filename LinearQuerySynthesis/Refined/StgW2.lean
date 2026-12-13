@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Refined.LinSwap
 import LinearQuerySynthesis.Refined.LinMix
 
 /-!
-# A stage of Appendix H.4 in elementary gates: the preparations and the permutation
+# A stage of Appendix H.2 in elementary gates: the preparations and the permutation
 
 The column and row preparations of a stage act on sub-registers of the stage register stored on
 their own wires: the column preparation on the degree, the output index, the column flag and the

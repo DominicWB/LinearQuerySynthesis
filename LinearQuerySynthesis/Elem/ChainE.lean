@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Elem.LevelE
 
 /-!
-# The levels of Theorem A.1 in elementary gates: the chain
+# The levels of the equal-register construction in elementary gates: the chain
 
 * `LevelSpecE.mono`: weaker accuracy, smaller tolerance, larger counts.
 * `nRmax`: the register wires of the top level (the terminal's and `J` stages' encoder registers).

@@ -31,7 +31,7 @@ variable {X Y : Type*} [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]
 end Iso
 
 /--
- **Theorem A.1 in elementary gates: clean isometry and joint channel, one traversal, compiled at
+ **Equal-register synthesis in elementary gates: clean isometry and joint channel, one traversal, compiled at
 precision `2p`.** Under `RzSynth` there are `c ≥ 0` and `k` such that for every `n` and `p`, with
 the rotation words of the parameters `(n, 2p)` (length at most `⌈c (4n + 10p + 65)^k⌉`): the
 elementary circuit, data wires and address adapter of `thm11_elementary_bit_block` at `(n, 2p)`

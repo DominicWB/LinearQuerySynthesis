@@ -7,9 +7,9 @@ import LinearQuerySynthesis.Refined.CoefRec
 import LinearQuerySynthesis.Refined.CoefGates
 
 /-!
-# The interval unitary and the interval phase from coefficient rotations (Appendix H.4)
+# The interval unitary and the interval phase from coefficient rotations (Appendix H.2)
 
-The interval preparation of Lemma D.1 with the rotations of Appendix H.4: the flag rotation of
+The interval preparation of Lemma D.1 with the rotations of Appendix H.2: the flag rotation of
 `A_d` and the record-dependent phase are each one amplification round of the coefficient gadget
 (`Gadget.coefV`), reading the signed coefficients of the record word `cwC`. The gadget's workspace
 (the uniform register and the failure bit) sits beside the flag in the flag register

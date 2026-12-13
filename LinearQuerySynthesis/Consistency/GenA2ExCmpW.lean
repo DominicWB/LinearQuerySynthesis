@@ -1,7 +1,7 @@
 /- Definitions and lemmas for `LinearQuerySynthesis.Consistency.GenA2ExCmpW` (`setRC_spec_list`, `length_convA_le`, `convA_spec`). -/
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
-/-! ## Theorem A.2, explicit chain: explicit-definition lemmas corresponding to `Refined.CmpW` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition lemmas corresponding to `Refined.CmpW` -/
 
 /-!
 Re-proves `convA_spec`, `length_convA_le`, and `setRC_spec` under the explicit definitions of `Ex.Defs`.

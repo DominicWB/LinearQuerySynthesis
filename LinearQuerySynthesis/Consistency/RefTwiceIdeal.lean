@@ -11,7 +11,7 @@
 -/
 import LinearQuerySynthesis.Consistency.RefTwiceLiftM
 
-/-! # Section H.4: the ideal preparation of the phase reference, and the shared preparation within e_*·8·2^{-r} of it -/
+/-! # Appendix H.2: the ideal preparation of the phase reference, and the shared preparation within e_*·8·2^{-r} of it -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
 

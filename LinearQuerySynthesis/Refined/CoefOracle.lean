@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Refined.AddrSem
 import LinearQuerySynthesis.Refined.BinOracle
 
 /-!
-# The Boolean oracle with coefficient records (Appendix H.4)
+# The Boolean oracle with coefficient records (Appendix H.2)
 
 The coefficient rotations of `IvCoef.lean` read signed coefficients from the record words, while
 the oracle of `BinOracle.lean` (and its certified generator) supplies binary-angle records. This
@@ -209,7 +209,7 @@ variable (n p r : ℕ)
 /-- The width of the coefficient record words: the record part and the gate fields. -/
 abbrev KWC : ℕ := Prm.K₂ n p + CoefR.KC (Prm.Kh n p) r
 
-/-- **The `PrepFam` of the coefficient records at the parameters of Theorem A.2** (`B = 2^{D+3}`). -/
+/-- **The `PrepFam` of the coefficient records at the parameters of Theorem A.1** (`B = 2^{D+3}`). -/
 noncomputable def famC : PrepFam (KWC n p r) (Prm.Q n p) (Prm.B n p) :=
   CoefR.famCE (Prm.qQ n p) (Prm.K₂ n p) (Prm.Kh n p) r (Prm.D n p + 3) (Prm.B n p) (Prm.ok n p).hrec
 

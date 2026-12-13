@@ -28,7 +28,7 @@ open SLC Elem
 
 variable (n p : ℕ)
 
-/-- `Prm.bitCircA_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `bitCircA_spec_w`. -/
+/-- `Prm.bitCircA_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `bitCircA_spec_w`. -/
 theorem bitCircA_spec_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :

@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.GenA2Spec
 
-/-! # Theorem A.2, explicit chain: the top level and the clauses, generic in the witnesses -/
+/-! # Theorem A.1, explicit chain: the top level and the clauses, generic in the witnesses -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
@@ -23,7 +23,7 @@ section Compiled
 
 variable (n p r : ℕ)
 
-/-- **The circuit of Appendix H.4 at the top level, compiled, for given witnesses**
+/-- **The circuit of Appendix H.2 at the top level, compiled, for given witnesses**
 (`refined_wire_compiled_ref_addr`): for a top-level specification with circuits `e`, `eo` and
 reference coefficients `ab`, the compiled circuit of `prefX r L ab`, `eo`, `prefX†` with the
 address computations `Explicit.convA lw` has the package's query count, gate count, qubit count, clean
@@ -202,7 +202,7 @@ section Channel
 
 variable (n p : ℕ)
 
-/-- **The clauses of Theorem A.2 from those of the compiled circuit, for every order `eR`**
+/-- **The clauses of Theorem A.1 from those of the compiled circuit, for every order `eR`**
 (`refined_wire_sharp_channel_addr`, with `amp3OpsP dW eR` for `amp3Ops dW`): a circuit with
 `26 J + 106` queries, at most `gatesWR` gates and `qubitsW` qubits at `r = rCh n p`, clean codes on
 `dW`, its address wires and its block error satisfies every clause of `ClausesA2`. -/

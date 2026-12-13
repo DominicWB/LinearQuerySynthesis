@@ -6,9 +6,9 @@ import LinearQuerySynthesis.Refined.Decoder
 import LinearQuerySynthesis.Refined.GF2
 
 /-!
-# The binary-grid decoder over `𝔽_{2^m}` (Appendix H.3)
+# The binary-grid decoder over `𝔽_{2^m}` (Appendix H.1)
 
-The concrete instance of the H.3 construction: `m = max(1, n)`, the field `𝔽_{2^m}` is the
+The concrete instance of the H.1 construction: `m = max(1, n)`, the field `𝔽_{2^m}` is the
 computable residue field `GF2.GF f` of the first irreducible bit vector `f` of degree `m`
 (`GF2.findIrr_spec`), a field element has the `m` bits of its polynomial-basis representation, and
 the label of eliminated coordinate `i` (`0 ≤ i < s`) is the binary expansion of `i + 1`. The labels

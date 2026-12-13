@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Elem.StgAsm
 import LinearQuerySynthesis.Gen.Basic
 
-/-! # Theorem A.2, generation: counted generation of gate lists on numbered wires (the core) -/
+/-! # Theorem A.1, generation: counted generation of gate lists on numbered wires (the core) -/
 
 /-!
 Shared cost-interface (`GenQ.CostIface`), wire-numbering (`GenQ.num`), and counted gate-list definitions

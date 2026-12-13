@@ -25,9 +25,9 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W12b.EnvOKCopy
 set_option autoImplicit false
 
 /-!
-# Theorem A.1 classical generation-time assembly (`A1Stmt` / `A1_gen`)
+# `A1` classical generation-time assembly (`A1Stmt` / `A1_gen`)
 
-Assembles the unconditional Theorem A.1 generation-time bound (`W1k.A1Stmt`, matching `A1_gen`) via
+Assembles the unconditional `A1` generation-time bound (`W1k.A1Stmt`, matching `A1_gen`) via
 `W12l.A1OfVH_holds 12 290` (`Generation.Camp.W12l.GenVWH`):
 
 * **Core (`CoreInV2LH (BdA1 12) ZwA1 290`)**: combines the width-hinted instruction compiler
@@ -154,9 +154,9 @@ theorem restQ {T : ℕ} (hT : 3 ≤ T) :
       fun g hg => genA1 (W1ga.genSrcQ T hT g hg), W12bOK.envOKA_envSrcQ' T hT⟩,
     W12j.numsQ1_of (W12p.genNums3_SQ1_A1 12 (by norm_num)) T⟩
 
-/-! ### Theorem A.1 -/
+/-! ### `A1` -/
 
-/-- **A.1's V-path inputs through `F1bVH`** at `k = 12`, `T = 290`, from the linked pieces. -/
+/-- **`A1`'s V-path inputs through `F1bVH`** at `k = 12`, `T = 290`, from the linked pieces. -/
 theorem a1InputsVH_290 : A1InputsVH 12 290 :=
   ⟨coreInV2LH_A1 (by norm_num), tStageInV2W_ST (restT (by norm_num)), tStageInV2W_SC (restC le_rfl),
     tStageInV2W_SR (restR (by norm_num)), tStageInV2W_SQ (restQ (by norm_num))⟩

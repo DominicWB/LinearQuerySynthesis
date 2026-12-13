@@ -25,7 +25,7 @@ namespace RS
 open Matrix SLC Elem Bin
 
 /--
- **The refined route with one Boolean oracle.** The elementary quantum circuit of Appendix H.4
+ **The refined route with one Boolean oracle.** The elementary quantum circuit of Appendix H.2
 and the classical Boolean circuit `WireM.oracleCircW` refer to the same oracle
 `OW.oracleBitWire`: the quantum circuit has `26 J + 106` queries, at most `gatesW n p r` gates and
 at most `qubitsW n p r` qubits, and for every input `U_in` in `Matrix _ _ (DyC (Prm.inExp n p))` (fractional precision `800(n+p+1)` bits, integer numerators in `ℤ`) satisfying `‖Exec.cm (Prm.inQC n p Uin) - U‖ ≤ Prm.tolW n p` for a unitary `U`

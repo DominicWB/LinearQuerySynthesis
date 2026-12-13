@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.BinEncoderNorms
 import LinearQuerySynthesis.Refined.DecoderGF
 
 /-!
-# The encoders on the binary grid over `𝔽_{2^m}` (Appendix H.3)
+# The encoders on the binary grid over `𝔽_{2^m}` (Appendix H.1)
 
 The concrete label code: `m = max(1, n)` bits of the polynomial basis of `𝔽_{2^m}`, their inverse
 `ofBits`, and the labels `1, …, s`. It is valid when `s < 2^m` (`gfCode_valid`), so the encoder

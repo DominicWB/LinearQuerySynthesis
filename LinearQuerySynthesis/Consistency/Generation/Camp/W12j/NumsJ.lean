@@ -256,7 +256,7 @@ theorem outCA_le (n p : ℕ) : WireCA.outCA n p (RS.rCh n p) ≤ 4 * Mg n p := b
   show WireCA.oc n p (RS.rCh n p) (Prm.J n) ≤ _
   omega
 
-/-!  ### Theorem A.2: the stages (`STA`, `SCA`, `SRB`, `SQ`) -/
+/-!  ### Theorem A.1: the stages (`STA`, `SCA`, `SRB`, `SQ`) -/
 
 theorem numsTA_of {Bd : ℕ → ℕ → ℕ} (h : W12jG.GenNums3 Bd W1m.STA) (T : ℕ) :
     W1jB.NumsInB Bd 3 (fun n p Uin j => [W1m.STA.W n p Uin, W1m.STA.nIn n p Uin, W1m.STA.uo n p Uin].getD j 0)
@@ -311,7 +311,7 @@ theorem numsQ_A2 (hfit : W1jB.BdG_fit) (hgen : W1jB.GenQ) (T : ℕ) (hT : 2 ≤ 
   numsQ_envQ hT (fun g hg => D12.W12b.genQ_A2 hfit hgen T hT g hg)
 
 /--
- **The environment fields of the four later stages of Theorem A.2 at `BdA2`** (`TStageInV.src`,
+ **The environment fields of the four later stages of Theorem A.1 at `BdA2`** (`TStageInV.src`,
 `TStageInV.nums` of `STA`, `SCA`, `SRB`, `SQ`; the permutation stage's source is `srcQ_A2`),
 at one table count `T ≥ 6`, from the target generator statements at `BdA2`.
 -/
@@ -332,7 +332,7 @@ theorem envA2_all (hfit : W1jB.BdG_fit) (hQ : W1jB.GenQ) (hSQ : W1jB.GenSrcQ)
   ⟨src1_of h1 T, srcC_of hC T hT, srcR_of hR T, D12.W12b.srcQ_A2 hfit hSQ T (by omega), numsTA_of nTA T,
     numsCA_of nCA T, numsRB_of nRB T, numsQ_A2 hfit hQ T (by omega)⟩
 
-/-!  ### Theorem A.1: the stages (`ST`, `SC`, `SR`, `SQ`) at `BdA1 k` -/
+/-!  ### `A1`: the stages (`ST`, `SC`, `SR`, `SQ`) at `BdA1 k` -/
 
 theorem numsT_of {Bd : ℕ → ℕ → ℕ} (h : W12jG.GenNums3 Bd W1k.ST) (T : ℕ) :
     W1jB.NumsInB Bd 3 (fun n p Uin j => [W1k.ST.W n p Uin, W1k.ST.nIn n p Uin, W1k.ST.uo n p Uin].getD j 0) T :=
@@ -352,7 +352,7 @@ theorem numsQ1_of {Bd : ℕ → ℕ → ℕ} (h : W12jG.GenNums3 Bd W1k.SQ) (T :
   nums_of h (fun n p _ _ => ⟨toMb1 n p (Wq_le n p), toMb1 n p (_root_.LinearQuerySynthesis.IBC.W12fE.nInq_leM n p), toMbB n p (outq_le n p)⟩) T
 
 /--
- **The environment fields of the four later stages of Theorem A.1 at `BdA1 k`** (`TStageInB.src`,
+ **The environment fields of the four later stages of `A1` at `BdA1 k`** (`TStageInB.src`,
 `TStageInB.nums` of `ST`, `SC`, `SR`, `SQ`), at one table count `T ≥ 6`, from the target generator
 statements at `BdA1 k` (the permutation stage's source: `GenSrcQ`-type generator at `BdA1 k`).
 -/

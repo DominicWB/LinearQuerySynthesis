@@ -1,16 +1,16 @@
 /-
-Lemma H.1 (`lem:stream-rows`): Boolean gate count of the one-pass scan.
+Lemma B.1 (`lem:stream-rows`): Boolean gate count of the one-pass scan.
 -/
 import LinearQuerySynthesis.Refined.LevelSize
 
-/-! # Lemma H.1: the gate count of the one-pass scan -/
+/-! # Lemma B.1: the gate count of the one-pass scan -/
 
 set_option autoImplicit false
 
 open scoped Matrix Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 /-!
-## The Boolean gate count of the one-pass scan alone (Lemma H.1)
+## The Boolean gate count of the one-pass scan alone (Lemma B.1)
 
 **Model.** A Boolean circuit over `const`, `not`, `and`, `xor` (`SLC.Gt`), obtained with the
 package's straight-line compiler (`xwcirc`, `xletsProg`) from the sub-program `scanProg` of
@@ -23,9 +23,9 @@ words of the layout, which no entry of `scanProg` reads. Every gate is counted (
   `2 + 32 W² · size` gates, and its words hold the acceptance flags and the flags of the first `s`
   acceptances.
 * `scanProg_size`: `size ≤ 2 s² + d ((4s+2)(4s+1) + 5 (8s²+4)) + 45 d`.
-* `scanW_ok`: at the bits of Lemma H.1, with the selection copy as the only data, the word length
+* `scanW_ok`: at the bits of Lemma B.1, with the selection copy as the only data, the word length
   `scanW d = 27 ⌈log₂ d⌉ + 215` fits.
-* **`onePass_scan_gates`**: for `V'` with dyadic entries and `‖cm V' - U‖ ≤ ε ≤ 1/16` for some `U` with `‖U‖ ≤ 1` (whole-matrix closeness, not the last-`s`-column hypothesis of Lemma H.1), the circuit on the numerators of the
+* **`onePass_scan_gates`**: for `V'` with dyadic entries and `‖cm V' - U‖ ≤ ε ≤ 1/16` for some `U` with `‖U‖ ≤ 1` (whole-matrix closeness, not the last-`s`-column hypothesis of Lemma B.1), the circuit on the numerators of the
   selection copy `onePassCopy V'` has at most `2^28 · d · s² · (1 + ⌈log₂ d⌉)²` gates and its output
   word of row `u` holds `1` if `u ∈ onePassRows V'` and `0` otherwise.
 
@@ -287,7 +287,7 @@ theorem Tb_Mv_le {k s b L : ℕ} (hdN : k + s ≤ 2 ^ L) (hd1N : 1 ≤ k + s) (h
 /-- The word length of the scan circuit: `27 ⌈log₂ d⌉ + 215` bits. -/
 def scanW (d : ℕ) : ℕ := 27 * Nat.clog 2 d + 215
 
-/-- **The word length `scanW d` fits** at the bits of Lemma H.1 when the data are the selection
+/-- **The word length `scanW d` fits** at the bits of Lemma B.1 when the data are the selection
 copy (input scale `2^{bs}`, `bs = ⌈log₂ d⌉ + 10`). -/
 theorem scanW_ok (k s : ℕ) (hs1 : 1 ≤ s) :
     Tb k s (Mv k s (onePassSelBits (k + s)) (onePassSelBits (k + s)) (onePassMeshBits (k + s) s)
@@ -400,7 +400,7 @@ theorem RT_copyMat (bs b : ℕ) (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s)
   · funext u a j; unfold RiT stAt; rw [selCopy_copyMat]
 
 /-- **The size hypotheses hold for the selection copy as the data**, at input scale `2^{bs}`, under
-the hypotheses of Lemma H.1 on the supplied matrix `V'` (whose own scale `2^e` plays no part). -/
+the hypotheses of Lemma B.1 on the supplied matrix `V'` (whose own scale `2^e` plays no part). -/
 theorem selBounds_copyMat (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {e : ℕ}
     (hden : ∀ x y, DenC (2 ^ e) (V' x y)) (hs1 : 1 ≤ s)
     {U : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) ℂ} (hU : ‖U‖ ≤ 1)
@@ -509,13 +509,13 @@ theorem scanIn_copy (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) {u : �
 
 end Copy
 
-/-! ### The gate count of the scan in the form of Lemma H.1 -/
+/-! ### The gate count of the scan in the form of Lemma B.1 -/
 
 section Main
 
 variable {k s : ℕ}
 
-/-- **Lemma H.1, the gate count of the scan.** Let `d = k + s`, `s ≥ 1`, and let the supplied
+/-- **Lemma B.1, the gate count of the scan.** Let `d = k + s`, `s ≥ 1`, and let the supplied
 matrix `V'` (dyadic entries) be within `ε ≤ 1/16` of a contraction `U`. Given the selection copy
 `onePassCopy V'` (its numerators are the input words `scanIn`, see `scanIn_copy`), the Boolean
 circuit `scanCirc` over `const`, `not`, `and`, `xor` with words of `scanW d = 27 ⌈log₂ d⌉ + 215`

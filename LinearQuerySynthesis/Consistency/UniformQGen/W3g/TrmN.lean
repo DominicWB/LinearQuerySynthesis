@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.UniformQGen.W3g.TrmC
 import LinearQuerySynthesis.Consistency.GenA2ExTrmW5
 
 /-!
-`RS.Explicit.trmOpsX K₁ q Kh r β d t₁ t₂ n` is the terminal of Theorem A.2 on its own wires
+`RS.Explicit.trmOpsX K₁ q Kh r β d t₁ t₂ n` is the terminal of Theorem A.1 on its own wires
 `TWqX K₁ q Kh r β` (register and terminal pool, a concrete type); the chain uses it with `26` rounds,
 lifted twice by `poolInl` (`RS.GenA2.e0E`).
 -/

@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.CircuitSynthesis
 
-/-! # Theorem A.1: the input promise as an operator-norm tolerance (channel statements) -/
+/-! # Equal-register synthesis: the input promise as an operator-norm tolerance (channel statements) -/
 
 /-!
 Every endpoint of the package assumes the supplied matrix within `2^{-800(n+p+1)}` of the unitary

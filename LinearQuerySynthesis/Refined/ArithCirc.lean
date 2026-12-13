@@ -7,7 +7,7 @@ import LinearQuerySynthesis.SLWord
 /-!
 # Integer division and integer square root as straight-line Boolean circuits
 
-The fixed-point Cholesky solve of Appendix H.5 divides accumulated dot products by the pivots and
+The fixed-point Cholesky solve of Appendix H.3 divides accumulated dot products by the pivots and
 takes integer square roots. Both are restoring algorithms with one comparison and one conditional
 subtraction per output bit, so `O(b)` gates per bit and `O(b²)` gates per operation.
 

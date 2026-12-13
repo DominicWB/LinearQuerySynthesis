@@ -13,8 +13,8 @@ is **narrow**; the others (integer parameters, the power and root tables `tz 0`�
 multipliers, `B`, `Q`, `Q + 1`) are **flagged**.
 
 * `envB_restr2_envWRBb`: the restriction of `envWRBb` to the masks is bounded by `Λ^5000`;
-* **`progRBX_E2_Lt`**: `progRBX.Lt (restr2 sn2 st2 sz2 (envWRBb …)) (157286401 v_{A.2}) []`;
-* **`progRBX_xpBg_le`**: `xpBg E (157286401 v_{A.2}) [] progRBX ≤ xpC fR E [] progRBX`, `fR` the flag.
+* **`progRBX_E2_Lt`**: `progRBX.Lt (restr2 sn2 st2 sz2 (envWRBb …)) (157286401 v_{A.1}) []`;
+* **`progRBX_xpBg_le`**: `xpBg E (157286401 v_{A.1}) [] progRBX ≤ xpC fR E [] progRBX`, `fR` the flag.
 -/
 
 namespace LinearQuerySynthesis
@@ -169,7 +169,7 @@ theorem envB_restr2_envWRBb (A : Atoms n p r Λ Lg) :
   envB_restr2 (one_le_powK A.h2 5000) (envWRBb_en_le2 A) (envWRBb_tn_le2 A)
     (fun t i h => tz_bit_le t i h)
 
-/-- **The row-stage template in the narrow restriction**, at the index width `c v_{A.2}`. -/
+/-- **The row-stage template in the narrow restriction**, at the index width `c v_{A.1}`. -/
 theorem progRBX_E2_Lt (n p : ℕ) :
     RT.XP.Lt (restr2 sn2 st2 sz2 (envWRBb n p (RS.rCh n p))) (157286401 * vA2 n p) [] progRBX := by
   have A := atoms_vA2 n p
@@ -177,7 +177,7 @@ theorem progRBX_E2_Lt (n p : ℕ) :
   have hc : 6 * (2000 * vA2 n p * 5000) + 7 ≤ 157286401 * vA2 n p := by omega
   exact progRBX_Lt (one_le_pp _ _) (envB_restr2_envWRBb A) (cd_num _ _ _ hc)
 
-/-- **The wide constants of the row stage are at most its flagged constants** (at `157286401 v_{A.2}`). -/
+/-- **The wide constants of the row stage are at most its flagged constants** (at `157286401 v_{A.1}`). -/
 theorem progRBX_xpBg_le (n p : ℕ) :
     xpBg (envWRBb n p (RS.rCh n p)) (157286401 * vA2 n p) [] progRBX ≤
       xpC fR (envWRBb n p (RS.rCh n p)) [] progRBX :=

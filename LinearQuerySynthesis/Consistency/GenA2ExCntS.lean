@@ -1,7 +1,7 @@
 /- Definitions and lemmas for `LinearQuerySynthesis.Consistency.GenA2ExCntS` (`length_rOutX_le`, `length_rInX_le`, `gates_ampOpsX_le`, `gates_stOpsG_le`, `gates_stOpsX_le`, `gates_stOpsXO_le`). -/
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
-/-! ## Theorem A.2, explicit chain: explicit-definition gate-count lemmas corresponding to `Refined.CntS` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition gate-count lemmas corresponding to `Refined.CntS` -/
 
 /-!
 Re-proves `gates_ampOpsX_le`, `gates_stOpsG_le`, `gates_stOpsXO_le`, `gates_stOpsX_le`, `length_rInX_le`, and `length_rOutX_le` under the explicit definitions of `Ex.Defs`.

@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 The constants and the shift amounts of the entries a template of `Refined.GenTmpl` emits are numbers the template
 computes, so the bound `bd M (cdA)` on its numbers bounds them too (as `Gen.PE.small_of_cdA` for the templates of the
-Theorem A.1 generator):
+equal-register generator):
 
 * `XSmall Z x`: an entry whose word expression is small (`Gen.WSmall`); divisions and square roots are small;
 * `RT.RE.small_of_Lt`, `RT.XT.small_of_Lt`, `RT.XP.small_of_Lt`, **`RT.XP.small_of_cdA`**;

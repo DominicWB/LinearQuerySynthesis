@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 /-!
 Every generator is stated as an instance of `EnvGenZAB` (`EnvStmtB.lean`, using Newton square-root tables)
-at the explicit budget `BdG`, which fits Theorem A.2: `(J + 1) · BdG ≤ C · SA2 · vA2²` (`BdG_fit`, stated).
+at the explicit budget `BdG`, which fits Theorem A.1: `(J + 1) · BdG ≤ C · SA2 · vA2²` (`BdG_fit`, stated).
 `BdG` is a generous closed term, with `b = n + p + 1`, `N = 2^n`, `v = vA2 n p`:
 
  `BdG = N² (n+1)^12 b² v² + N (n+1)^12 b² v^6 + (n+1)³ b³ v²`.
@@ -37,7 +37,7 @@ def BdG (n p : ℕ) : ℕ :=
     2 ^ n * (n + 1) ^ 12 * (n + p + 1) ^ 2 * vA2 n p ^ 6 +
     (n + 1) ^ 3 * (n + p + 1) ^ 3 * vA2 n p ^ 2
 
-/-- **The fit of D12** (stated): `J + 1` loads at `BdG` fit the A.2 time `C · SA2 · vA2²`. -/
+/-- **The fit of D12** (stated): `J + 1` loads at `BdG` fit the `A2` time `C · SA2 · vA2²`. -/
 def BdG_fit : Prop := ∃ C : ℕ, ∀ n p : ℕ, (Prm.J n + 1) * BdG n p ≤ C * (SA2 n p * vA2 n p ^ 2)
 
 /-- A generator within a budget is one within every budget above a constant multiple of it. -/

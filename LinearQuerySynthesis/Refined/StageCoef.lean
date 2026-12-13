@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.CoefOracle
 
 /-!
-# One amplified stage with coefficient rotations (Appendix H.4)
+# One amplified stage with coefficient rotations (Appendix H.2)
 
 The stage of `StageX.lean` with the preparations `IvC.famX`: the flag rotation and the interval
 phase are each one amplification round of the coefficient gadget, read from the coefficient record

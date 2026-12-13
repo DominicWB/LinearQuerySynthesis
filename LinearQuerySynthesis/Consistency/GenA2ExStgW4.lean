@@ -1,7 +1,7 @@
 /- Supporting definitions and lemmas (`ιTestX_iff`, `xrOut_impl`, `xrIn_impl`). -/
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
-/-! ## Theorem A.2, explicit chain: explicit-definition stage lemmas corresponding to `Refined.StgW4` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition stage lemmas corresponding to `Refined.StgW4` -/
 
 /-!
 Re-proves `xrIn_impl`, `xrOut_impl`, and `ιTestX_iff` under the explicit definitions of `Ex.Defs`.

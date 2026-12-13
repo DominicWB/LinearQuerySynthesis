@@ -24,7 +24,7 @@ section Final
 
 variable (n p : ℕ)
 
-/-- `Gen.bitCircC_cost_final` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `bitCircC_cost_final_w`. -/
+/-- `Gen.bitCircC_cost_final` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `bitCircC_cost_final_w`. -/
 theorem bitCircC_cost_final_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : Matrix.unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :

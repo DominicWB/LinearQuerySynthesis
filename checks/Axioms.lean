@@ -501,7 +501,7 @@ set_option maxHeartbeats 0 in
   Gen.adapterC_cost_le,
   Gen.qOracleC_val,
   Prm.ok,
--- Refined route (Theorem A.2), first components: one-pass row selection (Lemma H.1) and the
+-- Refined route (Theorem A.1), first components: one-pass row selection (Lemma B.1) and the
 -- row-selector interface of the reduction step and the evaluator
   Exec.OnePass.rdet_mono,
   Exec.OnePass.upd_inv,
@@ -526,7 +526,7 @@ set_option maxHeartbeats 0 in
   Exec.reduceStep_spec_sel,
   Exec.qTreeSel_greedy,
   Exec.qTreeSel_good,
--- Refined route: the binary phase grid, the field F_{2^m} and the visit decoder (Appendix H.3)
+-- Refined route: the binary phase grid, the field F_{2^m} and the visit decoder (Appendix H.1)
   Refined.lt_eu_iff,
   Refined.sum_chiB,
   Refined.sum_chiB_mul_star,
@@ -571,7 +571,7 @@ set_option maxHeartbeats 0 in
   Refined.length_erasureLabels,
   Refined.nodup_erasureLabels,
   Refined.erasureAt_eq_some_iff,
--- Refined route: the rotation, amplification and phase-gradient gadgets (Appendix H.4) and the
+-- Refined route: the rotation, amplification and phase-gradient gadgets (Appendix H.2) and the
 -- coefficient records computed by integer square roots
   Refined.Gadget.oaaRound_mul_port,
   Refined.Gadget.oaaRound_clean_error_le,
@@ -593,7 +593,7 @@ set_option maxHeartbeats 0 in
   Refined.Coeffs.flagCoeffs_spec,
   Refined.Coeffs.flag_clean_error,
   Refined.Coeffs.phase_clean_error,
--- Refined route: counting and precision lemmas of the cubic compiler (Appendix H.5)
+-- Refined route: counting and precision lemmas of the cubic compiler (Appendix H.3)
   Refined.Numerics.sum_decRank_lt,
   Refined.Numerics.sum_decRank_cube_le,
   Refined.Numerics.sum_subtract_lt,
@@ -654,7 +654,7 @@ set_option maxHeartbeats 0 in
   Refined.Bin.refined_synthesis_bit_clean,
   Refined.Bin.refined_synthesis_bit_round,
   Refined.Bin.refined_synthesis_bit_clean_round,
--- Refined route: the rounded Cholesky factorisation and solve of Appendix H.5 (standalone)
+-- Refined route: the rounded Cholesky factorisation and solve of Appendix H.3 (standalone)
   Refined.Chol.chol_spec,
   Refined.Chol.solve_spec,
   Refined.Chol.solve_forward,
@@ -1199,7 +1199,7 @@ set_option maxHeartbeats 0 in
   Refined.PrepG.roundW_impl_reg,
   Refined.PrepG.wRot_eq,
 -- Refined route: the logical circuit on the wire oracle (terminal, words of the sites, the chain of
--- levels at the parameters of Theorem A.2, the wire addresses of the oracle)
+-- levels at the parameters of Theorem A.1, the wire addresses of the oracle)
   Refined.Bin.queries_termCX,
   Refined.Bin.isUnitary_termCX,
   Refined.Bin.termCX_boundR,

@@ -9,7 +9,7 @@ import LinearQuerySynthesis.Synthesis
   `stage_bound_of_sharp` recovers the relaxed form of Eq. (E.20) (`stage_bound`).
 -/
 
-/-! Fixes for (Lemma E.1, Eq. (terminalmatrixpoly), for arbitrary isometries `Ψ`, `Υ`) and (the stage recurrence with the constants of Eq. (stageerrorcontributions)). -/
+/-! Fixes for (Lemma E.1, Eq. (E.7), for arbitrary isometries `Ψ`, `Υ`) and (the stage recurrence with the constants of Eq. (E.19)). -/
 
 open scoped Matrix Matrix.Norms.L2Operator
 open Polynomial
@@ -23,7 +23,7 @@ section K127
 variable {X A O : Type*} [Fintype X] [Fintype A] [Fintype O] [DecidableEq X] [DecidableEq A]
   [DecidableEq O]
 
-/-- **Lemma E.1, Eq. (terminalmatrixpoly), for arbitrary isometries** `Ψ = K`, `Υ = υ`:
+/-- **Lemma E.1, Eq. (E.7), for arbitrary isometries** `Ψ = K`, `Υ = υ`:
 `Υ†[-(I - 2ΨΨ†)(I - 2ΥΥ†)]^q Ψ = K_term c_q(K_term† K_term)`, `K_term = Υ†Ψ`. -/
 theorem block_after_rounds_isometry {K : Matrix X A ℂ} {υ : Matrix X O ℂ} (hK : Kᴴ * K = 1)
     (hυ : υᴴ * υ = 1) (q : ℕ) :
@@ -39,7 +39,7 @@ section K128
 
 variable {M L s : ℕ} [NeZero M] {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **One reduction with the constants of Eq. (stageerrorcontributions)**:
+/-- **One reduction with the constants of Eq. (E.19)**:
 `α_j ≤ α_{j+1} + 13 r^{2L} + 16 η` at `r = 1/2`. -/
 theorem stage_bound_sharp {P : ℕ} {V : Matrix (κ ⊕ Fin s) (κ ⊕ Fin s) ℂ}
     (hV : V ∈ unitaryGroup (κ ⊕ Fin s) ℂ) (hD : ‖blkD V‖ ≤ 1 / 2) (hL1 : 1 ≤ L)
@@ -76,7 +76,7 @@ theorem stage_bound_sharp {P : ℕ} {V : Matrix (κ ⊕ Fin s) (κ ⊕ Fin s) �
       ≤ 2 * (ε + 4 * η) + 2 * (ε + 4 * η) + α' + 9 * ε := by linarith
     _ = α' + 13 * ε + 16 * η := by ring
 
-/-- The relaxed form of Eq. (recerror) (the existing `stage_bound`) as a corollary. -/
+/-- The relaxed form of Eq. (E.20) (the existing `stage_bound`) as a corollary. -/
 theorem stage_bound_of_sharp {P : ℕ} {V : Matrix (κ ⊕ Fin s) (κ ⊕ Fin s) ℂ}
     (hV : V ∈ unitaryGroup (κ ⊕ Fin s) ℂ) (hD : ‖blkD V‖ ≤ 1 / 2) (hL1 : 1 ≤ L)
     (hLM : 2 * L < M) {Y : Type*} [Fintype Y] [DecidableEq Y]

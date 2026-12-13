@@ -6,25 +6,25 @@ own): each main theorem of the new modules, by module, with the axiom audit of t
 `Elem.card_wires_ge` and `Elem.no_linear_wire_bound` are a negative result (no linear wire bound for the
 existing elementary dense-state circuit). Partial results are marked in `docs/FORMALISATION.md`. -/
 
--- LinearQuerySynthesis/Consistency/BitCircBasics.lean: The output wire of the Theorem A.1 oracle circuit is one of its wires
+-- LinearQuerySynthesis/Consistency/BitCircBasics.lean: The output wire of the equal-register oracle circuit is one of its wires
 #lqs_detail
 #check @LinearQuerySynthesis.SLC.letCirc_below
 #lqs_detail
 #check @LinearQuerySynthesis.Prm.bitOut_lt
 
--- LinearQuerySynthesis/Consistency/BitEvaluationCost.lean: Theorem A.1: evaluating one bit of the written oracle circuit with memory access charged
+-- LinearQuerySynthesis/Consistency/BitEvaluationCost.lean: Equal-register synthesis: evaluating one bit of the written oracle circuit with memory access charged
 #lqs_detail
 #check @LinearQuerySynthesis.Prm.bitEval_spec
 #lqs_detail
 #check @LinearQuerySynthesis.Prm.bitEval_cost_le
 
--- LinearQuerySynthesis/Consistency/ElementaryQueryCost.lean: Theorem A.1: a closed bound on the cost of compiling the function queried by the elementary circuit
+-- LinearQuerySynthesis/Consistency/ElementaryQueryCost.lean: Equal-register synthesis: a closed bound on the cost of compiling the function queried by the elementary circuit
 #lqs_detail
 #check @LinearQuerySynthesis.Gen.qOracleC_cost_closed
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.thm11_elementary_amp_gen_closed
 
--- LinearQuerySynthesis/Consistency/ElementaryQueryEval.lean: Theorem A.1: size and one-bit evaluation cost of the function queried by the elementary circuit
+-- LinearQuerySynthesis/Consistency/ElementaryQueryEval.lean: Equal-register synthesis: size and one-bit evaluation cost of the function queried by the elementary circuit
 #lqs_detail
 #check @LinearQuerySynthesis.Gen.qOracleC_length_closed
 #lqs_detail
@@ -34,21 +34,21 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Gen.qEval_cost_le_adapter
 
--- LinearQuerySynthesis/Consistency/RzGenEquiv.lean: Section E.5: the costed rotation-synthesis interface `RzGen` follows from `RzSynth`
+-- LinearQuerySynthesis/Consistency/RzGenEquiv.lean: Appendix E.5: the costed rotation-synthesis interface `RzGen` follows from `RzSynth`
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.rzGen_of_rzSynth
 
--- LinearQuerySynthesis/Consistency/CircuitWidthO.lean: Theorem A.1: the qubit bound in the manuscript's O-form
+-- LinearQuerySynthesis/Consistency/CircuitWidthO.lean: Equal-register synthesis: an explicit qubit bound
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_circuit_O
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_circuit_disc_O
 
--- LinearQuerySynthesis/Consistency/BitCircInputs.lean: Theorem A.1: the Boolean oracle circuit on exactly `widthX` input wires
+-- LinearQuerySynthesis/Consistency/BitCircInputs.lean: Equal-register synthesis: the Boolean oracle circuit on exactly `widthX` input wires
 #lqs_detail
 #check @LinearQuerySynthesis.Prm.bitCircA_spec
 
--- LinearQuerySynthesis/Consistency/WireEvaluation.lean: Theorem A.2: evaluation of the oracle that the wire circuit queries
+-- LinearQuerySynthesis/Consistency/WireEvaluation.lean: Theorem A.1: evaluation of the oracle that the wire circuit queries
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.BitEval.wireEval_val
 #lqs_detail
@@ -60,7 +60,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.sharp_channel_table
 
--- LinearQuerySynthesis/Consistency/RefinedQubitCount.lean: Eq. (H.32): the qubit count with an additive coefficient precision
+-- LinearQuerySynthesis/Consistency/RefinedQubitCount.lean: Eq. (H.14): the qubit count with an additive coefficient precision
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.qubitsW_H25
 #lqs_detail
@@ -92,7 +92,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.lemma_4_1_exact_two_pow
 
--- LinearQuerySynthesis/Consistency/RowSelectionRule.lean: Lemma B.1: the deterministic selection rule in the statement
+-- LinearQuerySynthesis/Consistency/RowSelectionRule.lean: Deterministic selection rule for the moving-barrier lemma
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.lemma_2_1_rule
 
@@ -108,17 +108,17 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.stage_bound_of_sharp
 
--- LinearQuerySynthesis/Consistency/RImplAdjoint.lean: Appendix H.4 circuits: the reverse of every implemented word circuit is implemented
+-- LinearQuerySynthesis/Consistency/RImplAdjoint.lean: Appendix H.2 circuits: the reverse of every implemented word circuit is implemented
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RImp.RImpl.adj'
 
--- LinearQuerySynthesis/Consistency/FlagCoefficients.lean: Appendix H.4 coefficients: the flag bounds for every interval length
+-- LinearQuerySynthesis/Consistency/FlagCoefficients.lean: Appendix H.2 coefficients: the flag bounds for every interval length
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.CoefR.flagSN_err_all
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.CoefR.flagCN_err_all
 
--- LinearQuerySynthesis/Consistency/AddressBuffer.lean: Theorem A.1, elementary circuit: the query reads an address buffer written by elementary gates
+-- LinearQuerySynthesis/Consistency/AddressBuffer.lean: Equal-register elementary circuit: the query reads an address buffer written by elementary gates
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.qWordA_congr
 #lqs_detail
@@ -136,7 +136,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.qOracleA_compileC
 
--- LinearQuerySynthesis/Consistency/InputPromiseCore.lean: Theorem A.1: the input promise as an operator-norm tolerance (channel statements)
+-- LinearQuerySynthesis/Consistency/InputPromiseCore.lean: Equal-register synthesis: the input promise as an operator-norm tolerance (channel statements)
 #lqs_detail
 #check @LinearQuerySynthesis.qEval_goodTop_op
 #lqs_detail
@@ -154,7 +154,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_bit_cleanX_of_op
 
--- LinearQuerySynthesis/Consistency/InputPromise.lean: Theorem A.1: the input promise as an operator-norm tolerance (Boolean circuit and endpoints)
+-- LinearQuerySynthesis/Consistency/InputPromise.lean: Equal-register synthesis: the input promise as an operator-norm tolerance (Boolean circuit and endpoints)
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_circuit_op
 #lqs_detail
@@ -188,7 +188,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.cor42_elementary_gen
 
--- LinearQuerySynthesis/Consistency/ScanGates.lean: Lemma H.1: the gate count of the one-pass scan
+-- LinearQuerySynthesis/Consistency/ScanGates.lean: Lemma B.1: the gate count of the one-pass scan
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.SelC.scan_circuit
 #lqs_detail
@@ -200,7 +200,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.SelC.onePass_scan_gates
 
--- LinearQuerySynthesis/Consistency/CoefficientPrecision.lean: Eq. (H.30): the arithmetic of the coefficient precision
+-- LinearQuerySynthesis/Consistency/CoefficientPrecision.lean: Eq. (H.12): the arithmetic of the coefficient precision
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.err_twice_le
 #lqs_detail
@@ -212,7 +212,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.err_twice_le_old
 
--- LinearQuerySynthesis/Consistency/ReferenceTwice.lean: Section H.4: the hybrid argument that pays the reference preparation twice
+-- LinearQuerySynthesis/Consistency/ReferenceTwice.lean: Appendix H.2: the hybrid argument that pays the reference preparation twice
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RefTwice.prep_telescope_approx
 #lqs_detail
@@ -226,7 +226,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RefTwice.ecompile_impl_ref_twice
 
--- LinearQuerySynthesis/Consistency/AddressWires.lean: Theorem A.2: every query reads its address from wires of the circuit
+-- LinearQuerySynthesis/Consistency/AddressWires.lean: Theorem A.1: every query reads its address from wires of the circuit
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.refined_wire_compiled_addr
 #lqs_detail
@@ -284,7 +284,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Sec6.Col.labelled_columns_one_event_of_specs
 
--- LinearQuerySynthesis/Consistency/DesignatedRegisters.lean: Theorem A.1: designated data and work registers
+-- LinearQuerySynthesis/Consistency/DesignatedRegisters.lean: Equal-register synthesis: designated data and work registers
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_circuit_reg
 #lqs_detail
@@ -302,7 +302,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.thm11_elementary_bit_ms
 
--- LinearQuerySynthesis/Exec/OnePass.lean: Lemma H.1: closeness of the last `s` columns only
+-- LinearQuerySynthesis/Exec/OnePass.lean: Lemma B.1: closeness of the last `s` columns only
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.onePassRows_spec_cols
 #lqs_detail
@@ -433,7 +433,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 
 /-! ## Matrix lift, shared phase-reference preparation, and block rotations -/
 
--- LinearQuerySynthesis/Consistency/RefTwiceLiftM.lean: Section H.4: matrices on a part of the wires, for the hybrid argument
+-- LinearQuerySynthesis/Consistency/RefTwiceLiftM.lean: Appendix H.2: matrices on a part of the wires, for the hybrid argument
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RefTwice.liftM
 #lqs_detail
@@ -447,7 +447,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RefTwice.opOff_liftQ
 
--- LinearQuerySynthesis/Consistency/RefTwiceIdeal.lean: Section H.4: the ideal preparation of the phase reference, and the shared preparation within e_*·8·2^{-r} of it
+-- LinearQuerySynthesis/Consistency/RefTwiceIdeal.lean: Appendix H.2: the ideal preparation of the phase reference, and the shared preparation within e_*·8·2^{-r} of it
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RefTwice.idealU
 #lqs_detail
@@ -467,7 +467,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RefTwice.prefX_ideal_err
 
--- LinearQuerySynthesis/Consistency/RefTwiceStage.lean: Section H.4: the cores of the grid transforms are exact on the ideal reference; a stage on the ideal reference
+-- LinearQuerySynthesis/Consistency/RefTwiceStage.lean: Appendix H.2: the cores of the grid transforms are exact on the ideal reference; a stage on the ideal reference
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.c5X_impl_ideal
 #lqs_detail
@@ -479,7 +479,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.xst_vimpl
 
--- LinearQuerySynthesis/Consistency/RefTwiceLevel.lean: Section H.4: the level chain on the ideal reference
+-- LinearQuerySynthesis/Consistency/RefTwiceLevel.lean: Appendix H.2: the level chain on the ideal reference
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.LevelSpecXEV
 #lqs_detail
@@ -493,7 +493,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.LevelSpecXEV.toI
 
--- LinearQuerySynthesis/Consistency/RefTwiceEndpoint.lean: Theorem A.2: the reference preparation paid twice, and the coefficient precision of Eq. (H.30)
+-- LinearQuerySynthesis/Consistency/RefTwiceEndpoint.lean: Theorem A.1: the reference preparation paid twice, and the coefficient precision of Eq. (H.12)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.refined_wire_compiled_ref_twice
 #lqs_detail
@@ -513,7 +513,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.oracleCircW_gates_le_ch
 
--- LinearQuerySynthesis/Consistency/QueryEvalUncond.lean: Theorem A.1: size, generation and one-bit evaluation cost of the queried function, no adapter hypotheses
+-- LinearQuerySynthesis/Consistency/QueryEvalUncond.lean: Size, generation and one-bit evaluation costs for the elementary circuit's own adapter
 #lqs_detail
 #check @LinearQuerySynthesis.Gen.bitCircA_eval
 #lqs_detail
@@ -521,7 +521,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.thm11_elementary_amp_gen_closed_of_query
 
--- LinearQuerySynthesis/Consistency/BufferWires.lean: Theorem A.1: the queried function on exactly its address-buffer input wires
+-- LinearQuerySynthesis/Consistency/BufferWires.lean: Evaluating the queried function on the address-buffer wires
 #lqs_detail
 #check @LinearQuerySynthesis.Prm.run_bitCircA
 #lqs_detail
@@ -541,7 +541,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.thm11_elementary_buf_amp
 
--- LinearQuerySynthesis/Consistency/ScanColumns.lean: Lemma H.1: the gate count of the scan under the lemma's own (column-only) hypothesis
+-- LinearQuerySynthesis/Consistency/ScanColumns.lean: Lemma B.1: the gate count of the scan under the lemma's own (column-only) hypothesis
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.XC.xletCirc_of_fix_free
 #lqs_detail
@@ -591,7 +591,7 @@ existing elementary dense-state circuit). Partial results are marked in `docs/FO
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.thm11_elementary_bit_ms_rz_of_synth
 
--- LinearQuerySynthesis/Consistency/BlockRz.lean: Theorem A.1: the clean block with the rotation words of the cited synthesis (no supplied words)
+-- LinearQuerySynthesis/Consistency/BlockRz.lean: Equal-register synthesis: the clean block with the rotation words of the cited synthesis (no supplied words)
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.thm11_elementary_bit_block_rz
 
@@ -941,7 +941,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Householder.householder_qr_classical_cost
 
--- LinearQuerySynthesis/Consistency/LargeFractionScan.lean: Appendix H.2: the larger-fraction scan and its potential argument
+-- LinearQuerySynthesis/Consistency/LargeFractionScan.lean: Appendix H.5: the larger-fraction scan and its potential argument
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.LargeFraction.lfScan_G
 #lqs_detail
@@ -951,7 +951,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.LargeFraction.lfScan_rtr_le
 
--- LinearQuerySynthesis/Consistency/LargeFractionRows.lean: Appendix H.2: the row choice of the larger-fraction scan and the stage dimensions
+-- LinearQuerySynthesis/Consistency/LargeFractionRows.lean: Appendix H.5: the row choice of the larger-fraction scan and the stage dimensions
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.lfRows_spec
 #lqs_detail
@@ -979,7 +979,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Sec6.interval_finite_error_exact
 
--- LinearQuerySynthesis/Consistency/FieldGcd.lean: Appendix H.5: the gcd irreducibility test is exact
+-- LinearQuerySynthesis/Consistency/FieldGcd.lean: Appendix H.3: the gcd irreducibility test is exact
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GF2.pgcd_eq_one_iff
 #lqs_detail
@@ -991,7 +991,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GF2.findIrrG_eq
 
--- LinearQuerySynthesis/Consistency/FieldGcdC.lean: Appendix H.5: the counted gcd search
+-- LinearQuerySynthesis/Consistency/FieldGcdC.lean: Appendix H.3: the counted gcd search
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GenS.FieldC.gcdTestC_val
 #lqs_detail
@@ -1005,7 +1005,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.CoefG.phaseCoeffsC_cost_le
 
--- LinearQuerySynthesis/Consistency/FieldGcdD.lean: Appendix H.5, Eq. (H.33): the counted gcd search with degree tracking, O(N(n+1)^4)
+-- LinearQuerySynthesis/Consistency/FieldGcdD.lean: Appendix H.3, Eq. (H.16): the counted gcd search with degree tracking, O(N(n+1)^4)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GenS.FieldC.egcdD_val
 #lqs_detail
@@ -1071,9 +1071,9 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.RandomSubcubic.RecordLevelBody.level
 
--- LinearQuerySynthesis/Consistency/PromiseTol.lean: Theorem A.1: the manuscript's input tolerance and the 16-recurrence
+-- LinearQuerySynthesis/Consistency/PromiseTol.lean: Equal-register synthesis: the manuscript's input tolerance and the 16-recurrence
 
--- LinearQuerySynthesis/Consistency/PromiseQTreeW.lean: Theorem A.1: the evaluator induction with the manuscript's 16-recurrence
+-- LinearQuerySynthesis/Consistency/PromiseQTreeW.lean: Equal-register synthesis: the evaluator induction with the manuscript's 16-recurrence
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.qTree_good_tl
 #lqs_detail
@@ -1101,11 +1101,11 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_bit_cleanX_of_w
 
--- LinearQuerySynthesis/Consistency/PromiseChainW.lean: Theorem A.1: the Boolean-circuit chain with the manuscript's 16-recurrence
+-- LinearQuerySynthesis/Consistency/PromiseChainW.lean: Equal-register synthesis: the Boolean-circuit chain with the manuscript's 16-recurrence
 #lqs_detail
 #check @LinearQuerySynthesis.Prm.chain_ok_w
 
--- LinearQuerySynthesis/Consistency/PromiseCircW.lean: Theorem A.1 under the manuscript's input promise (`oracle_synthesis_circuit_coord_tau`)
+-- LinearQuerySynthesis/Consistency/PromiseCircW.lean: Equal-register synthesis under the manuscript's input promise (`oracle_synthesis_circuit_coord_tau`)
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_circuit_w
 #lqs_detail
@@ -1129,7 +1129,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.oracle_synthesis_circuit_disc_of_w
 
--- LinearQuerySynthesis/Consistency/PromiseAddrLeafW.lean: Theorem A.2: the leaves of the promise re-threading (evaluator, history circuit, address chain)
+-- LinearQuerySynthesis/Consistency/PromiseAddrLeafW.lean: Theorem A.1: the leaves of the promise re-threading (evaluator, history circuit, address chain)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.Bin.qTreeB_good_tl
 #lqs_detail
@@ -1147,45 +1147,45 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.AddrP.chain_at_w
 
--- LinearQuerySynthesis/Consistency/PromiseA2AddrCirc.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/AddrCirc.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2AddrCirc.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/AddrCirc.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireProg.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireProg.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireProg.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireProg.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireColV.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireColV.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireColV.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireColV.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireTerm.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireTerm.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireTerm.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireTerm.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireColS.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireColS.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireColS.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireColS.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireColT.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireColT.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireColT.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireColT.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireColO.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireColO.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireColO.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireColO.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireMainT.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireMainT.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireMainT.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireMainT.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireColR.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireColR.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireColR.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireColR.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WirePermV.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WirePermV.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WirePermV.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WirePermV.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WirePermO.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WirePermO.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WirePermO.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WirePermO.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WirePermR.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WirePermR.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WirePermR.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WirePermR.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireRowV.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireRowV.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireRowV.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireRowV.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireRowS.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireRowS.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireRowS.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireRowS.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireRowO.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireRowO.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireRowO.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireRowO.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireRowR.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireRowR.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireRowR.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireRowR.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2WireFull.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/WireFull.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2WireFull.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/WireFull.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2ChanW.lean: Theorem A.2 under the operator tolerance: the declarations of `Refined/ChanW.lean` re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2ChanW.lean: Theorem A.1 under the operator tolerance: the declarations of `Refined/ChanW.lean` re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2AddressWires.lean: Theorem A.2 under the operator tolerance: the address-wire endpoints re-threaded
+-- LinearQuerySynthesis/Consistency/PromiseA2AddressWires.lean: Theorem A.1 under the operator tolerance: the address-wire endpoints re-threaded
 
--- LinearQuerySynthesis/Consistency/PromiseA2Ends.lean: Theorem A.2 under the manuscript's input promise (`..._coord_tau`) and the corollaries `..._of_w`
+-- LinearQuerySynthesis/Consistency/PromiseA2Ends.lean: Theorem A.1 under the manuscript's input promise (`..._coord_tau`) and the corollaries `..._of_w`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.refined_wire_compiled_ref_addr_w
 #lqs_detail
@@ -1283,7 +1283,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.refined_wire_final_of_addr_of_w
 
--- LinearQuerySynthesis/Consistency/PromiseChecks.lean: Theorem A.1: the corollaries `_of_w`, `_op_of_w` state exactly the existing endpoints (elaboration checks)
+-- LinearQuerySynthesis/Consistency/PromiseChecks.lean: Equal-register synthesis: the corollaries `_of_w`, `_op_of_w` state exactly the existing endpoints (elaboration checks)
 
 -- LinearQuerySynthesis/Consistency/LinGeneric.lean: Corollary D.2: multiplication-free let-programs compile with a linear number of wires
 #lqs_detail
@@ -1301,7 +1301,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.card_decLA
 
--- LinearQuerySynthesis/Consistency/ElementaryMainR.lean: Theorem A.1, elementary clauses, for the circuit of Theorem A.2 (`thm_main_elementary`)
+-- LinearQuerySynthesis/Consistency/ElementaryMainR.lean: Elementary gates and a coarser width bound for the circuit of Theorem A.1 (`thm_main_elementary`)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.thm_main_elementary
 
@@ -2018,9 +2018,9 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.RandomSubcubic.ClosedMixing.quantum_and_product_of_published
 
--- LinearQuerySynthesis/Consistency/LargeFractionDefs.lean: Appendix H.2: the gate count of the larger-fraction scan, definitions
+-- LinearQuerySynthesis/Consistency/LargeFractionDefs.lean: Appendix H.5: the gate count of the larger-fraction scan, definitions
 
--- Appendix H.2: the program of the larger-fraction scan (`Refined.LFC.step_size`)
+-- Appendix H.5: the program of the larger-fraction scan (`Refined.LFC.step_size`)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.step_size
 #lqs_detail
@@ -2034,9 +2034,9 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfV_selI
 
--- LinearQuerySynthesis/Consistency/LargeFractionBounds.lean: Appendix H.2: the structure `LFBounds`
+-- LinearQuerySynthesis/Consistency/LargeFractionBounds.lean: Appendix H.5: the structure `LFBounds`
 
--- LinearQuerySynthesis/Consistency/LargeFractionP1.lean: Appendix H.2: the numerators of one step of the larger-fraction scan
+-- LinearQuerySynthesis/Consistency/LargeFractionP1.lean: Appendix H.5: the numerators of one step of the larger-fraction scan
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfAccept_num
 #lqs_detail
@@ -2050,39 +2050,39 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfAcc_truth
 
--- LinearQuerySynthesis/Consistency/LargeFractionP2Ok.lean: Appendix H.2: every entry of the scan program is well formed
+-- LinearQuerySynthesis/Consistency/LargeFractionP2Ok.lean: Appendix H.5: every entry of the scan program is well formed
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfProg_ok
 
--- LinearQuerySynthesis/Consistency/LargeFractionP2Fix.lean: Appendix H.2: the values `lfV` are the fixed point of the scan program
+-- LinearQuerySynthesis/Consistency/LargeFractionP2Fix.lean: Appendix H.5: the values `lfV` are the fixed point of the scan program
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfProg_ok
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfProg_fix
 
--- LinearQuerySynthesis/Consistency/LargeFractionP3.lean: Appendix H.2: the semantic bounds of the scan and the selection bits
+-- LinearQuerySynthesis/Consistency/LargeFractionP3.lean: Appendix H.5: the semantic bounds of the scan and the selection bits
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfBounds_copy
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfSel_eq
 
--- LinearQuerySynthesis/Consistency/LargeFractionP4Val.lean: Appendix H.2: every value of the scan program is in range
+-- LinearQuerySynthesis/Consistency/LargeFractionP4Val.lean: Appendix H.5: every value of the scan program is in range
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfV_le
 
--- LinearQuerySynthesis/Consistency/LargeFractionP4Ent.lean: Appendix H.2: every entry of the scan program is in range
+-- LinearQuerySynthesis/Consistency/LargeFractionP4Ent.lean: Appendix H.5: every entry of the scan program is in range
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfV_le
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfProg_allIn
 
--- LinearQuerySynthesis/Consistency/LargeFractionP5a.lean: Appendix H.2: the word length and the offset of the scan instance
+-- LinearQuerySynthesis/Consistency/LargeFractionP5a.lean: Appendix H.5: the word length and the offset of the scan instance
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lfW_ok
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.offB_ok
 
--- LinearQuerySynthesis/Consistency/LargeFractionP5.lean: Appendix H.2: the Boolean gate count of the larger-fraction scan (`lf_scan_gates`)
+-- LinearQuerySynthesis/Consistency/LargeFractionP5.lean: Appendix H.5: the Boolean gate count of the larger-fraction scan (`lf_scan_gates`)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lf_scan_gates
 #lqs_detail
@@ -2460,7 +2460,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Gen.qEval_cost_le_adapter_of_w
 
--- LinearQuerySynthesis/Consistency/PromiseD2W.lean: Input promise: Theorem A.1 in elementary gates (`thm_main_elementary`) at the manuscript's promise
+-- LinearQuerySynthesis/Consistency/PromiseD2W.lean: Input promise for the refined circuit (`thm_main_elementary`)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.thm_main_elementary_w
 #lqs_detail
@@ -2818,9 +2818,9 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.refined_wire_channel_of_w
 
--- LinearQuerySynthesis/Consistency/GenA2Core.lean: Theorem A.2, generation: counted generation of gate lists on numbered wires (the core)
+-- LinearQuerySynthesis/Consistency/GenA2Core.lean: Theorem A.1, generation: counted generation of gate lists on numbered wires (the core)
 
--- Theorem A.2, generation: gate 5 of a stage on numbered wires (`Elem.GenQ.g5C_gen`)
+-- Theorem A.1, generation: gate 5 of a stage on numbered wires (`Elem.GenQ.g5C_gen`)
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.GenQ.g5C_gen
 #lqs_detail
@@ -2828,13 +2828,13 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.GenQ.g5C_cost_le
 
--- Theorem A.2, generation: compiled arithmetic on numbered wires (`Elem.GenQ.phaseN_val`)
+-- Theorem A.1, generation: compiled arithmetic on numbered wires (`Elem.GenQ.phaseN_val`)
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.GenQ.phaseN_val
 #lqs_detail
 #check @LinearQuerySynthesis.Elem.GenQ.phaseN_cost_le
 
--- Theorem A.2, generation: the core of gate 5 of a stage on numbered wires (`Refined.GenQX.c5X_num`)
+-- Theorem A.1, generation: the core of gate 5 of a stage on numbered wires (`Refined.GenQX.c5X_num`)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GenQX.c5X_num
 #lqs_detail
@@ -2842,7 +2842,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GenQX.c5N_cost_le
 
--- LinearQuerySynthesis/Consistency/GenA2HalfAngle6.lean: Theorem A.2: the half-angle chain at precision b >= 6
+-- LinearQuerySynthesis/Consistency/GenA2HalfAngle6.lean: Theorem A.1: the half-angle chain at precision b >= 6
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.halfAngle_err6
 #lqs_detail
@@ -2850,7 +2850,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.halfAngleC_cost6
 
--- LinearQuerySynthesis/Consistency/GenA2U2Acc.lean: Theorem A.2: the computed constants of the terminal and their accuracy
+-- LinearQuerySynthesis/Consistency/GenA2U2Acc.lean: Theorem A.1: the computed constants of the terminal and their accuracy
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.abE_ok
 #lqs_detail
@@ -2858,7 +2858,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.cosPi106_err_sharp
 
--- LinearQuerySynthesis/Consistency/GenA2U2Att.lean: Theorem A.2: the computed attenuation and Givens coefficients
+-- LinearQuerySynthesis/Consistency/GenA2U2Att.lean: Theorem A.1: the computed attenuation and Givens coefficients
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.attE_ok
 #lqs_detail
@@ -2868,7 +2868,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.gvE_ok'
 
--- LinearQuerySynthesis/Consistency/GenA2U2Cost.lean: Theorem A.2: counted computation of the constants
+-- LinearQuerySynthesis/Consistency/GenA2U2Cost.lean: Theorem A.1: counted computation of the constants
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.abEC_val
 #lqs_detail
@@ -2908,7 +2908,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.amp3P_clean_joint
 
--- LinearQuerySynthesis/Consistency/GenA2ExDefs.lean: Theorem A.2: the definitions with the explicit orders and computed coefficients
+-- LinearQuerySynthesis/Consistency/GenA2ExDefs.lean: Theorem A.1: the definitions with the explicit orders and computed coefficients
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.subList
 #lqs_detail
@@ -2966,7 +2966,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.convA
 
--- LinearQuerySynthesis/Consistency/GenA2ExOrder.lean: Theorem A.2: the explicit orders, stated
+-- LinearQuerySynthesis/Consistency/GenA2ExOrder.lean: Theorem A.1: the explicit orders, stated
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.ιTestX_apply_eq
 #lqs_detail
@@ -2974,7 +2974,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.convA_eq
 
--- LinearQuerySynthesis/Consistency/GenA2ExStgW4.lean: Theorem A.2: explicit copies of the lemmas of `Refined.StgW4`
+-- LinearQuerySynthesis/Consistency/GenA2ExStgW4.lean: Theorem A.1: explicit copies of the lemmas of `Refined.StgW4`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xrIn_impl
 #lqs_detail
@@ -2982,13 +2982,13 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.ιTestX_iff
 
--- LinearQuerySynthesis/Consistency/GenA2ExStgW5.lean: Theorem A.2: explicit copies of the lemmas of `Refined.StgW5`
+-- LinearQuerySynthesis/Consistency/GenA2ExStgW5.lean: Theorem A.1: explicit copies of the lemmas of `Refined.StgW5`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xst_refRel
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xst_wimpl
 
--- LinearQuerySynthesis/Consistency/GenA2ExCntS.lean: Theorem A.2: explicit copies of the lemmas of `Refined.CntS`
+-- LinearQuerySynthesis/Consistency/GenA2ExCntS.lean: Theorem A.1: explicit copies of the lemmas of `Refined.CntS`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.gates_ampOpsX_le
 #lqs_detail
@@ -3002,7 +3002,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.length_rOutX_le
 
--- LinearQuerySynthesis/Consistency/GenA2ExTrmW1.lean: Theorem A.2: explicit copies of the lemmas of `Refined.TrmW1`
+-- LinearQuerySynthesis/Consistency/GenA2ExTrmW1.lean: Theorem A.1: explicit copies of the lemmas of `Refined.TrmW1`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xtrm_nrefl_impl
 #lqs_detail
@@ -3012,13 +3012,13 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xtrm_refl_impl
 
--- LinearQuerySynthesis/Consistency/GenA2ExTrmW3.lean: Theorem A.2: explicit copies of the lemmas of `Refined.TrmW3`
+-- LinearQuerySynthesis/Consistency/GenA2ExTrmW3.lean: Theorem A.1: explicit copies of the lemmas of `Refined.TrmW3`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xatt_small_impl
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xtrm_att_impl
 
--- LinearQuerySynthesis/Consistency/GenA2ExTrmW4.lean: Theorem A.2: explicit copies of the lemmas of `Refined.TrmW4`
+-- LinearQuerySynthesis/Consistency/GenA2ExTrmW4.lean: Theorem A.1: explicit copies of the lemmas of `Refined.TrmW4`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xgivP_impl
 #lqs_detail
@@ -3028,7 +3028,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xurow_small_impl
 
--- LinearQuerySynthesis/Consistency/GenA2ExTrmW5.lean: Theorem A.2: explicit copies of the lemmas of `Refined.TrmW5`
+-- LinearQuerySynthesis/Consistency/GenA2ExTrmW5.lean: Theorem A.1: explicit copies of the lemmas of `Refined.TrmW5`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.gates_tUnOpsX_le
 #lqs_detail
@@ -3040,7 +3040,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.xtrm_wimpl
 
--- LinearQuerySynthesis/Consistency/GenA2ExCmpW.lean: Theorem A.2: explicit copies of the lemmas of `Refined.CmpW`
+-- LinearQuerySynthesis/Consistency/GenA2ExCmpW.lean: Theorem A.1: explicit copies of the lemmas of `Refined.CmpW`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.convA_spec
 #lqs_detail
@@ -3048,7 +3048,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.Explicit.setRC_spec_list
 
--- LinearQuerySynthesis/Consistency/GenA2Chain.lean: Theorem A.2: the circuit `GenA2.osE` level by level (definitions)
+-- LinearQuerySynthesis/Consistency/GenA2Chain.lean: Theorem A.1: the circuit `GenA2.osE` level by level (definitions)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.hTE
 #lqs_detail
@@ -3106,11 +3106,11 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.instEnumWRE
 
--- LinearQuerySynthesis/Consistency/GenA2{Spec,Zero,Succ,TopG,ChainS}.lean: Theorem A.2 explicit chain (level specification, base, step, generic clauses, and full chain `levelE_chain`)
+-- LinearQuerySynthesis/Consistency/GenA2{Spec,Zero,Succ,TopG,ChainS}.lean: Theorem A.1 explicit chain (level specification, base, step, generic clauses, and full chain `levelE_chain`)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.levelE_chain
 
--- LinearQuerySynthesis/Consistency/GenA2Top.lean: Theorem A.2 explicit chain: every clause of Theorem A.2 for the explicit circuit `osE` (`osE_clauses`)
+-- LinearQuerySynthesis/Consistency/GenA2Top.lean: Quantum guarantees of Theorem A.1 for the explicit circuit `osE` (`osE_clauses`)
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.osE_compiled
 #lqs_detail
@@ -3130,11 +3130,11 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.amp3P_clean
 
--- LinearQuerySynthesis/Consistency/GenA2Corr.lean: Theorem A.2 explicit chain: the package's Theorem A.2 endpoint from the explicit circuit
+-- LinearQuerySynthesis/Consistency/GenA2Corr.lean: Deriving the guarantees of Theorem A.1 from the explicit circuit
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.refined_wire_sharp_channel_addr_of_osE
 
--- LinearQuerySynthesis/Consistency/GenA2U5a.lean: Theorem A.2: numbered, counted generators of the reference preparation and the grid cores
+-- LinearQuerySynthesis/Consistency/GenA2U5a.lean: Theorem A.1: numbered, counted generators of the reference preparation and the grid cores
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.PrefGen.oneQ_eq
 #lqs_detail
@@ -3194,7 +3194,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.c6XC_stage
 
--- LinearQuerySynthesis/Consistency/GenA2U5aNum.lean: Theorem A.2: the numbered arguments of the grid transforms, counted
+-- LinearQuerySynthesis/Consistency/GenA2U5aNum.lean: Theorem A.1: the numbered arguments of the grid transforms, counted
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.num_grid_inr
 #lqs_detail
@@ -3228,7 +3228,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.c6XOC_cost_le
 
--- LinearQuerySynthesis/Consistency/GenA2U5aChain.lean: Theorem A.2: the components at the explicit chain
+-- LinearQuerySynthesis/Consistency/GenA2U5aChain.lean: Theorem A.1: the components at the explicit chain
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.PcE_num
 #lqs_detail
@@ -3312,7 +3312,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Sec6.interval_columns_computed_strong
 
--- LinearQuerySynthesis/Consistency/StrongFieldStage.lean: Appendices H.2, H.5: stronger forms of the gcd test and the stage dimensions
+-- LinearQuerySynthesis/Consistency/StrongFieldStage.lean: Appendices H.5 and H.3: stronger forms of the gcd test and the stage dimensions
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.GF2.gcdTest_iff_strong
 #lqs_detail
@@ -3324,7 +3324,7 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.stageDim_bounds_strong
 
--- LinearQuerySynthesis/Consistency/StrongLfRows.lean: Appendix H.2: the larger-fraction row choice for every `s`
+-- LinearQuerySynthesis/Consistency/StrongLfRows.lean: Appendix H.5: the larger-fraction row choice for every `s`
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.lfRows_spec_strong
 #lqs_detail
@@ -3980,17 +3980,17 @@ open LinearQuerySynthesis LinearQuerySynthesis.Elem in
 ]
 
 -- GateSetSU.injective, the Lemma 18 range in
--- Corollary7SU, H.2 under the column hypothesis, Theorem A.1 under both input promises.
+-- Corollary7SU, Appendix H.5 under the column hypothesis, the refined circuit under both input promises.
 
--- LinearQuerySynthesis/Consistency/LargeFractionCols.lean: Appendix H.2 gate count under the column hypothesis
+-- LinearQuerySynthesis/Consistency/LargeFractionCols.lean: Appendix H.5 gate count under the column hypothesis
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.LFC.lf_scan_gates_cols
 
--- LinearQuerySynthesis/Consistency/ElementaryPromises.lean: Theorem A.1 in elementary gates: one witness under both input promises
+-- LinearQuerySynthesis/Consistency/ElementaryPromises.lean: The refined circuit in elementary gates: one witness under both input promises
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.thm_main_elementary_promises
 
--- LinearQuerySynthesis/Consistency/LargeFractionRows.lean: Appendix H.2 row choice under the column hypothesis
+-- LinearQuerySynthesis/Consistency/LargeFractionRows.lean: Appendix H.5 row choice under the column hypothesis
 #lqs_detail
 #check @LinearQuerySynthesis.Exec.lfRows_spec_cols
 
@@ -4405,15 +4405,15 @@ end G6KernelMachineSignatureCheck
   LinearQuerySynthesis.MinorCov.householder_elementary_complete
 ]
 
--- LinearQuerySynthesis/Consistency/UniformDBridge.lean: Theorem A.2 at fixed accuracy: evaluating the deterministic oracle `WireD.oracleCircD` at one address in `O_p(N^3 (n + 1)^3)`
+-- LinearQuerySynthesis/Consistency/UniformDBridge.lean: Theorem A.1 at fixed accuracy: evaluating the deterministic oracle `WireD.oracleCircD` at one address in `O_p(N^3 (n + 1)^3)`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.thm_main_gen_D_eval_fixed_p
 
--- LinearQuerySynthesis/Consistency/FixedPJoint.lean: Theorem A.2 at fixed accuracy: one compiler writing `WireD.oracleCircD` in `O_p(N^3 (n + 1)^4)` whose written list is evaluated at one address in `O_p(N^3 (n + 1)^3)`
+-- LinearQuerySynthesis/Consistency/FixedPJoint.lean: Theorem A.1 at fixed accuracy: one compiler writing `WireD.oracleCircD` in `O_p(N^3 (n + 1)^4)` whose written list is evaluated at one address in `O_p(N^3 (n + 1)^3)`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.thm_main_gen_D_fixed_p_joint
 
--- LinearQuerySynthesis/Consistency/FixedPHeader.lean: Theorem A.2 at fixed accuracy: the written list of `thm_main_gen_D_fixed_p_joint` with a header carrying the operand width and gate count, evaluated by `BitEval.evalBitsH`, whose only inputs are the file and the address, in `O_p(N^3 (n + 1)^3)`
+-- LinearQuerySynthesis/Consistency/FixedPHeader.lean: Theorem A.1 at fixed accuracy: the written list of `thm_main_gen_D_fixed_p_joint` with a header carrying the operand width and gate count, evaluated by `BitEval.evalBitsH`, whose only inputs are the file and the address, in `O_p(N^3 (n + 1)^3)`
 #lqs_detail
 #check @LinearQuerySynthesis.Refined.RS.GenA2.thm_main_gen_D_fixed_p_header
 

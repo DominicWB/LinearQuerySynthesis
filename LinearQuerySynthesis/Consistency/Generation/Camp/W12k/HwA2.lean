@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W12k.Stages
 
 set_option autoImplicit false
 
-/-! # `HwG ≤ C · S_{A.2}` for EVERY `n`, with an explicit `C` -/
+/-! # `HwG ≤ C · S_{A.1}` for EVERY `n`, with an explicit `C` -/
 
 namespace LinearQuerySynthesis
 
@@ -18,7 +18,7 @@ def CHw : ℕ :=
   1 + 420000 + 8600000 * 11183 + 5504300000 * 64640001 + 100700000000 * 49250001 +
     (1479862280 * 16512 * 16511 + 700000000) * 11574212 + 1803000 * 11183
 
-/-- **`HwG ≤ CHw · S_{A.2}` for every `n` (also `n = 0`), `p` and `U_in`**, from the row stage's length
+/-- **`HwG ≤ CHw · S_{A.1}` for every `n` (also `n = 0`), `p` and `U_in`**, from the row stage's length
 (`h1`, `h2`) and size (`hS`) at `r = rCh n p`. -/
 theorem HwG_le_SA2 (n p : ℕ) (Uin : UM n p)
     (h1 : (WireRB.progRB n p (RS.rCh n p)).length = (WireRS.progRS n p (RS.rCh n p)).length)
@@ -83,7 +83,7 @@ theorem gwB_length_le_all'
   have hS : 1 ≤ SA2 n p := le_trans (Nat.one_le_pow _ _ (by omega)) (WireBA.cube_le_SA2 n p)
   nlinarith [h1, h2, h3, h4, h5, hS]
 
-/-- **`|GwG| + HwG ≤ C · S_{A.2}` for every `n`** from `hRB` and the three exact forms. -/
+/-- **`|GwG| + HwG ≤ C · S_{A.1}` for every `n`** from `hRB` and the three exact forms. -/
 theorem size_le_all
     (hRB : ∃ K : ℕ, ∀ n p : ℕ, (WireRB.circRB n p (RS.rCh n p)).length ≤ K * SA2 n p)
     (h1 : ∀ n p r : ℕ, (WireRB.progRB n p r).length = (WireRS.progRS n p r).length)
@@ -101,7 +101,7 @@ theorem size_le_all
   omega
 
 /--
- **Theorem A.2's generation time `O(S v²)`** from `GenOfV`,
+ **Theorem A.1's generation time `O(S v²)`** from `GenOfV`,
 `CoreInV`, the four `TStageInV`, the row stage's `hRB` (`circRB_le_ch`) and the three exact forms
 `h1`, `h2`, `hS`: `genA2_time_oracleCircB_of_size` with its size input proved (`size_le_all`).
 Standard axioms only: neither `hHw` nor the target `termSlotA_size` remains.

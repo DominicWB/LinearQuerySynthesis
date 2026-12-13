@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W12p.RowD
 set_option autoImplicit false
 
 /-!
-# The row stage numbers — `GenNums3` of `SR` (A.1) and `SRB` (A.2)
+# The row stage numbers — `GenNums3` of `SR` (`A1`) and `SRB` (`A2`)
 
 `rowP fs A b = lvRunP b (preR b) [eNR0] (uR b); postS A b fs`: `preR` = `preS` and the round parameters
 `L, m, L + 1, Zr` (`rowE`); per level `S₂ += eNR0 + oRd (L + 1)` (`uR`); then `[f₀, f₁, f₂ + S₂]` with
@@ -164,7 +164,7 @@ theorem stG_SRB (n p : ℕ) : stG fSRB 0 (rowS n p 0) n p =
   rw [show aG7 n p = aG7r n p from rfl, fSRB_val, rowS_zero]
   simp only [List.getD_cons_zero, List.getD_cons_succ, Nat.add_zero]
 
-/--  **`GenNums3 BdG` of the row stage `SR`** (Theorem A.1). -/
+/--  **`GenNums3 BdG` of the row stage `SR`** (`A1`). -/
 theorem genNums3_SR : W12jG.GenNums3 BdG W1k.SR := by
   intro T g _
   have h := genN_of_tab _ (rowW fSR fSR_ok.1 fSR_ok.2.1 fSR_ok.2.2.1 fSR_ok.2.2.2) T g
@@ -172,7 +172,7 @@ theorem genNums3_SR : W12jG.GenNums3 BdG W1k.SR := by
     funext n p Uin; rw [stG_SR]; rfl
   rw [hE]; exact h
 
-/--  **`GenNums3 BdG` of the row stage `SRB`** (Theorem A.2). -/
+/--  **`GenNums3 BdG` of the row stage `SRB`** (Theorem A.1). -/
 theorem genNums3_SRB : W12jG.GenNums3 BdG W1m.SRB := by
   intro T g _
   have h := genN_of_tab _ (rowW fSRB fSRB_ok.1 fSRB_ok.2.1 fSRB_ok.2.2.1 fSRB_ok.2.2.2) T g
@@ -184,7 +184,7 @@ theorem genNums3_SRB_A2 : W12jG.GenNums3 D12.BdA2 W1m.SRB := genNums3_mono bdG_l
 theorem genNums3_SR_A1 (k : ℕ) (hk : 4 ≤ k) : W12jG.GenNums3 (W1k.BdA1 k) W1k.SR :=
   genNums3_mono (bdG_le_A1 k hk) genNums3_SR
 
-/--  **The number field of the row stage of Theorem A.2** (`nRB` input), with no hypothesis. -/
+/--  **The number field of the row stage of Theorem A.1** (`nRB` input), with no hypothesis. -/
 theorem numsRB_A2 (T : ℕ) :
     W1jB.NumsInB D12.BdA2 3 (fun n p Uin j => [W1m.SRB.W n p Uin, W1m.SRB.nIn n p Uin, W1m.SRB.uo n p Uin].getD j 0)
       T := W12j.numsRB_of genNums3_SRB_A2 T

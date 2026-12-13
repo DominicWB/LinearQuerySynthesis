@@ -26,7 +26,7 @@ namespace Gen
 
 open Exec SLC SLC.WExp Elem
 
-/-- `Gen.qZb_le` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qZb_le_w`. -/
+/-- `Gen.qZb_le` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qZb_le_w`. -/
 theorem qZb_le_tau (n p : ℕ) (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)))
     (U : Matrix.unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p)
@@ -52,7 +52,7 @@ theorem qZb_le_of_w (n p : ℕ) (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (
     qZb n p Uin Wd nIn ≤ 2 * Prm.Tb n p ^ 4 := by
   exact qZb_le_w (n := n) (p := p) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU) (Wd := Wd) (nIn := nIn) (hnIn := hnIn) (hWd := hWd)
 
-/-- `Gen.qOracleC_cost_closed` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qOracleC_cost_closed_w`. -/
+/-- `Gen.qOracleC_cost_closed` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qOracleC_cost_closed_w`. -/
 theorem qOracleC_cost_closed_tau (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {nIn : ℕ}
     (Wd : ℕ) (eIn : Fin nIn ≃ Aq n ⊕ Wr) (cf : Aq n ⊕ Wr → ℕ) (hWd : 2 ≤ Wd)
     (hcf : ∀ v, (cf v : ℤ) < 2 ^ (Wd - 1))
@@ -94,7 +94,7 @@ end Gen
 
 namespace Elem
 
-/-- `Elem.thm11_elementary_amp_gen_closed` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_amp_gen_closed_w`. -/
+/-- `Elem.thm11_elementary_amp_gen_closed` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_amp_gen_closed_w`. -/
 theorem thm11_elementary_amp_gen_closed_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 5 * p + 65 : ℕ) : ℝ) ^ k⌉₊) ∧

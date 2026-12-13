@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1n.ObA1
 set_option autoImplicit false
 
 /-!
-# A.1 four later stages in `TStageInV2W` form
+# `A1` four later stages in `TStageInV2W` form
 
 The two-width bound is `xpLtV_of_cdA_nil`; the cost input is `stepsCostV_le` (template terms
 `stT_le`, let-compile at `cs · Tb`).
@@ -237,7 +237,7 @@ theorem tStageInV2W_of {Bd : ℕ → ℕ → ℕ} {S : TStage} {T : ℕ} (q : RT
     exact W12f.xpLtV_of_cdA_nil Nat.one_le_two_pow le_rfl hEB.1 hEB q (hbd n p Uin hA) (hbd n p Uin hA)
   · exact stageCostV_le heval hcE hK₁ hcs hc hbd n p Uin hA
 
-/-! ### The four stages of A.1 at `(BdA1 12, ZwA1)` -/
+/-! ### The four stages of `A1` at `(BdA1 12, ZwA1)` -/
 
 /-- (`srcLt` is the package's `src1_lt`, `srcC_lt`, `srcR_lt`, `srcQ_lt`.) -/
 structure StageRestV (Bd : ℕ → ℕ → ℕ) (S : TStage) (E : (n p : ℕ) → UM n p → Env) (T : ℕ) : Prop where
@@ -282,7 +282,7 @@ theorem tStageInV2W_SQ {T : ℕ} (h : StageRestV (BdA1 12) SQ (fun n p _ => Perm
     (fun n p _ _ => let ⟨U0, hU0⟩ := adm_exists n p; W1n.SQ_uoLt n p U0 hU0) (fun n p Uin _ => SQ_W_pos n p Uin)
     ⟨cs, fun n p _ _ => let ⟨U0, hU0⟩ := adm_exists n p; (hcs n p U0 hU0).2.2.2⟩
 
-/-- **`A1_gen` from `GenOfV2W`, A.1's core inputs and the four stages' remaining inputs** (at `k = 12`). -/
+/-- **`A1_gen` from `GenOfV2W`, `A1`'s core inputs and the four stages' remaining inputs** (at `k = 12`). -/
 theorem A1_of_genOfV2W_rest (hV : GenOfV2W) {T : ℕ} (hcore : CoreInV2L (BdA1 12) ZwA1 T)
     (rT : StageRestV (BdA1 12) ST (fun n p _ => WTermT.envWTb n p (RS.rCh n p)) T)
     (rC : StageRestV (BdA1 12) SC (fun n p _ => WCT.envCb n p (RS.rCh n p)) T)

@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Elem.WidthE
 import LinearQuerySynthesis.MainF
 
 /-!
-# The levels of Theorem A.1 in elementary gates
+# The levels of the equal-register construction in elementary gates
 
 * **`LevelSpecE`**: `LevelSpecF` together with an encoding of the level register on register wires
   `WR` (the index on the first `K₁` wires, the clean data port at the clean index of number `0`

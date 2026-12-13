@@ -2,10 +2,10 @@ import LinearQuerySynthesis.Consistency.FixedPJoint
 import LinearQuerySynthesis.Consistency.SubcubicHeader.File
 
 /-!
-# The self-describing gate-list file of Theorem A.2 at fixed accuracy
+# The self-describing gate-list file of Theorem A.1 at fixed accuracy
 
-Appendix A.2 after Theorem A.2 ("evaluating the compiled list at one input costs
-`O(N³n³)` bit operations") and Appendix I ("the time to evaluate it at any input"). In
+After Theorem A.1, Appendix A gives the per-address evaluation cost at fixed accuracy as
+`O(N³n³)` bit operations. Appendix I specifies the inputs to the evaluator. In
 `Refined.RS.GenA2.thm_main_gen_D_fixed_p_joint` the evaluator `BitEval.evalBits v G inp code` takes
 the operand width `v` and the gate count `G` as arguments taken from the circuit, not from the
 written list. This module states the self-contained form:
@@ -28,7 +28,7 @@ the loop control over the `G` gates and the delivery of the address list; they n
 
 `SubcubicHeader.evaluateH` itself is not reused: it runs `EvaluateBit.evaluate` (array cells,
 `O((v + 1)³)` per gate), whose proved bound would give `(n + 1)⁵`, whereas the `(n + 1)³` bound of
-Theorem A.2 is proved for `evalBits` (`O(v)` per gate). The header, the readers and their lemmas
+Theorem A.1 is proved for `evalBits` (`O(v)` per gate). The header, the readers and their lemmas
 are reused unchanged.
 
 **Writing.** The `IBC.Writes` clause is unchanged: the program writes the header-less list

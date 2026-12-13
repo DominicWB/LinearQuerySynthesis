@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
-/-! # Theorem A.2, explicit chain: the explicit orders, stated -/
+/-! # Theorem A.1, explicit chain: the explicit orders, stated -/
 
 /-!
 Hand-written companion of the generated `Ex.Defs`: what the three replaced orders are,

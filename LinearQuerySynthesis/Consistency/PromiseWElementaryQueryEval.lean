@@ -146,7 +146,7 @@ theorem qEval_cost_le_w (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {
   exact hcost.trans (qeval_arith n _ _ _ _ hTb hn hA hG hvdef)
 
 /--
- **The same bound for the adapter of the elementary circuit of Theorem A.1**: the two size
+ **The same bound for the adapter of the elementary circuit of the equal-register construction**: the two size
 conditions of `qEval_cost_le_w` hold for the number `nIn` of logical adapter sources (`nIn * Wd` Boolean adapter input wires; full evaluator arity `Kq n p + nIn * Wd`) and the adapter word width `Wd`
 of `Elem.thm11_elementary_amp_gen_w` (`PromiseWElemUnifEG.lean:38`, `n_In ≤ 10⁶ (1300 (n+p+1))⁶`, `W_d = awq + 1`), by
 `Elem.nIn_le_Tb` and `Elem.awq_le_Tb`.

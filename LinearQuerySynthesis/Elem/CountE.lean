@@ -5,15 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Elem.MainE
 
 /-!
-# The wires and the gates of Theorem A.1 are polynomial
+# The wires and the gates of the equal-register construction are polynomial
 
-Every parameter of Theorem A.1 is at most `Z = 1300 (n + p + 1)` (`PLe`, `ppT_le`, `KM_le_ZE`,
+Every parameter of the equal-register construction is at most `Z = 1300 (n + p + 1)` (`PLe`, `ppT_le`, `KM_le_ZE`,
 …). The wire and gate bounds are monotone in the parameters, so they are at most their values at
 `ppZ Z` (all preparation parameters `Z`), which are explicit polynomials:
 
 * **`widthE_le`**: `widthE n p ≤ 10⁶ Z⁶`;
 * **`gatesE_le`**: `gatesE n p Lw ≤ 2·10¹⁰ Z⁶ (Lw + 1)` for rotation words of length at most `Lw`;
-* **`thm11_elementary_poly`**: Theorem A.1 in elementary gates with these counts;
+* **`thm11_elementary_poly`**: Equal-register synthesis in elementary gates with these counts;
 * `inv_ηE_le`, `logb_ηE_le`: the rotation precision `ηE n p` is at least `2^{-(4n + 5p + 64)}`;
 * **`thm11_elementary_rz`**: with the rotation synthesis `RzSynth`, rotation words of length at most
   `⌈c (4n + 5p + 65)^e⌉`, so the gate count is polynomial in `n + p`.
@@ -40,7 +40,7 @@ section Params
 
 variable (n p : ℕ)
 
-/-- The common bound of the parameters of Theorem A.1. -/
+/-- The common bound of the equal-register parameters. -/
 abbrev ZE : ℕ := 1300 * (n + p + 1)
 
 theorem one_le_ZE : 1 ≤ ZE n p := by unfold ZE; omega
@@ -363,7 +363,7 @@ theorem trmBW_poly (hZ : 1 ≤ Z) (Lw : ℕ) :
 
 end Poly
 
-/-! ### Theorem A.1: the counts -/
+/-! ### Equal-register synthesis: the counts -/
 
 section Final
 
@@ -426,7 +426,7 @@ theorem trmB_le (Lw : ℕ) :
   exact (trmBW_le_ppZ h (by have := d₀_le n; omega) (nWT_le h) (wdT_le h) (wdC_le h)
     (nCt_le h)).trans (trmBW_poly (one_le_ZE n p) Lw)
 
-/-- **The wires of Theorem A.1 are polynomial**: at most `10⁶ Z⁶`, `Z = 1300 (n + p + 1)`. -/
+/-- **The wires of the equal-register construction are polynomial**: at most `10⁶ Z⁶`, `Z = 1300 (n + p + 1)`. -/
 theorem widthE_le : widthE n p ≤ 1000000 * ZE n p ^ 6 := by
   have h := ppT_le n p
   have hZ := one_le_ZE n p
@@ -449,7 +449,7 @@ theorem widthE_le : widthE n p ≤ 1000000 * ZE n p ^ 6 := by
   unfold widthE nPE
   omega
 
-/-- **The elementary gates of Theorem A.1 are polynomial**: at most `2·10¹⁰ Z⁶ (Lw + 1)`,
+/-- **The elementary gates of the equal-register construction are polynomial**: at most `2·10¹⁰ Z⁶ (Lw + 1)`,
 `Z = 1300 (n + p + 1)`, for rotation words of length at most `Lw`. -/
 theorem gatesE_le (Lw : ℕ) : gatesE n p Lw ≤ 20000000000 * ZE n p ^ 6 * (Lw + 1) := by
   have h := ppT_le n p
@@ -481,7 +481,7 @@ theorem gatesE_le (Lw : ℕ) : gatesE n p Lw ≤ 20000000000 * ZE n p ^ 6 * (Lw 
   rw [e3] at h1
   omega
 
-/-- **Theorem A.1 in elementary gates, with polynomial counts.** For every `n`, `p` and rotation
+/-- **Equal-register synthesis in elementary gates, with polynomial counts.** For every `n`, `p` and rotation
 words within `η` of length at most `Lw`, one elementary circuit with `26 J + 106 ≤ 4680 n + 106`
 Boolean queries, at most `10⁶ Z⁶` wires and `2·10¹⁰ Z⁶ (Lw + 1)` gates `H`, `T`, `T†`, `CNOT`,
 `Z = 1300 (n + p + 1)`, whose block on the clean data codes is within `2^{-(p+1)}/8 + εE n p η` of
@@ -548,7 +548,7 @@ theorem ZE_le_pow : ZE n p ≤ 2 ^ (n + p + 11) := by
   unfold ZE
   omega
 
-/-- **The rotation precision `ηE` of Theorem A.1 is at least `2^{-(4n + 5p + 64)}`.** -/
+/-- **The rotation precision `ηE` of the equal-register construction is at least `2^{-(4n + 5p + 64)}`.** -/
 theorem inv_ηE_le : 1 / ηE n p ≤ 2 ^ (4 * n + 5 * p + 64) := by
   have h1 := CηE_le n p
   have h0 := CηE_nonneg n p
@@ -582,7 +582,7 @@ theorem logb_ηE_nonneg : 0 ≤ Real.logb 2 (1 / ηE n p) := by
 
 end Final
 
-/-- **Theorem A.1 in elementary gates, with the rotation synthesis** (`RzSynth`, the cited result):
+/-- **Equal-register synthesis in elementary gates, with the rotation synthesis** (`RzSynth`, the cited result):
 there are constants `c ≥ 0` and `e` such that for every `n` and `p` there are rotation words of
 length at most `ℓ = ⌈c (4n + 5p + 65)^e⌉` and one elementary circuit with `26 J + 106 ≤ 4680 n + 106`
 Boolean queries, at most `10⁶ Z⁶` wires and at most `2·10¹⁰ Z⁶ (ℓ + 1)` gates `H`, `T`, `T†`,

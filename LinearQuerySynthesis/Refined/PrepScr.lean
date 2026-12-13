@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.PrepF
 
 /-!
-# The flagged interval preparation with rotation workspace (Appendix H.4)
+# The flagged interval preparation with rotation workspace (Appendix H.2)
 
 `prepCircG` (Lemma D.1 with a flag qubit) acts on the offset and a flag, and its phase gate is the
-exact scalar `e^{2πik/B}`. The elementary circuit of Appendix H.4 implements both the interval
+exact scalar `e^{2πik/B}`. The elementary circuit of Appendix H.2 implements both the interval
 unitary and the record-dependent phase with coefficient rotations, which use a workspace beside
 the flag and leave a small amplitude in it. Here the flag is replaced by an arbitrary register `F`
 (the flag and the workspace) with a clean value `f₀`, the interval unitaries `U w` and the phase

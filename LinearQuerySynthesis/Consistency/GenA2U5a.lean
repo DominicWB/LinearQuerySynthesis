@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.GenA2KillC5X
 
 /-!
-# Theorem A.2 generation: numbered, counted generators of the reference preparation and grid cores
+# Theorem A.1 generation: numbered, counted generators of the reference preparation and grid cores
 -/
 
 /-!
@@ -131,7 +131,7 @@ theorem prefX_num (ab : Fin (estar L) → ℤ × ℤ) (WR WP : Type*) (ν : WR �
     ECirc.map ν (prefX r L ab WR WP) = prefN r L ab (ν ∘ qaE r L WR WP) := by
   rw [prefX, GenQX.emap_map, prefN, prepQA_num]
 
-/-- **The unpreparation on numbered wires** (`ECirc.adj PcE` in the circuit of Theorem A.2). -/
+/-- **The unpreparation on numbered wires** (`ECirc.adj PcE` in the circuit of Theorem A.1). -/
 theorem prefX_adj_num (ab : Fin (estar L) → ℤ × ℤ) (WR WP : Type*)
     (ν : WR ⊕ (WP ⊕ QA r L) → ℕ) :
     ECirc.map ν (ECirc.adj (prefX r L ab WR WP)) = ECirc.adj (prefN r L ab (ν ∘ qaE r L WR WP)) := by

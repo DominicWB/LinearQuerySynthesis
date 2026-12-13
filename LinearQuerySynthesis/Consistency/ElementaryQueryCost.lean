@@ -2,13 +2,13 @@ import LinearQuerySynthesis.Elem.UnifEG
 import LinearQuerySynthesis.Consistency.BitCircBasics
 
 /-!
-# Theorem A.1: a closed bound on the cost of compiling the function queried by the elementary circuit
+# Equal-register synthesis: a closed bound on the cost of compiling the function queried by the elementary circuit
 
 * `Gen.qZb_le`, `Gen.qOracleC_cost_closed`: under entrywise `2^{-800(n+p+1)}` closeness of `Uin` to a unitary `U`,
-  the generator `Gen.qOracleC` of the function queried by the elementary circuit of Theorem A.1 (address adapter
+  the generator `Gen.qOracleC` of the function queried by the elementary circuit of the equal-register construction (address adapter
   followed by `Prm.bitCirc`) costs at most `2^102 N⁴ T^24` bit operations (`T = 2000 (n+p+1)`), for `n_In ≤ T⁸`,
   `W_d + 1 ≤ T⁴`, `2 ≤ W_d`, and `cf v < 2^(W_d - 1)` for every supplied coefficient: the compile-cost clause
-  `N⁴ poly(n+p)` of Theorem A.1 for that function, in the cost model of `Exec.Cnt`.
+  `N⁴ poly(n+p)` of the equal-register construction for that function, in the cost model of `Exec.Cnt`.
 * `Elem.thm11_elementary_amp_gen_closed`: `Elem.thm11_elementary_amp_gen` with that closed bound; the
   adapter coefficients are still supplied (`∃ cs`), see `Consistency/AddressBuffer.lean`.
 * `Elem.nIn_le_Tb`, `Elem.awq_le_Tb`: the adapter sizes of that circuit meet the two size conditions.
@@ -183,7 +183,7 @@ end Gen
 
 namespace Elem
 
-/-- The number `nIn` of logical adapter sources of Theorem A.1 is at most `T⁸` (giving `nIn * Wd` Boolean adapter input wires and full evaluator arity `Kq n p + nIn * Wd`). -/
+/-- The number `nIn` of logical adapter sources of the equal-register construction is at most `T⁸` (giving `nIn * Wd` Boolean adapter input wires and full evaluator arity `Kq n p + nIn * Wd`). -/
 theorem nIn_le_Tb {n p nIn : ℕ} (h : nIn ≤ 1000000 * (1300 * (n + p + 1)) ^ 6) :
     nIn ≤ Prm.Tb n p ^ 8 := by
   have hTb := Prm.Tb_ge n p
@@ -196,7 +196,7 @@ theorem nIn_le_Tb {n p nIn : ℕ} (h : nIn ≤ 1000000 * (1300 * (n + p + 1)) ^ 
     _ ≤ Prm.Tb n p ^ 2 * Prm.Tb n p ^ 6 := Nat.mul_le_mul h2 h6
     _ = Prm.Tb n p ^ 8 := by ring
 
-/-- The adapter word size `awq + 1` of Theorem A.1 is below `T⁴`. -/
+/-- The adapter word size `awq + 1` of the equal-register construction is below `T⁴`. -/
 theorem awq_le_Tb (n p : ℕ) : awq n p + 1 + 1 ≤ Prm.Tb n p ^ 4 := by
   have hTb := Prm.Tb_ge n p
   have hA : awq n p ≤ Prm.Tb n p ^ 3 := le_trans (by
@@ -207,7 +207,7 @@ theorem awq_le_Tb (n p : ℕ) : awq n p + 1 + 1 ≤ Prm.Tb n p ^ 4 := by
   have h6 : 1 ≤ Prm.Tb n p ^ 3 := Nat.one_le_pow _ _ (by omega)
   omega
 
-/-- **Theorem A.1 in elementary gates, three calls, with the queried function generated at a
+/-- **Equal-register synthesis in elementary gates, three calls, with the queried function generated at a
 closed cost.** `thm11_elementary_amp_gen` with the cost of the counted generator
 `Gen.qOracleC n p U_in W_d n_In cs` bounded by `2^102 N⁴ T^24` bit operations
 (`N = 2^n`, `T = 2000 (n + p + 1)`). -/

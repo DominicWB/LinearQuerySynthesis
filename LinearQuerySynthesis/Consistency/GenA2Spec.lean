@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.GenA2ExCntS
 import LinearQuerySynthesis.Consistency.GenA2ExTrmW5
 import LinearQuerySynthesis.Consistency.GenA2ExCmpW
 
-/-! # Theorem A.2, explicit chain: the level specification with explicit witnesses -/
+/-! # Theorem A.1, explicit chain: the level specification with explicit witnesses -/
 
 /-!
 `LevelSpecXW … ab R RW WR WP idxEq rw₀ E hw lw e eo` is the package's `RS.LevelSpecXEI`

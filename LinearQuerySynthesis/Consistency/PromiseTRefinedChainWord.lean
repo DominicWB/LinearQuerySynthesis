@@ -51,7 +51,7 @@ open SLC XC WordB ChainC CholE Exec
 
 variable (n p : ℕ)
 
-/-- `Refined.Bin.PrmB.history_gates` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `history_gates_w`. -/
+/-- `Refined.Bin.PrmB.history_gates` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `history_gates_w`. -/
 theorem history_gates_tau (hJ : 0 < Prm.J n) (U : Matrix.unitaryGroup (Fin (2 ^ n)) ℂ)
     (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)))
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :
@@ -80,7 +80,7 @@ theorem history_gates_of_w (hJ : 0 < Prm.J n) (U : Matrix.unitaryGroup (Fin (2 ^
       (415552 * (2 ^ n) ^ 3 + 38 * 2 ^ n * (1 + Prm.L n p * fieldDeg n + estar (Prm.L n p) + 1)) := by
   exact history_gates_w (n := n) (p := p) (hJ := hJ) (U := U) (Uin := Uin) (hU := Prm.tolW_of_entry n p _ Uin hU)
 
-/-- `Refined.Bin.PrmB.history_gates_table` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `history_gates_table_w`. -/
+/-- `Refined.Bin.PrmB.history_gates_table` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `history_gates_table_w`. -/
 theorem history_gates_table_tau (hJ : 0 < Prm.J n) (U : Matrix.unitaryGroup (Fin (2 ^ n)) ℂ)
     (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)))
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :

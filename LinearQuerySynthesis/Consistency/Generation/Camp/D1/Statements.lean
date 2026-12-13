@@ -6,12 +6,12 @@ import LinearQuerySynthesis.Consistency.WireEvaluation
 set_option autoImplicit false
 
 /-!
-* Theorem A.1: "The time to compile $f$, its Boolean circuit size and the cost of evaluating one
- bit are each bounded by $N^4\poly(n+p)$ bit operations or gates, as appropriate."
-* Appendix E.6.6 (indexed bit-cost model): "Charging indexing, reads and writes by the lengths of the indices and values, as
- well as the time to write the gate identifiers (we call this the indexed bit-cost model), adds only a
- polynomial in $n+p$ to the cost per scalar operation."
-* Theorem A.2: "In the indexed bit-cost model, evaluating its explicit gate list at one input
+* The auxiliary specification `GenTimeA1` allows `N⁴ poly(n+p)` bit operations for compilation.
+  Theorem A.1 gives the sharper generation bound after Eq. (A.8).
+* Appendix A.1 (indexed bit-cost model): "In addition to bit operations on the data, we charge for
+ reading and writing memory according to the lengths of the indices and values. In particular,
+ the compiler must write the indices identifying the inputs to each Boolean gate."
+* Theorem A.1: "In the indexed bit-cost model, evaluating its explicit gate list at one input
  takes $\mathcal{O}(Sv)$ bit operations and generating the list takes $\mathcal{O}(Sv^2)$, where
  $v=\Theta\bigl(\log(N\log(1/\eps))\bigr)$."
 * Section 5.5 and Table 1: at fixed accuracy, generating and writing the gate list takes
@@ -98,20 +98,20 @@ theorem sim_op (o : Op) (d x y : ℕ) (a b : ℤ) :
 
 
 
-/-! ## The manuscript's parameters of Theorem A.2 -/
+/-! ## The manuscript's parameters of Theorem A.1 -/
 
-/-- **The size bound `S` of Theorem A.2** (Eq. (refined-table-size)) with `log(1/ε) ≤ p` and
+/-- **The size bound `S` of Theorem A.1** (Eq. (A.8)) with `log(1/ε) ≤ p` and
 `log(N/ε) ≤ n + p`: `N² (N + p) (n + p + 1)²`. -/
 def SA2 (n p : ℕ) : ℕ := (2 ^ n) ^ 2 * (2 ^ n + p) * (n + p + 1) ^ 2
 
-/-- **The identifier length `v` of Theorem A.2** (Eq. (refined-count-parameters)):
+/-- **The identifier length `v` of Theorem A.1** (Eq. (A.7)):
 `v = 1 + n + ⌈log₂(b + 2)⌉`, `b = n + p + 1`. -/
 def vA2 (n p : ℕ) : ℕ := 1 + n + Nat.clog 2 (n + p + 3)
 
 /-! ## Targets -/
 
 /--
-**The circuit of Theorems A.1 and A.2**: the input wires and the gate list of the queried wire circuit
+**The intermediate wire circuit**. We use the input wires and gate list of
 `WireM.oracleCircW` at the precision `RS.rCh n p` of the channel theorems.
 -/
 abbrev Aw (n p : ℕ) : ℕ := Refined.Bin.OW.width n p (Refined.RS.rCh n p)
@@ -120,7 +120,7 @@ abbrev Aw (n p : ℕ) : ℕ := Refined.Bin.OW.width n p (Refined.RS.rCh n p)
 noncomputable abbrev Gw (n p : ℕ) (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p))) : List Gt :=
   (Refined.WireM.oracleCircW n p (Refined.RS.rCh n p) Uin).gates
 
-/-- **Compile time `N⁴ poly(n + p)`** (Theorem A.1), for a family `G` of gate lists with `A n p` input
+/-- **Compile time `N⁴ poly(n + p)`** (`A1`), for a family `G` of gate lists with `A n p` input
 wires: one fixed program writes the serialised list at the evaluator's field width within `C N⁴ T^k`,
 `T = 2000 (n + p + 1)`. -/
 def GenTimeA1 (A : ℕ → ℕ → ℕ)
@@ -141,7 +141,7 @@ def GenTimeA2Fixed (A : ℕ → ℕ → ℕ)
     Writes P (inU n p Uin) (serial (EvaluateBit.width (A n p) (G n p Uin).length) (G n p Uin))
       (C * ((2 ^ n) ^ 3 * (n + 1) ^ 4))
 
-/-- **Generation time at every accuracy** (Theorem A.2: `O(S v²)`), for a family `G` of gate lists
+/-- **Generation time at every accuracy** (Theorem A.1: `O(S v²)`), for a family `G` of gate lists
 with `A n p` input wires. -/
 def GenTimeA2At
     (eligible : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → Prop) (A : ℕ → ℕ → ℕ)

@@ -365,7 +365,7 @@ theorem genOfV2LC_of_blocks (hB : BlocksHoldV) : GenOfV2LC :=
     (tStageInV2W_of_L h₁) (tStageInV2W_of_L h₂) (tStageInV2W_of_L h₃) (tStageInV2W_of_L h₄) hw ho
 
 /--
- **`GenOfV2W` at every index width with `Zg ≤ c · Zw`** (A.1: `Zw = Tb`): the chain offsets come from
+ **`GenOfV2W` at every index width with `Zg ≤ c · Zw`** (`A1`: `Zw = Tb`): the chain offsets come from
 `CoreInV2L.chFit` (the package's fit at `Zg`, `chFit_cut`, `chOff_of_fit`, `chOff_mono`).
 -/
 def GenOfV2WZg : Prop :=
@@ -380,7 +380,7 @@ theorem genOfV2WZg_of_blocks (hB : BlocksHoldV) : GenOfV2WZg := by
   refine genOfV2WC_of_blocks hB Bd Zw T S₁ S₂ S₃ S₄ hC h₁ h₂ h₃ h₄ hw ⟨c, fun n p => ?_⟩
   exact chOff_mono (hc n p) _ _ (chOff_of_fit _ _ (W1v.chFit_cut n p _ _ _ _ (hC.chFit n p)))
 
-/-- A.1's index width meets `Zg ≤ c · Zw`: `Zg = 12000 Tb + 16 ≤ 12016 Tb`. -/
+/-- `A1`'s index width meets `Zg ≤ c · Zw`: `Zg = 12000 Tb + 16 ≤ 12016 Tb`. -/
 theorem A1_genOfV2WZg_Tb : ∃ c : ℕ, ∀ n p, PrmC.Zg n p ≤ c * ZwA1 n p :=
   ⟨12016, fun n p => by
     have h1 := Prm.Tb_ge n p

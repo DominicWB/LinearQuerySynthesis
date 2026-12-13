@@ -38,7 +38,7 @@ end Prm
 section Main
 
 /--
- **Theorem A.1 for any evaluator meeting the tolerances**. For every `n` and `p`
+ **Equal-register synthesis for any evaluator meeting the tolerances**. For every `n` and `p`
 there is one oracle circuit `C` (fixed gates, at most `4680 n + 106` Boolean queries, register and
 addresses in `464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)` bits), a splitting of its register into the
 data register and a workspace with clean state `w₀`, and a map `F` from evaluator outputs to
@@ -113,7 +113,7 @@ theorem exEval_goodTopW (n p : ℕ) (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     _ hUt _ hnorm'
 
 /--
- **Theorem A.1 through the evaluator interface**: the circuit of `oracle_synthesis_goodW` with the
+ **Equal-register synthesis through the evaluator interface**: the circuit of `oracle_synthesis_goodW` with the
 oracle `F (exEval U')` of the exact evaluator works for every unitary `U` and every supplied `U'`
 satisfying `‖U' - U‖ ≤ Prm.tolW n p`.
 -/

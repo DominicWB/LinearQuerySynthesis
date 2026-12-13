@@ -32,7 +32,7 @@ variable {n p r}
 
 variable (n p r)
 
-/-- `Refined.WireA.refined_wire_logical` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_logical_w`. -/
+/-- `Refined.WireA.refined_wire_logical` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_logical_w`. -/
 theorem refined_wire_logical_tau :
     ∃ (R RW : Type) (_ : Fintype R) (_ : DecidableEq R) (_ : Fintype RW) (_ : DecidableEq RW)
       (idxEq : R ≃ (Fin (2 ^ n) ⊕ Fin (Prm.L n p)) × RW) (rw₀ : RW)

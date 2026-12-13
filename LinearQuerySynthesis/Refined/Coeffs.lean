@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.Gadgets
 
 /-!
-# Signed dyadic coefficients by integer square roots (Appendices H.4–H.5)
+# Signed dyadic coefficients by integer square roots (Appendices H.2–H.3)
 
 The records of the shorter-register circuit store a rotation by its cosine and sine as signed
 dyadics `a/2^r`, `b/2^r` with `|a|, |b| ≤ 2^r` and errors at most `2^{-r}`. They are computed

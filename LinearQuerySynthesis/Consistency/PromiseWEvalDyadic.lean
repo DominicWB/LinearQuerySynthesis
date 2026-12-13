@@ -35,7 +35,7 @@ end Prm
 section Main
 
 /--
- **Theorem A.1 with the executable dyadic evaluator**. The oracle circuit `C`
+ **Equal-register synthesis with the executable dyadic evaluator**. The oracle circuit `C`
 and the map `F` of `oracle_synthesis_good` (at most `4680 n + 106` Boolean queries, register in
 `464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)` bits), fed with the output of the executable evaluator
 `Prm.qEval n p Uq` on a Gaussian-rational matrix `Uq` satisfying the whole-matrix operator-norm bound `‖Exec.cm Uq - U‖ ≤ Prm.tolW n p` (no dyadic grid restriction on Gaussian-rational `Uq`), implement `ρ ↦ U ρ U†` to diamond-norm error `2^{-p}`.

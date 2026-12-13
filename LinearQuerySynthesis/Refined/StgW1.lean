@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Refined.GridQft
 import LinearQuerySynthesis.Elem.StgAsm
 
 /-!
-# A stage of Appendix H.4 in elementary gates: the register
+# A stage of Appendix H.2 in elementary gates: the register
 
 The register `SRegX L nR s K₁ K_W 2^q (FW r) κ CW` of a stage with coefficient preparations in
 binary: the encoder registers component by component (`encXE`: the index and the output index `κ`

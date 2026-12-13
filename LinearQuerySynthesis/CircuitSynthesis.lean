@@ -6,7 +6,7 @@ import LinearQuerySynthesis.GateOracle
 import LinearQuerySynthesis.FbCirc.ColBit
 
 /-!
-# Theorem A.1 with its oracle as one Boolean circuit
+# Equal-register synthesis with its oracle as one Boolean circuit
 
 The quantum circuits of `oracle_synthesis_bitX` and `oracle_synthesis_bit_cleanX` query the oracle
 bit `Prm.oracleBitX U_in`; `Prm.oracle_bit_circuit_all` computes that bit on every address by one
@@ -20,9 +20,9 @@ generated Boolean circuit. This file puts the two together.
   (`N = 2^n`, `T = 2000 (n + p + 1)`), costs at most `2^{41} N⁴ T^{14}` bit operations to write,
   and its output wire is `oracleBitX U_in a` on every address `a`.
 * **`oracle_synthesis_circuit`** (clean workspace and joint channel) and
-  **`oracle_synthesis_circuit_disc`** (discarded workspace): Theorem A.1 with every query answered
+  **`oracle_synthesis_circuit_disc`** (discarded workspace): Equal-register synthesis with every query answered
   by running that Boolean circuit: at most `3(4680 n + 106)` (resp. `4680 n + 106`) queries, the
-  register width of Theorem A.1, and error `2^{-p}`, for every unitary `U` and every supplied matrix
+  register width of the equal-register construction, and error `2^{-p}`, for every unitary `U` and every supplied matrix
   `U_in` within `2^{-800(n+p+1)}` of it entrywise.
 
 The counted generator of the gate list is `Gen.compileC` (`Gen.compileC_spec`, reads and writes free); elementary gates
@@ -106,8 +106,8 @@ theorem oracleBitX_eq_run (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp 
 
 end Prm
 
-/-- **Theorem A.1 with its oracle as one Boolean circuit, clean workspace.** One quantum circuit `C`
-with at most `3(4680 n + 106)` queries and the register width of Theorem A.1 such that, for every
+/-- **Equal-register synthesis with its oracle as one Boolean circuit, clean workspace.** One quantum circuit `C`
+with at most `3(4680 n + 106)` queries and the equal-register width such that, for every
 unitary `U` and every supplied matrix `U_in` within `2^{-800(n+p+1)}` of it entrywise:
 
 * the classical oracle is the generated Boolean circuit `Prm.bitCirc U_in`: well formed, at most
@@ -152,7 +152,7 @@ theorem oracle_synthesis_circuit (n p : ℕ) :
   rw [Prm.oracleBitX_eq_run n p Uin U hU]
   exact ⟨Prm.bitCirc_spec n p Uin U hU, hC U Uin hU⟩
 
-/-- **Theorem A.1 with its oracle as one Boolean circuit, discarded workspace.** One quantum circuit
+/-- **Equal-register synthesis with its oracle as one Boolean circuit, discarded workspace.** One quantum circuit
 with at most `4680 n + 106` queries such that, with every query answered by running the Boolean
 circuit `Prm.bitCirc U_in` (which computes `Prm.oracleBitX U_in` on every address, with at most
 `2^{35} N⁴ T^{13}` gates), its channel on the data register is within diamond norm `2^{-p}` of

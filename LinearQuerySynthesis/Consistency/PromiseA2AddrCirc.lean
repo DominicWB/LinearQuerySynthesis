@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.PromiseAddrLeafW
 import LinearQuerySynthesis.Refined.AddrCirc
 
-/-! # Theorem A.2 under the operator tolerance: the declarations of `Refined/AddrCirc.lean` re-threaded -/
+/-! # Theorem A.1 under the operator tolerance: the declarations of `Refined/AddrCirc.lean` re-threaded -/
 
 /-! ## `LinearQuerySynthesis.Refined.AddrCirc` re-threaded at `tolW` -/
 /-

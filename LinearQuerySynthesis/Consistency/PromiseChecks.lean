@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.PromiseCircW
 import LinearQuerySynthesis.Consistency.PromiseA2Ends
 
-/-! # Theorem A.1: the corollaries `_of_w`, `_op_of_w` state exactly the existing endpoints (elaboration checks) -/
+/-! # Equal-register synthesis: the corollaries `_of_w`, `_op_of_w` state exactly the existing endpoints (elaboration checks) -/
 
 
 namespace LinearQuerySynthesis

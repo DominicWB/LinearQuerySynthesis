@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Elem.MainEG
 /-!
 # Counted generation of the queried Boolean function: the address adapter and the oracle circuit
 
-The elementary circuit of Theorem A.1 queries the function `qOracle`: the **address adapter** (the
+The elementary circuit of the equal-register construction queries the function `qOracle`: the **address adapter** (the
 Boolean circuit `convGs` of the linear form `∑ c_w x_w` of the register wires, whose binary digits
 are the oracle's address bits) followed by the compiled oracle circuit `Prm.bitCirc U_in`. This
 file composes the two on the classical side, as one Boolean circuit, and generates it with the

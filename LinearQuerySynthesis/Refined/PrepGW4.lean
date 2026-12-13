@@ -14,7 +14,7 @@ offset, workspace and flag, and about the flag `1` with a clean workspace, then 
 adjoint is `A† R_υ A (-R_ι) A† X_f`. Every factor is implemented exactly on the register of the
 preparation:
 
-* the Hadamards on the low `h` offset bits by the circuit of Theorem A.1 with the linear mask flip
+* the Hadamards on the low `h` offset bits by the circuit of the equal-register construction with the linear mask flip
   (`LHh.lpHh_impl`), the width
   being the width field of the wire word (`xHh_impl`);
 * the flag rotation and its adjoint by the coefficient gadget (`xCr_impl`, `xCrAdj_impl`);

@@ -26,7 +26,7 @@ namespace Elem
 open Matrix SLC
 
 /--
- **Theorem A.1 in elementary gates: three calls at the precision parameter `p`, with the queried
+ **Equal-register synthesis in elementary gates: three calls at the precision parameter `p`, with the queried
 function generated on the classical side.** The statement of `thm11_elementary_amp`, and a list
 `cs` of the `n_In` adapter coefficients such that, for every input `U_in` in `Matrix _ _ (DyC (Prm.inExp n p))` (fractional precision `800(n+p+1)` bits, integer numerators in `ℤ`) satisfying `‖Exec.cm (Prm.inQC n p U_in) - U‖ ≤ Prm.tolW n p`, the counted generator
 `Gen.qOracleC n p U_in W_d n_In cs` returns one Boolean circuit and an output wire which compute

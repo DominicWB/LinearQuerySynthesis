@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 The numbers of level `i + 1` of the chain of the first stage (the selection, the adapters, the phases,
 the feedback update, the Cholesky solve, the offsets and the adapter below the level) as one list of
-expressions `lvRE` over the atoms `aM n p i` of the Theorem A.1 generator, so that their counted
+expressions `lvRE` over the atoms `aM n p i` of the equal-register generator, so that their counted
 evaluation is charged by the static bounds of that generator.
 -/
 
@@ -27,7 +27,7 @@ open Exec SLC Prm AE Refined Refined.CholE
 variable (n p i : ℕ)
 
 /-- **The atoms of the numbers of a level**: `aM n p i` with the prime and the number of register values
-of Theorem A.1 replaced by `0` (the numbers of the refined construction do not use them). -/
+of the equal-register construction replaced by `0` (the numbers of the refined construction do not use them). -/
 def aMr : List ℕ := [n, p, J n, 0, d₀ n, i, dimL n i, s n (i + 1), dimL n (i + 1), s n (i + 2), 0]
 
 /-- The length of the program of level `i + 1`. -/

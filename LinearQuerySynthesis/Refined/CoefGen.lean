@@ -7,7 +7,7 @@ import LinearQuerySynthesis.GateCost
 import LinearQuerySynthesis.Exec.ChildCost
 
 /-!
-# The classical generator of the coefficient records (Appendix H.4)
+# The classical generator of the coefficient records (Appendix H.2)
 
 The change to the classical generator, as counted programs in the cost model of the evaluator
 (`Cnt`, with `cN`/`cQ` charges for each arithmetic operation on the numbers involved), in the same

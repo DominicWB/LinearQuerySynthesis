@@ -150,7 +150,7 @@ theorem bdG_fit : BdG_fit := by
     _ * ((2 ^ n) ^ 2 * (2 ^ n + p) * (n + p + 1) ^ 2 * vA2 n p ^ 2)
   exact fit_terms hJ i1 i2 i3 hNM
 
-/--  **`BdG` within the A.1 budget** `(p+1)^8 N³ (n+1)^4` (`BdA1 8`). -/
+/--  **`BdG` within the `A1` budget** `(p+1)^8 N³ (n+1)^4` (`BdA1 8`). -/
 theorem bdG_le_A1 : ∃ k C : ℕ, ∀ n p : ℕ, BdG n p ≤ C * ((p + 1) ^ k * ((2 ^ n) ^ 3 * (n + 1) ^ 4)) := by
   obtain ⟨C16, h16⟩ := poly_le_exp 16
   obtain ⟨C8, h8⟩ := poly_le_exp 8

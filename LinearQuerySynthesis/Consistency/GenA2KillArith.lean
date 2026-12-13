@@ -2,7 +2,7 @@ import LinearQuerySynthesis.Consistency.GenA2KillG5
 import LinearQuerySynthesis.Elem.WordPerm
 import LinearQuerySynthesis.Gen.CompileCost
 
-/-! # Theorem A.2, generation: compiled arithmetic on numbered wires (standalone check) -/
+/-! # Theorem A.1, generation: compiled arithmetic on numbered wires (standalone check) -/
 
 /-!
 Most gates of a stage and of the terminal are compiled arithmetic: the phase oracles `phaseC` and

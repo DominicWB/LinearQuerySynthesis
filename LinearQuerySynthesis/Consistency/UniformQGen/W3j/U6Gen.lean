@@ -145,7 +145,7 @@ theorem eoE_succ (i : ℕ) (hi : i + 1 ≤ Prm.J n) :
         (EOps.adj (ampE n p i (unOutE n p i (c5E n p i) (c2E n p i) (c6E n p i))) ++
           permE n p i)) := rfl
 
-/-- The circuit of Theorem A.2 before the compilation of its lookups. -/
+/-- The circuit of Theorem A.1 before the compilation of its lookups. -/
 noncomputable def topE : List (EOp (TgE n) (KE n p) (WL n p (Prm.J n))) :=
   EOps.ofCirc (PcE n p) ++ (eoE n p (Prm.J n) le_rfl ++ EOps.ofCirc (ECirc.adj (PcE n p)))
 
@@ -272,7 +272,7 @@ def eoC (n p : ℕ) (nm : Nums) (es : List ℕ) (cf : (ℤ × ℤ) × List (ℤ 
     pure (l, rq)
 
 /--
- **Component-tariff assembly of Theorem A.2's circuit** (for the component generators `G`; calls `G.cfC n p` and `G.abC n p` separately and supplies `rCh n p`, `Prm.L n p` directly, whereas `U5I.coeffTablesC` in `U5Inst.lean` binds `schedParamsC` once and `LinearQuerySynthesis.Refined.RS.GenA2.genA2_machine_final` (`UniformQGen/D3/D3Final.lean:71`) proves the indexed-machine cost): the
+ **Component-tariff assembly of Theorem A.1's circuit** (for the component generators `G`; calls `G.cfC n p` and `G.abC n p` separately and supplies `rCh n p`, `Prm.L n p` directly, whereas `U5I.coeffTablesC` in `U5Inst.lean` binds `schedParamsC` once and `LinearQuerySynthesis.Refined.RS.GenA2.genA2_machine_final` (`UniformQGen/D3/D3Final.lean:71`) proves the indexed-machine cost): the
 numbers, the exponents of the grid (`Gen.PrmC.euLC`), the coefficients of the terminal, the levels, the coefficients and the
 preparation of the reference (`prefC`, reference wires at `rOff n p J + num a`) and its
 adjoint around the top level, the compilation of the lookups, the three-call circuit.

@@ -453,7 +453,7 @@ theorem ranges_of_cond (C : Cond d k f gr gi br bi a A β) (hW : 3 ≤ W)
     exact field_bound hg (fun n hn => tLXx (i + 1 + n) i c (by simp at hn; omega) hi hc)
       (Nat.sub_le_of_le_add (by omega)) (mul_nonneg hℓ hξ) K3 hWK
 
-/-- **The rounded Cholesky solve of Appendix H.5 as a Boolean circuit.** Let `G` and the `k`
+/-- **The rounded Cholesky solve of Appendix H.3 as a Boolean circuit.** Let `G` and the `k`
 right-hand sides `B` be given by integer numerators at scale `4^f`, with `G` Hermitian,
 `a‖v‖² ≤ v†Gv`, diagonal at most `A`, `|B_ic| ≤ β`, and `d·η ≤ a/2` for `η = h(2√A + h)`,
 `h = 2·2^{-f}` (`Cond`). If `W ≥ 3` and `4^f Kb < 2^{W-1}`, then:

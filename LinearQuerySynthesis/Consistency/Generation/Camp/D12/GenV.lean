@@ -7,7 +7,7 @@ set_option autoImplicit false
 /-!
 # The generic composition at a small index width (`GenOfB`, additive two-width form)
 
-* an **index width parameter `Zw n p`** in place of `Tb` (A.1: `Tb`; A.2: `vA2`), with the hypothesis that the
+* an **index width parameter `Zw n p`** in place of `Tb` (`A1`: `Tb`; `A2`: `vA2`), with the hypothesis that the
  generic circuit, its size term, `n` and `p` are below `2^(c · Zw)`;
 * the compiler `F1bV` (two widths) in place of `F1bStmtT'`, and the per-step cost `stepsCostV`: the counted
  cost of `stepV` (template evaluation, let-compile; no gate compile) plus `F1bV`'s traffic at `Zs = Zw`, the
@@ -15,7 +15,7 @@ set_option autoImplicit false
 * the two-width bound `xpLtV` of every step's template at `(c · Zw, c · Tb)`.
 
 Generators, level loading, numbers and sources are the shared budget forms (`EnvGenZAB Bd`, `EnvGenLvB BdL`
-with `J · BdL ≤ C · Bd`, `NumsInB Bd`, `SrcInGB Bd`), unchanged: the A.2 forms are their instances at
+with `J · BdL ≤ C · Bd`, `NumsInB Bd`, `SrcInGB Bd`), unchanged: the `A2` forms are their instances at
 `Bd = SA2 · vA2²`, no new statements.
 
 `genA2_of_genStmtV` (proved) reduces the target `GenTimeA2 Aw G` to `GenStmtV (SA2 · vA2²) vA2` for any family
@@ -108,7 +108,7 @@ def GenOfV : Prop :=
     GenStmtV Bd Zw S₁ S₂ S₃ S₄
 
 
-/-- **The budget of Theorem A.2's generation**: `SA2 · vA2²`. -/
+/-- **The budget of Theorem A.1's generation**: `SA2 · vA2²`. -/
 def BdA2 (n p : ℕ) : ℕ := SA2 n p * vA2 n p ^ 2
 
 /-- `cB (c · v) ≤ 36 (c + 1)² v²` for `v ≥ 1`. -/
@@ -118,8 +118,8 @@ theorem cB_mul_le (c v : ℕ) (hv : 1 ≤ v) : cB (c * v) ≤ 36 * (c + 1) ^ 2 *
   calc 4 * (2 * (c * v) + 1) ^ 2 ≤ 4 * (3 * (c + 1) * v) ^ 2 := by gcongr
     _ = 36 * (c + 1) ^ 2 * v ^ 2 := by ring
 
-/-- **The A.2 reduction** (proved): the generic generation at index width `vA2` and budget `SA2 · vA2²`, for a
-family `G` equal to the generic circuit with `|GwG| + HwG ≤ C · SA2`, is Theorem A.2's generation time
+/-- **The `A2` reduction** (proved): the generic generation at index width `vA2` and budget `SA2 · vA2²`, for a
+family `G` equal to the generic circuit with `|GwG| + HwG ≤ C · SA2`, is Theorem A.1's generation time
 `GenTimeA2 Aw G`. `W1m.GwB` instantiates `G` with `WireB.oracleCircB … (termSlotA …) (colSlotA …)`. -/
 theorem genA2_of_genStmtV (S₁ S₂ S₃ S₄ : TStage)
     (G : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → List Gt)

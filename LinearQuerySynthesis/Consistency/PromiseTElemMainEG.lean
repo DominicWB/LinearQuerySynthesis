@@ -50,7 +50,7 @@ section Main
 
 variable (n p : ℕ)
 
-/-- `Elem.thm11_elementary_bit_block` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_bit_block_w`. -/
+/-- `Elem.thm11_elementary_bit_block` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_bit_block_w`. -/
 theorem thm11_elementary_bit_block_tau {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}
     (hwL : ∀ β, (wd β).length ≤ Lw) :
     ∃ (Wr : Type) (_ : Fintype Wr) (_ : DecidableEq Wr)
@@ -133,7 +133,7 @@ theorem thm11_elementary_bit_block_of_w {wd : ℝ → List OG} {η : ℝ} (hwd :
           (1 / 2 : ℝ) ^ (p + 1) / 8 + εE n p η := by
   exact (by obtain ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20⟩ := (thm11_elementary_bit_block_w (n := n) (p := p) (wd := wd) (η := η) (hwd := hwd) (Lw := Lw) (hwL := hwL)); exact ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, (fun U => (fun Uin x21 => (x20 U) Uin (Prm.tolW_of_entry n p _ Uin x21)))⟩)
 
-/-- `Elem.thm11_elementary_bit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_bit_w`. -/
+/-- `Elem.thm11_elementary_bit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_bit_w`. -/
 theorem thm11_elementary_bit_tau {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}
     (hwL : ∀ β, (wd β).length ≤ Lw) :
     ∃ (Wr : Type) (_ : Fintype Wr) (_ : DecidableEq Wr)
@@ -213,7 +213,7 @@ theorem thm11_elementary_bit_of_w {wd : ℝ → List OG} {η : ℝ} (hwd : Words
           (4 * ((1 / 2 : ℝ) ^ (p + 1) / 8 + εE n p η)) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19⟩ := (thm11_elementary_bit_w (n := n) (p := p) (wd := wd) (η := η) (hwd := hwd) (Lw := Lw) (hwL := hwL)); exact ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, (fun U => (fun Uin x20 => (x19 U) Uin (Prm.tolW_of_entry n p _ Uin x20)))⟩)
 
-/-- `Elem.thm11_elementary_bit_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_bit_rz_w`. -/
+/-- `Elem.thm11_elementary_bit_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_bit_rz_w`. -/
 theorem thm11_elementary_bit_rz_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 5 * p + 65 : ℕ) : ℝ) ^ k⌉₊) ∧

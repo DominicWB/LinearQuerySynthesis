@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W12b.EnvA2
 set_option autoImplicit false
 
 /-!
-# The A.2 composition with every stage input as a listed field
+# The `A2` composition with every stage input as a listed field
 
 `C2.lean` proves the target `IBC.genA2_time_oracleCircB` from `CoreInV` and four `TStageInV`. This file
 splits those inputs into their fields, so that each open piece is one listed hypothesis (see `TmplV`, `NumsV`, `SideV`, `tStageInV_iff`, `sideV_of_V`, `sideV_of_B`, ...).
@@ -62,7 +62,7 @@ theorem sideV_of_B {Bd : ℕ → ℕ → ℕ} {S : TStage} {T : ℕ} (h : TStage
     (∃ c : ℕ, ∀ n p Uin, AddrP.Adm n p Uin → 1 ≤ S.W n p Uin ∧ S.W n p Uin ≤ c * (n + p + 1)) :=
   ⟨h.ok, h.srcLt, h.uoLt, h.W⟩
 
-/-- **Theorem A.2's generation time `O(S v²)`** (the target's statement) from the fields:
+/-- **Theorem A.1's generation time `O(S v²)`** (the target's statement) from the fields:
 
 * composition theorem `hG : GenOfV`;
 * environment conditions (via `coreInV_A2_of`, `srcQ_A2`): `hfit`, `hD`, `hA`, `hL`, `hN`, `hSQ` at table count `T ≥ 3`;

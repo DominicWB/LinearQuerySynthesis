@@ -30,19 +30,19 @@ theorem genNums3_mono {Bd : ℕ → ℕ → ℕ} {S : W1k.TStage} (h : ∃ C : �
   obtain ⟨C, hC⟩ := h
   exact fun T g hg => EnvGenZAB.monoC C hC (hS T g hg)
 
-/-! ### Theorem A.2 -/
+/-! ### Theorem A.1 -/
 
 theorem genSrcC_A2 : W12jG.GenSrcC D12.BdA2 := genSrcC_mono bdG_le_A2
 theorem genNums3_STA_A2 : W12jG.GenNums3 D12.BdA2 W1m.STA := genNums3_mono bdG_le_A2 genNums3_STA
 theorem genNums3_SCA_A2 : W12jG.GenNums3 D12.BdA2 W1m.SCA := genNums3_mono bdG_le_A2 genNums3_SCA
 theorem genNums3_SQ_A2 : W12jG.GenNums3 D12.BdA2 W1m.SQ := genNums3_mono bdG_le_A2 genNums3_SQ
 
-/--  **The source field of the column stage of Theorem A.2** (`sCA` input), with no hypothesis. -/
+/--  **The source field of the column stage of Theorem A.1** (`sCA` input), with no hypothesis. -/
 theorem srcCA_A2 (T : ℕ) (hT : 6 ≤ T) :
     W1jB.SrcInGB D12.BdA2 (fun n p _ => WireC.srcC n p (RS.rCh n p)) (fun n p _ => WireC.nC n p (RS.rCh n p)) T :=
   W12j.srcC_A2 genSrcC_A2 T hT
 
-/-- **The number fields of the terminal and column stages of Theorem A.2**, with no hypothesis. -/
+/-- **The number fields of the terminal and column stages of Theorem A.1**, with no hypothesis. -/
 theorem numsTA_A2 (T : ℕ) :
     W1jB.NumsInB D12.BdA2 3 (fun n p Uin j => [W1m.STA.W n p Uin, W1m.STA.nIn n p Uin, W1m.STA.uo n p Uin].getD j 0)
       T := W12j.numsTA_of genNums3_STA_A2 T
@@ -51,10 +51,10 @@ theorem numsCA_A2 (T : ℕ) :
     W1jB.NumsInB D12.BdA2 3 (fun n p Uin j => [W1m.SCA.W n p Uin, W1m.SCA.nIn n p Uin, W1m.SCA.uo n p Uin].getD j 0)
       T := W12j.numsCA_of genNums3_SCA_A2 T
 
-/-! ### Theorem A.1 -/
+/-! ### `A1` -/
 
 set_option maxHeartbeats 1000000 in
-/--  **the generator budget fits Theorem A.1** at every `k ≥ 4`. -/
+/--  **the generator budget fits the `A1` bound** at every `k ≥ 4`. -/
 theorem bdG_le_A1 (k : ℕ) (hk : 4 ≤ k) : ∃ C : ℕ, ∀ n p, BdG n p ≤ C * W1k.BdA1 k n p := by
   refine ⟨PK 13 * (6 * PK 2) + 6 * PK 6 * PK 17 + 6 * PK 2 * PK 9, fun n p => ?_⟩
   set N := 2 ^ n with hN

@@ -2,7 +2,7 @@ import LinearQuerySynthesis.Consistency.GenA2U2Att
 import LinearQuerySynthesis.Gen.Basic
 import LinearQuerySynthesis.Consistency.GenA2Core
 
-/-! # Theorem A.2, generation: counted computation of the constants -/
+/-! # Theorem A.1, generation: counted computation of the constants -/
 
 /-!
 Counted versions (`Exec.Cnt`) of the computed constants in the package's cost model (`Exec.halfAngleC`,

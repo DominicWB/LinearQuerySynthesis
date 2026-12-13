@@ -343,7 +343,7 @@ example {m v : ℕ} (hv : v < 2 ^ m) : angW m (binCode m v) = (v : ℝ) / 2 ^ m 
 `angleFloor_arg`, `Complex.arg_of_re_nonneg` and the error budget
 `2π/2^(m+7) + E + 2^{-(m+4)} + 2^{-(m+1)} ≤ 2^{-m}`).
 
-Manuscript clause (Appendix F.1, following `eq:columnflagunitary`): computes the acute angle
+Manuscript clause (Appendix F.1, following Eq. (F.18)): computes the acute angle
 `arcsin(min{|a_re|,|a_im|}/|a_re + i a_im|)` from rescaled dyadic components to precision `2^{-m}`. -/
 --
 example (P m : ℕ) (X Y : ℤ) :
@@ -352,7 +352,7 @@ example (P m : ℕ) (X Y : ℤ) :
   acute_err P m X Y
 
 /-- **The clipped angle is computed to `2^{-m}`** (uses `sqrt_step`, `abs_arcsin_sub_le`,
-`angleFloor_arg`). Manuscript clause (Appendix F.1, following `eq:columnflagunitary`): computes the clipped angle
+`angleFloor_arg`). Manuscript clause (Appendix F.1, following Eq. (F.18)): computes the clipped angle
 `θ := arcsin min{|a_re + i a_im|, 3/4}` to precision `2^{-m}` using the `3/4` amplitude clip. -/
 --
 example (P m : ℕ) (X Y : ℤ) :
@@ -443,7 +443,7 @@ end Endpoints
 set_option synthInstance.maxSize 100000 in
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 800000 in
-/-- Uniform Eq. (`eq:elementarygatebound`) from the two published statements: one constant `c ≥ 0`
+/-- Uniform Eq. (E.34) from the two published statements: one constant `c ≥ 0`
 of `Cited.rzSynthWith_four_of_published'` serves `Elem.thm11_elementary_bit_ms_rz4` at every `n, p`. -/
 example (hD : Cited.DawsonNielsen_Sec3) (hB : Cited.Boykin_Sec3) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ n p : ℕ,

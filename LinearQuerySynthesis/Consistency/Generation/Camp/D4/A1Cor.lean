@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.WireEvaluation
 
 /-!
-# Theorem A.1 Boolean-size and one-bit-cost clauses for the oracle of Theorem A.2
+# Weaker size and one-bit evaluation bounds for `WireM.oracleCircW`
 
 Both clauses follow, for every `n` and `p`, from the existing size bound `WireM.oracleCircW_gates_le`
 (terms `U² N³`, `V¹³ N²`, with `U, V = O(n + p + 1)` at the precision `rCh`) and the evaluation bound
@@ -9,7 +9,7 @@ Both clauses follow, for every `n` and `p`, from the existing size bound `WireM.
 is needed. The stronger forms proved first: `O(N³ (n + p + 1)¹³)` gates and `O(N³ (n + p + 1)¹⁴)`
 indexed bit operations. The time to compile `f` is bounded by `IBC.compileA1_time`.
 
-The only hypothesis is `AddrP.Adm n p U_in`, which is the input promise of Theorem A.1 as used in
+The only hypothesis is `AddrP.Adm n p U_in`, which is the input promise used in
 `thm_main_elementary` (a unitary `U` within `2^{-800(n+p+1)}` entrywise).
 -/
 
@@ -145,14 +145,14 @@ theorem A1_eval_cube :
     _ ≤ ((CA + CG + 4) * m) * (8 * (K * (n + p + 1))) := Nat.mul_le_mul hAG e2
     _ = 8 * (CA + CG + 4) * K * ((2 ^ n) ^ 3 * (n + p + 1) ^ 14) := by rw [← hm]; ring
 
-/-- **Theorem A.1, the Boolean circuit size and the cost of evaluating one bit**
-("The time to compile $f$, its Boolean circuit size and the cost
-of evaluating one bit are each bounded by $N^4\poly(n+p)$ bit operations or gates, as appropriate.")
+/-- **Weaker bounds on Boolean circuit size and the cost of evaluating one bit**
+We derive a common `N⁴ poly(n + p)` bound from the separate cubic bounds
+on Boolean circuit size and indexed evaluation time
 for the function `f = OW.oracleBitWire n p (rCh n p) U_in` queried by the circuit of
 `RS.thm_main_elementary`: its Boolean circuit `WireM.oracleCircW` computes `f` at every address and has
 at most `C N⁴ (n + p + 1)^k` gates, and the indexed evaluator `wireEval` returns `f(a)` at a cost of at
 most `C N⁴ (n + p + 1)^k` bit operations (with `k = 14`; the proof gives `N³`). Hypothesis: the input
-promise `AddrP.Adm` of Theorem A.1. Compilation time is bounded by `IBC.compileA1_time`. -/
+promise `AddrP.Adm` of `thm_main_elementary`. Compilation time is bounded by `IBC.compileA1_time`. -/
 theorem thm_main_size_bitcost :
     ∃ C k : ℕ, ∀ (n p : ℕ) (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p))),
       AddrP.Adm n p Uin →

@@ -4,7 +4,7 @@ import LinearQuerySynthesis.GatePrep
 # Lemma D.1: the conclusion for arbitrary interval lengths and phases
 
 * `lemma_4_1`, `lemma_4_1_eta`, `lemma_4_1_ctrl`, `lemma_4_1_bool`, `card_lemma41_reg`: Lemma D.1
-  (`lem:interval`; Lemma 4.1 in the numbering of the Lean names) for arbitrary interval lengths
+  (`lem:interval`) for arbitrary interval lengths
   summing to `2^q` and arbitrary phases, `B = 2^{e+4}`, `b_flag = e+6`: the two-query circuit maps the
   clean register to within `2^{-e}/2 ≤ η/2` of the target state.
 -/
@@ -50,10 +50,10 @@ section Lemma41
 variable {T : Type*} {Tg : Type*} [Fintype Tg] [DecidableEq Tg] {K₁ K₂ : ℕ}
 variable {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (en : X ≃ Fin n)
 
-/-- **Lemma 4.1 (Lemma D.1 of the manuscript), angle-rounding part, general intervals and phases.**
+/-- **Lemma D.1, angle-rounding part, general intervals and phases.**
 `Q = 2^q`, lengths `d_x` summing to `Q`, phases `φ_x`, `B = 2^{e+4}`, `b_flag = e+6`. The record
 `r x` of a label stores the left endpoint (`lF`), the phase integer (`kF`, within `2π/B` of
-`e^{iφ_x}`, Eq. (intervalphaseprecision)), the width `h_x = ⌈log d_x⌉` (`hF`), the length (`dF`) and
+`e^{iφ_x}`, Eq. (D.30)), the width `h_x = ⌈log d_x⌉` (`hF`), the length (`dF`) and
 a flag residue (`mF`) whose angle is within `(π + 1/8) 2^{-b_flag}` of `θ_{d_x}`; `G` gives the two
 lookups. Then the two-query circuit `prepCircG` with `q` Hadamards and the interval unitaries
 `gateU` read from the record maps the clean register to within `2^{-e}/2` of
@@ -137,7 +137,7 @@ theorem lemma_4_1 (q e : ℕ)
           ket (gClean (K₁ := K₁) (K₂ := K₂) (Q := 2 ^ q) (lg x)))
     (∑ x, (Complex.exp (φ x * Complex.I) *
         ((Real.sqrt ((d x : ℝ) / ((2 ^ q : ℕ) : ℝ)) : ℝ) : ℂ)) • ket (gClean (lg x)))
-  -- Eq. (intervalanglerounding): 2π/B + (3/2)(π + 1/8) 2^{-b_flag} < 2^{-e}/2
+  -- Eq. (D.36): 2π/B + (3/2)(π + 1/8) 2^{-b_flag} < 2^{-e}/2
   have h4 : 2 * Real.pi / 2 ^ (e + 4) + 3 / 2 * ((Real.pi + 1 / 8) / 2 ^ (e + 6)) ≤
       (1 / 2 : ℝ) ^ e / 2 := by
     have hpi2 := Real.pi_lt_d2
@@ -157,7 +157,7 @@ theorem lemma_4_1 (q e : ℕ)
           ket (gClean (K₁ := K₁) (K₂ := K₂) (Q := 2 ^ q) (lg x)) = _ := rfl
   linarith [h1]
 
-/-- **Lemma 4.1 in the manuscript's parameters**: requested error `η` with `2^{-e} ≤ η`
+/-- **Lemma D.1 in the manuscript's parameters**: requested error `η` with `2^{-e} ≤ η`
 (`e = ⌈log₂(1/η)⌉`), the stored residue `flagRes (e+6) d_x`; error at most `η/2 ≤ η`. -/
 theorem lemma_4_1_eta (q e : ℕ) {η : ℝ} (hη : (1 / 2 : ℝ) ^ e ≤ η)
     {hF dF mF lF : (Fin K₂ → ZMod 2) → ℕ} {kF : (Fin K₂ → ZMod 2) → ℤ}
@@ -192,7 +192,7 @@ noncomputable def lemma41Circ (q e : ℕ) (hF dF mF lF : (Fin K₂ → ZMod 2) �
   prepCircG (2 ^ (e + 4)) (hadAt q q ⊗ₖ (1 : Matrix Bool Bool ℂ))
     (fun w => gateU q (hF w) (dF w) (2 * Real.pi * (mF w : ℝ) / 2 ^ (e + 6))) lF kF code t₁ t₂
 
-/-- **Lemma 4.1 with two queries to a single Boolean oracle**: the compiled circuit
+/-- **Lemma D.1 with two queries to a single Boolean oracle**: the compiled circuit
 (`compile`, one Boolean query per lookup) with the tagged oracle `tagOracle G` of the two lookups
 maps the clean register (word buffer, tag and response included) to within `2^{-e}/2` of
 `∑_x e^{iφ_x} √(d_x/Q) |x⟩|0⟩_work`. -/
@@ -266,7 +266,7 @@ theorem ketC_sub' {Γ κ : Type*} [Fintype Γ] [DecidableEq Γ] [Fintype κ] (γ
   ext p u; simp only [ketC, Matrix.of_apply, Matrix.sub_apply]; split_ifs <;> simp
 
 /--
- **Lemma 4.1 uniformly in a preserved control `c`**: the lengths, phases and records
+ **Lemma D.1 uniformly in a preserved control `c`**: the lengths, phases and records
 may depend on `c`; ONE circuit (`lemma41Circ` lifted to the register with the control, which no
 gate changes) and ONE word assignment `G` (the lookups read `c` in place) serve all `c`, and on
 every superposition `∑_c a_c |c⟩|clean⟩`, `∑ |a_c|² ≤ 1`, the error is at most `2^{-e}/2`: the

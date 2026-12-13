@@ -458,7 +458,7 @@ end Prm
 
 section Main
 
-/-- **Theorem A.1 with the executable oracle bit.** For every `n` and `p` there is one oracle
+/-- **Equal-register synthesis with the executable oracle bit.** For every `n` and `p` there is one oracle
 circuit `C` on `Prm.width n p`-bit binary addresses (fixed gates, at most `4680 n + 106` Boolean
 queries, `width + 1 ≤ 464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`), a splitting of its register into
 the data register `Fin (2^n)` and the workspace, and a clean workspace state `w₀`, such that for

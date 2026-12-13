@@ -3,27 +3,27 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D4.A1Cor
 import LinearQuerySynthesis.Consistency.Generation.Camp.D4.ExactSize
 
 /-!
-# Arbitrary-accuracy classical bounds of Theorem A.2 and Table 1
+# Arbitrary-accuracy classical bounds of Theorem A.1 and Table 1
 
 Defines the indexed evaluator `evalA2`, the arbitrary-accuracy classical proposition `ClassicalA2`
-(Eq. (A.9) and evaluation cost `O(S v)`), and the row-replaced circuit `WireS.oracleCircS` (the
+(Eq. (A.8) and evaluation cost `O(S v)`), and the row-replaced circuit `WireS.oracleCircS` (the
 published arbitrary-accuracy endpoint `Refined.RS.GenA2.refined_wire_gen_D` uses the assembled
 circuit with amplitude-coefficient slots and the Boolean-block row decoder `WireD.oracleCircD`).
 
-* Eq. (A.9): "A deterministic classical compiler constructs a single
-  bounded-fan-in Boolean evaluator of size $S=\mathcal{O}\!\left(N^2[N+\log(1/\eps)]\log^2(N/\eps)\right)$."
-* Theorem A.2, after Eq. (A.9): "In the indexed bit-cost model, evaluating its explicit gate list at one input takes
-  $\mathcal{O}(Sv)$ bit operations and generating the list takes $\mathcal{O}(Sv^2)$, where
-  $v=\Theta\bigl(\log(N\log(1/\eps))\bigr)$."
-* Eq. (A.8): $p=\lceil\log(1/\eps)\rceil$, $b=n+p+1$, $v=1+n+\lceil\log(b+2)\rceil$, with $n\ge1$ as assumed in Theorem A.2.
-* Theorem A.1: "The time to compile $f$, its Boolean circuit size and the cost of evaluating
-  one bit are each bounded by $N^4\poly(n+p)$ bit operations or gates, as appropriate."
+* The compiler in Theorem A.1 produces a single bounded-fan-in Boolean evaluator.
+  Equation (A.8) bounds its size by `S = O(N² [N + log(1/ε)] log²(N/ε))`.
+* In the indexed bit-cost model, evaluating the explicit gate list at one input
+  takes `O(S v)` bit operations and generating the list takes `O(S v²)`.
+* Equation (A.7) defines `p = ⌈log₂(1/ε)⌉`, `b = n + p + 1` and
+  `v = 1 + n + ⌈log₂(b + 2)⌉`, where `n ≥ 1`.
+* The auxiliary specification `GenTimeA1` in `Generation/Camp/D1/Statements.lean`
+  allows the coarser compilation bound `N⁴ poly(n+p)`.
 
 Specifications in this module:
 
 The specifications below are stated for an evaluator family existentially (a circuit for the queried
 oracle bit `OW.oracleBitWire`, its size, and its indexed evaluation cost); this module defines the
-row-replaced circuit `WireS.oracleCircS`, while the published arbitrary-accuracy Theorem A.2 endpoint
+row-replaced circuit `WireS.oracleCircS`, while the published arbitrary-accuracy Theorem A.1 endpoint
 `Refined.RS.GenA2.refined_wire_gen_D` instantiates the full Boolean-block/amplitude-coefficient circuit
 `WireD.oracleCircD`.
 -/
@@ -53,11 +53,11 @@ theorem wireEval_eq_evalA2 (n p r : ℕ) (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n
     (a : Fin (OW.width n p r) → ZMod 2) :
     wireEval n p r Uin a = evalA2 (WireM.oracleCircW n p r Uin) a := rfl
 
-/-- **The classical clauses of Theorem A.2 for a family `G` of Boolean circuits** on the address of
+/-- **The classical clauses of Theorem A.1 for a family `G` of Boolean circuits** on the address of
 the queried oracle (`OW.width n p (rCh n p)` bits): for some constant `C`, for every `n ≥ 1`, `p` and
 admissible input `U_in`, the circuit computes the queried oracle bit `OW.oracleBitWire` at every
-address, has at most `C S` gates (Eq. (A.9), `S = IBC.SA2 n p`), and its indexed evaluation at one
-address returns that bit at a cost of at most `C S v` (Theorem A.2, with `v = IBC.vA2 n p`). The circuit's gates
+address, has at most `C S` gates (Eq. (A.8), `S = IBC.SA2 n p`), and its indexed evaluation at one
+address returns that bit at a cost of at most `C S v` (Theorem A.1, with `v = IBC.vA2 n p`). The circuit's gates
 are `NOT`, `AND`, `XOR` and constants (`Gt`): bounded fan-in. -/
 def ClassicalA2 (G : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) →
     BCirc (OW.width n p (RS.rCh n p))) : Prop :=

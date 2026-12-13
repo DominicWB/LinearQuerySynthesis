@@ -66,7 +66,7 @@ section Compiled
 
 variable (n p r : ℕ)
 
-/-- `Refined.RS.refined_wire_compiled` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_compiled_w`. -/
+/-- `Refined.RS.refined_wire_compiled` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_compiled_w`. -/
 theorem refined_wire_compiled_tau :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -131,7 +131,7 @@ theorem refined_wire_compiled_of_w :
               Prm.J n * (24 * (2 * (estar (Prm.L n p) * (8 * (1 / 2 ^ r)))))) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16⟩ := (refined_wire_compiled_w (n := n) (p := p) (r := r)); exact ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, (fun U Uin x17 => x16 U Uin (Prm.tolW_of_entry n p _ Uin x17))⟩)
 
-/-- `Refined.RS.refined_wire_compiled_ref` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_compiled_ref_w`. -/
+/-- `Refined.RS.refined_wire_compiled_ref` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_compiled_ref_w`. -/
 theorem refined_wire_compiled_ref_tau :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))

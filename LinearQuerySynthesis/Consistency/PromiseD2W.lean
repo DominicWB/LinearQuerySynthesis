@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.ElementaryMainR
 import LinearQuerySynthesis.Consistency.PromiseA2AddressWires
 
-/-! # Input promise: Theorem A.1 in elementary gates (`thm_main_elementary`) at the manuscript's promise -/
+/-! # Input promise: `thm_main_elementary` under the manuscript's accuracy assumption -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
@@ -19,8 +19,8 @@ namespace RS
 open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA
 
 /--
-PROVED. **Theorem A.1 in
-elementary gates with its qubit and oracle-input bound** (Appendix A.2): one circuit `os` per `n, p`, independent of the target, with
+PROVED. **The refined circuit in
+elementary gates with its qubit and oracle-input bound**: one circuit `os` per `n, p`, independent of the target, with
 `O(n + 1)` queries (exactly `3×` as many for the clean and joint variants), `O((n + p + 1)³) = poly(n + p)`
 elementary gates, at most `2^45 QA1 n p` wires including the oracle input, response and all work
 wires (`2^47 QA1` for the three-call variant with its scratch wires), an oracle input of
@@ -146,7 +146,7 @@ theorem thm_main_elementary_w (n p : ℕ) :
   obtain ⟨h1, h2, -, h4, h5, h6⟩ := hU U Uin hUin
   exact ⟨h1, h2, h4, h5, h6⟩
 
-/-- `Refined.RS.thm_main_elementary` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm_main_elementary_w`. -/
+/-- `Refined.RS.thm_main_elementary` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm_main_elementary_w`. -/
 theorem thm_main_elementary_tau (n p : ℕ) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p (rCh n p)) A)))

@@ -53,7 +53,7 @@ section Final
 variable (n p : ℕ)
 
 /--
- **Theorem A.1 in elementary gates, with polynomial counts.** For every `n`, `p` and rotation
+ **Equal-register synthesis in elementary gates, with polynomial counts.** For every `n`, `p` and rotation
 words within `η` of length at most `Lw`, one elementary circuit with `26 J + 106 ≤ 4680 n + 106`
 Boolean queries, at most `10⁶ Z⁶` wires and `2·10¹⁰ Z⁶ (Lw + 1)` gates `H`, `T`, `T†`, `CNOT`,
 `Z = 1300 (n + p + 1)`, whose block on the clean data codes is within `2^{-(p+1)}/8 + εE n p η` of
@@ -80,7 +80,7 @@ theorem thm11_elementary_poly_w {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK
 end Final
 
 /--
- **Theorem A.1 in elementary gates, with the rotation synthesis** (`RzSynth`, the cited result):
+ **Equal-register synthesis in elementary gates, with the rotation synthesis** (`RzSynth`, the cited result):
 there are constants `c ≥ 0` and `e` such that for every `n` and `p` there are rotation words of
 length at most `ℓ = ⌈c (4n + 5p + 65)^e⌉` and one elementary circuit whose exported bound is at most
 `4680 n + 106` Boolean queries (attained by the constructed witness at `26 J + 106`), at most `10⁶ Z⁶` wires and at most `2·10¹⁰ Z⁶ (ℓ + 1)` gates `H`, `T`, `T†`,

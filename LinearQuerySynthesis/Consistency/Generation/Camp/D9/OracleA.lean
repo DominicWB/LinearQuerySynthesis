@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.CoefA
 The words of the new oracle are `CoefA.cwA ρ z` for the evaluator's record `ρ` of a label and that
 label's amplitude `z`: the evaluator keeps its records (`Bin.qTreeB`, unchanged, residues included
 as a proof-only index), and a companion tree `qAmpB`, built by the same recursion, keeps the
-amplitudes whose phases the manuscript encodes (Appendices H.4 and H.5):
+amplitudes whose phases the manuscript encodes (Appendices H.2 and H.3):
 the terminal entries `Uq i j` (`Exec.termRecsQ`: residue `angleIdx (Uq i j)`) and the conjugated
 column entries `star g̃` (`Exec.colPhQ`: residue `angleIdx (star g̃)`); `0` (unit phase `1`) on the
 kept-mass, failure and row records (residue `0`).
@@ -108,7 +108,7 @@ namespace PrmB
 
 variable (n p : ℕ)
 
-/-- The amplitude companion at the parameters of Theorem A.2. -/
+/-- The amplitude companion at the parameters of Theorem A.1. -/
 abbrev ATree : Type := AmpTree (Prm.L n p) (fieldDeg n) (Prm.d₀ n) (Prm.s n) (Prm.J n)
 
 /-- The companion of `PrmB.qEval`. -/
@@ -243,7 +243,7 @@ end Word
 
 variable (n p r : ℕ)
 
-/-- The amplitude-coefficient words at the parameters of Theorem A.2. -/
+/-- The amplitude-coefficient words at the parameters of Theorem A.1. -/
 abbrev cwP : RecT (Prm.Q n p) (Prm.B n p) → QC → Fin (OW.KWW n p r) → ZMod 2 :=
   CoefA.cwA (Prm.qQ n p) (Prm.Kh n p) r (Prm.D n p + 3)
 
@@ -256,7 +256,7 @@ noncomputable def wordAtA (o : PrmB.Tree n p) (am : PrmB.ATree n p)
 
 /--
  **The Boolean oracle of (amplitude-coefficient words)**: `OW.oracleBitWire` with the words
-`CoefA.cwA` of the evaluator's records and the companion's amplitudes (the manuscript's H.4 words:
+`CoefA.cwA` of the evaluator's records and the companion's amplitudes (the manuscript's H.2 words:
 no residue, phase coefficients from the amplitude). Same address layout and widths.
 -/
 noncomputable def oracleBitWireA (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)))

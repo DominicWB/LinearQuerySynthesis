@@ -13,8 +13,8 @@ The executable reduction step and the evaluator use the row choice only through 
 rational matrix with that guarantee, proved once for each selector.
 
 * `RowSelector.greedy`: the greedy selector `execPerm` of the verified equal-register
-  construction (Theorem A.1).
-* `RowSelector.onePass`: the one-pass selector `onePassPerm` of Lemma H.1.
+  construction with equal-length registers.
+* `RowSelector.onePass`: the one-pass selector `onePassPerm` of Lemma B.1.
 * `reduceStep_of_blkD`: the executable reduction step for any row permutation whose exact block
   contracts. **`reduceStep_spec_sel`**: the reduction step for any selector. The greedy statement
   `reduceStep_spec` (Exec/FeedbackStep.lean) is unchanged.
@@ -45,7 +45,7 @@ def RowSelector.greedy : RowSelector where
   perm V' dflt := execPerm V' dflt
   spec V' dflt hd hs _ hU _ hUe he1 := execPerm_spec V' dflt hd hs hU hUe he1
 
-/-- The one-pass selector of Lemma H.1 (`onePassPerm`). -/
+/-- The one-pass selector of Lemma B.1 (`onePassPerm`). -/
 def RowSelector.onePass : RowSelector where
   perm V' _ := onePassPerm V'
   spec V' _ hd hs _ hU _ hUe he1 := (onePassPerm_spec V' hd hs hU hUe he1).le

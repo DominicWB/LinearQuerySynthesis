@@ -9,7 +9,7 @@ Formalises the Boolean gate count for one binary multiplicity decoding in Append
 > "Using a polynomial basis and schoolbook reduction, a field product costs $\mathcal{O}(m^2)$ Boolean
 > gates and a field inverse costs $\mathcal{O}(m^3)$ by square-and-multiply. […] For the single decoder
 > the cost is $\mathcal{O}(N^2 L m^2+L m^3)$, within the second term of
-> Eq.~\eqref{eq:stream-booleansize}."
+> Eq. (H.16)."
 
 * `YC`: the builder monad `Bld` and the gadgets (parities, field product `fmulL` by schoolbook
  reduction, squaring `fsqL`, low-bit integer arithmetic on the package's `addW`); the instructions
@@ -18,10 +18,10 @@ Formalises the Boolean gate count for one binary multiplicity decoding in Append
  `oPR`, `oIv`, …, `nLev`), every word a Boolean block.
 * `WireRD`: the row stage `progRD` (`progRB` with `LevD` for `LevB`), at the same word length.
 * `WireD`: the generic four-slot assembly `oracleCircG` (`oracleCircB` is an instance, `rfl`),
- `oracleCircD` with the new row slot, its value (`= oracleCircB`'s), its tables, Eq. (H.33) term by term.
+ `oracleCircD` with the new row slot, its value (`= oracleCircB`'s), its tables, Eq. (H.16) term by term.
 
 Defines the Boolean-block compiler `YC` and bit-level decoder `DecC.DPar.LevD`; the row stage,
-four-slot assembly `oracleCircD`, Eq. (H.33), and classical clauses are defined in `CampD11.StatementsW`
+four-slot assembly `oracleCircD`, Eq. (H.16), and classical clauses are defined in `CampD11.StatementsW`
 and proved by the Boolean-block decoder, row-stage, and indexed-writer modules.
 -/
 

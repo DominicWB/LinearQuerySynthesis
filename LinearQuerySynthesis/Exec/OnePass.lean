@@ -6,9 +6,9 @@ import LinearQuerySynthesis.Exec.RowPerm
 import LinearQuerySynthesis.Exec.Spectral
 
 /-!
-# One-pass row selection (Lemma H.1, `lem:stream-rows`)
+# One-pass row selection (Lemma B.1, `lem:stream-rows`)
 
-The deterministic row choice of Appendix H. One scan of the rows, in the order `allRows k s`,
+The deterministic row choice of Appendix B. One scan of the rows, in the order `allRows k s`,
 maintains an `s × s` stored inverse `R ≈ B_j⁻¹` of
 `B_j = b₀ I + α Σ_{i ≤ j} x_i x_i† - Σ_{i ≤ j, accepted} x_i x_i†` (`b₀ = α = 1/16`), and accepts
 the row `x†` when `w = l + ν‖y‖² ≤ 1/2`, where `y = R x`, `l = x† y` and `ν = 1/256`.
@@ -41,7 +41,7 @@ the row `x†` when `w = l + ν‖y‖² ≤ 1/2`, where `y = R x`, `l = x† y`
   `‖D(P_π⁻¹ U)‖ < 1/2` for `π = onePassPerm V'`.
 
 The potential is a proof device only; the scan never computes it. The Boolean gate count
-`O(d s² (1 + log d)²)` of Lemma H.1 is not formalised in this file; `opScan_words` bounds the
+`O(d s² (1 + log d)²)` of Lemma B.1 is not formalised in this file; `opScan_words` bounds the
 words it acts on.
 -/
 
@@ -1020,7 +1020,7 @@ open OnePass
 
 section Selector
 
-/-! ### The one-pass row choice of a supplied matrix (Lemma H.1) -/
+/-! ### The one-pass row choice of a supplied matrix (Lemma B.1) -/
 
 variable {k s : ℕ}
 
@@ -1047,7 +1047,7 @@ def onePassPerm (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) : Equiv.Per
 theorem norm_ratC (q : ℚ) : ‖((q : ℚ) : ℂ)‖ = |(q : ℝ)| := by
   rw [← Complex.ofReal_ratCast, Complex.norm_real, Real.norm_eq_abs]
 
-/-- Lemma H.1 with the closeness hypothesis on the last `s` columns only. -/
+/-- Lemma B.1 with the closeness hypothesis on the last `s` columns only. -/
 theorem onePassRows_spec_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     (h64 : 64 * s ≤ k + s) {Y : Matrix (Fin k ⊕ Fin s) (Fin s) ℂ} (hY : ‖Y‖ ≤ 1)
     {e : ℝ} (hYe : ‖(cm V').submatrix id Sum.inr - Y‖ ≤ e) (he1 : e ≤ 1 / 16) :
@@ -1158,7 +1158,7 @@ theorem onePassRows_spec_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) Q
         rw [norm_smul, norm_ratC]; norm_num
     _ < 1 / 2 := by nlinarith
 
-/-- **Lemma H.1 (`lem:stream-rows`), executable form.** For `d = k + s`, `1 ≤ s`, `64 s ≤ d`, a
+/-- **Lemma B.1 (`lem:stream-rows`), executable form.** For `d = k + s`, `1 ≤ s`, `64 s ≤ d`, a
 contraction `U` and a supplied `V'` with `‖V' - U‖ ≤ e ≤ 1/16`, the one-pass choice is a
 duplicate-free list of `s` rows on which the exact columns `U_{:,S}` have norm below `1/2`. -/
 theorem onePassRows_spec (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)

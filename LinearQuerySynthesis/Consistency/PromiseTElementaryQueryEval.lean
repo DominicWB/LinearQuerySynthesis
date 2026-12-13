@@ -27,7 +27,7 @@ namespace Gen
 
 open Exec SLC SLC.WExp Elem Refined RandomSubcubic
 
-/-- `Gen.qOracleC_length` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qOracleC_length_w`. -/
+/-- `Gen.qOracleC_length` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qOracleC_length_w`. -/
 theorem qOracleC_length_tau (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {nIn : ℕ} (Wd : ℕ)
     (eIn : Fin nIn ≃ Aq n ⊕ Wr) (cf : Aq n ⊕ Wr → ℕ) (hWd : 2 ≤ Wd)
     (hcf : ∀ v, (cf v : ℤ) < 2 ^ (Wd - 1))
@@ -62,7 +62,7 @@ theorem qOracleC_length_of_w (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq 
       convG nIn Wd + 1 + Prm.widthX n p * Prm.wJ4 n p + 2 ^ 35 * (2 ^ n) ^ 4 * Prm.Tb n p ^ 13 := by
   exact qOracleC_length_w (n := n) (p := p) (Wr := Wr) (nIn := nIn) (Wd := Wd) (eIn := eIn) (cf := cf) (hWd := hWd) (hcf := hcf) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU)
 
-/-- `Gen.qOracleC_length_closed` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qOracleC_length_closed_w`. -/
+/-- `Gen.qOracleC_length_closed` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qOracleC_length_closed_w`. -/
 theorem qOracleC_length_closed_tau (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {nIn : ℕ}
     (Wd : ℕ) (eIn : Fin nIn ≃ Aq n ⊕ Wr) (cf : Aq n ⊕ Wr → ℕ) (hWd : 2 ≤ Wd)
     (hcf : ∀ v, (cf v : ℤ) < 2 ^ (Wd - 1))
@@ -100,7 +100,7 @@ theorem qOracleC_length_closed_of_w (n p : ℕ) {Wr : Type*} [Fintype Wr] [Decid
       2 ^ 36 * (2 ^ n) ^ 4 * Prm.Tb n p ^ 16 := by
   exact qOracleC_length_closed_w (n := n) (p := p) (Wr := Wr) (nIn := nIn) (Wd := Wd) (eIn := eIn) (cf := cf) (hWd := hWd) (hcf := hcf) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU) (hnIn := hnIn) (hWdT := hWdT)
 
-/-- `Gen.qEval_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qEval_spec_w`. -/
+/-- `Gen.qEval_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qEval_spec_w`. -/
 theorem qEval_spec_tau (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {nIn : ℕ} (Wd : ℕ)
     (eIn : Fin nIn ≃ Aq n ⊕ Wr) (cf : Aq n ⊕ Wr → ℕ) (hWd : 2 ≤ Wd)
     (hcf : ∀ v, (cf v : ℤ) < 2 ^ (Wd - 1))
@@ -162,7 +162,7 @@ theorem qEval_spec_of_w (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {
           (6 * qEvalV n p Uin Wd nIn (List.ofFn fun i => (cf (eIn i) : ℤ)) + 8) := by
   exact qEval_spec_w (n := n) (p := p) (Wr := Wr) (nIn := nIn) (Wd := Wd) (eIn := eIn) (cf := cf) (hWd := hWd) (hcf := hcf) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU) (q := q)
 
-/-- `Gen.qEval_cost_le` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qEval_cost_le_w`. -/
+/-- `Gen.qEval_cost_le` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qEval_cost_le_w`. -/
 theorem qEval_cost_le_tau (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {nIn : ℕ} (Wd : ℕ)
     (eIn : Fin nIn ≃ Aq n ⊕ Wr) (cf : Aq n ⊕ Wr → ℕ) (hWd : 2 ≤ Wd)
     (hcf : ∀ v, (cf v : ℤ) < 2 ^ (Wd - 1))
@@ -206,7 +206,7 @@ theorem qEval_cost_le_of_w (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr
       2 ^ 44 * (2 ^ n) ^ 4 * Prm.Tb n p ^ 17 := by
   exact qEval_cost_le_w (n := n) (p := p) (Wr := Wr) (nIn := nIn) (Wd := Wd) (eIn := eIn) (cf := cf) (hWd := hWd) (hcf := hcf) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU) (hnIn := hnIn) (hWdT := hWdT) (q := q)
 
-/-- `Gen.qEval_cost_le_adapter` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qEval_cost_le_adapter_w`. -/
+/-- `Gen.qEval_cost_le_adapter` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qEval_cost_le_adapter_w`. -/
 theorem qEval_cost_le_adapter_tau (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {nIn : ℕ} (Wd : ℕ)
     (eIn : Fin nIn ≃ Aq n ⊕ Wr) (cf : Aq n ⊕ Wr → ℕ) (hWd : 2 ≤ Wd)
     (hcf : ∀ v, (cf v : ℤ) < 2 ^ (Wd - 1))

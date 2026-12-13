@@ -1,21 +1,21 @@
 import LinearQuerySynthesis.Consistency.LinGeneric
 import LinearQuerySynthesis.Consistency.AddressWires
 
-/-! # Theorem A.1, elementary clauses, for the circuit of Theorem A.2 (`thm_main_elementary`) -/
+/-! # Elementary gates and a coarser width bound for the circuit of Theorem A.1 (`thm_main_elementary`) -/
 
 /-!
-Theorem A.1 (`thm:main`, Appendix A.2) is existential: "There is a
-uniform family of quantum circuits... a deterministic classical compiler constructs a Boolean
-circuit for a function $f$ with the following guarantees", with, for all three guarantees, "the
-total number of qubits and the number of bits in an oracle input are
-$\mathcal{O}((n+1)[1+p+\log(n+1)][n+\log(2+p+\log(n+1))])$" (Eq. (A.7)), the qubit count
-including "the full oracle input and response registers, and all temporary work qubits" and the
-circuit using "$H,T,T^\dagger$ and CNOT outside its oracle calls" (Appendix A.1). The manuscript says
-(Appendix A.2) that Theorem A.2 "strengthens its resource bounds without changing the error convention
-or the model of access to the target". The circuit of Theorem A.2 in Lean
-(`Refined.RS.refined_wire_sharp_channel_addr`) is in H, T, T†, CNOT with no rotation-synthesis
-hypothesis, every query reads its address from `OW.width` wires of the circuit, and its width is
-within Theorem A.1's bound (`refined_width_le_A1`, proved in `Consistency.LinGeneric`).
+Theorem A.1 (`thm:refined`, Appendix A.2) gives a target-independent quantum circuit
+and a Boolean evaluator for the target-dependent function `f`. The circuit approximates
+the desired channel after discarding the workspace. The amplified circuit also gives
+the clean-isometry and joint-channel guarantees. Appendix A.1 counts the full oracle input
+and response registers and all temporary work qubits as part of the circuit width.
+
+Here we reuse the elementary circuit of `Refined.RS.refined_wire_sharp_channel_addr`.
+It uses H, T, T† and CNOT outside oracle calls and needs no rotation-synthesis hypothesis.
+Each query reads its address from `OW.width` wires of the circuit. We derive a coarser
+width bound in terms of `QA1` from the refined bound using `refined_width_le_A1` in
+`Consistency.LinGeneric`. The gate and qubit counts in the manuscript are given in
+Eqs. (H.13) and (H.14), respectively.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
@@ -26,8 +26,8 @@ set_option maxHeartbeats 400000
 
 namespace LinearQuerySynthesis
 
-/-- **The qubit bound of Theorem A.1**: `(n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`, `ℓ = 1 + p + ⌈log₂(n + 1)⌉`
-(Eq. (A.7) with `log` read as `⌈log₂⌉`). -/
+/-- **Width factor used in the coarser bound**. With `ℓ = 1 + p + ⌈log₂(n + 1)⌉`,
+the factor is `(n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`. -/
 abbrev QA1 (n p : ℕ) : ℕ := (n + 1) * ellN n p * (n + Nat.clog 2 (ellN n p + 1))
 
 namespace Refined
@@ -37,17 +37,17 @@ namespace RS
 open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA
 
 /--
-PROVED. **Theorem A.1 in
-elementary gates with its qubit and oracle-input bound** (Appendix A.2): one circuit `os` per `n, p`, independent of the target, with
-`O(n + 1)` queries (exactly `3×` as many for the clean and joint variants), `O((n + p + 1)³) = poly(n + p)`
-elementary gates, at most `2^45 QA1 n p` wires including the oracle input, response and all work
-wires (`2^47 QA1` for the three-call variant with its scratch wires), an oracle input of
-`OW.width ≤ 2^45 QA1 n p` bits read from wires of the circuit, the Boolean circuit of `f` with
-`Cch p · N³ (n + 1)²` gates, and the three guarantees at `ε = 2^{-p}`. The entrywise input precision
-`2^{-800(n+p+1)}` assumed here is the package's reading of the manuscript's "It suffices to supply
-$\poly(n+p)$ fractional bits" (Theorem A.1). Under the manuscript's promise itself (each real and imaginary
-coordinate of `U_in - U` within `τ/(2N)`, `τ = Prm.tauMs n p`, Section E.6.3), for the same inputs of
-`Prm.inExp n p` fractional bits, the same clauses are `Refined.RS.thm_main_elementary_coord_tau`.
+**The three error guarantees of Theorem A.1 with coarser resource bounds.**
+For each `n, p`, a single circuit `os` independent of the target uses
+`O(n + 1)` queries and `O((n + p + 1)³)` elementary gates. It uses at most
+`2^45 QA1 n p` wires including the oracle input, response and all work wires.
+The amplified variant makes three times as many queries and uses at most `2^47 QA1 n p`
+wires. Both read `OW.width ≤ 2^45 QA1 n p` input bits from circuit wires. The Boolean circuit
+for `f` has at most `Cch p · N³ (n + 1)²` gates. For `ε = 2^{-p}` we assume an entrywise error
+of at most `2^{-800(n+p+1)}` in the supplied matrix. With the same `Prm.inExp n p` fractional
+bits, `Refined.RS.thm_main_elementary_coord_tau` proves the same conclusions under the input
+promise of Appendix E.6.2. Each real and imaginary component of `U_in - U` then has absolute
+value at most `τ/(2N)`, where `τ = Prm.tauMs n p`.
 -/
 theorem thm_main_elementary (n p : ℕ) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)

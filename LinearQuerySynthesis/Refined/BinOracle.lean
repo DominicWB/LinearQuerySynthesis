@@ -8,7 +8,7 @@ import LinearQuerySynthesis.CleanBit
 /-!
 # The refined oracle bit: discarded and clean workspace with the same Boolean oracle
 
-The refined construction is moved to binary addresses exactly as the construction of Theorem A.1
+The refined construction is moved to binary addresses exactly as the equal-register construction
 (`OracleBit.lean`, `CleanBit.lean`): an address is the mask (the word buffer of the compiled
 circuit) followed by the little-endian digits of `v = r + c_R (u + 2^n τ)`, where `τ = 8 j + k` is
 the lookup site `(j, k)`, `u` the data index and `r` the number of the register value. The

@@ -12,7 +12,7 @@ completions `uFam`) cannot be implemented gate by gate: only the first column of
 determined. The gate-level interval unitaries of `GatePrep.lean` act on the offset and a flag,
 read the gate fields of the complete record word, and have the exact first column `|u_d⟩|0⟩` at
 the exact flag angle. This file gives the preparation that the elementary-gate version of
-Theorem A.1 uses in every stage and in the terminal.
+the equal-register construction uses in every stage and in the terminal.
 
 * `PrepFam`: the record word `cw ρ` of a record and the fields decoded by the gates, a Hadamard-type
   gate `had` with `had|0, 0⟩` uniform on the offset (flag clean), and a

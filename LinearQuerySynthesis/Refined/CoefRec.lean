@@ -7,11 +7,11 @@ import LinearQuerySynthesis.Exec.Phase
 import LinearQuerySynthesis.Refined.Coeffs
 
 /-!
-# Coefficient records for the interval flag and the interval phase (Appendix H.4)
+# Coefficient records for the interval flag and the interval phase (Appendix H.2)
 
-The records of Theorem A.1 store the flag angle as a binary residue `m_d` (`gRec`, `flagRes`) and
+The records of the equal-register construction store the flag angle as a binary residue `m_d` (`gRec`, `flagRes`) and
 the interval phase as a binary residue `k` of `e^{2πik/B}`. The coefficient rotation of Appendix
-H.4 reads instead two signed dyadic coefficients `a/2^r`, `b/2^r` with `|a|, |b| ≤ 2^r`, within
+H.2 reads instead two signed dyadic coefficients `a/2^r`, `b/2^r` with `|a|, |b| ≤ 2^r`, within
 `2^{-r}` of the cosine and sine of the rotation. This file fixes the new record word and the
 integer computations that the classical generator performs for it.
 
@@ -32,7 +32,7 @@ to `[-2^r, 2^r]`: `phCN r β k`, `phSN r β k`; `phCN_err`, `phSN_err`: within `
 **The record word** `cwC ρ = recCode ρ ++ coefFields`: the record code of `(l, d, k)` (unchanged),
 then the gate fields: the width `h_d` in `Kh` bits (unchanged) and four signed fields of `r + 2`
 bits (magnitude in `r + 1` bits, then the sign): the flag cosine and sine, the phase cosine and
-sine. The binary flag residue `m_d` of the Theorem A.1 records is no longer stored.
+sine. The binary flag residue `m_d` of the equal-register records is no longer stored.
 * `sField`, `sDec`, `sDec_sField`; `coefW`, the decoders `hFW`, `aFW`, `bFW`, `cFW`, `sFW`, and
   their values at the record words (`hFW_cwC`, `aFW_cwC`, `bFW_cwC`, `cFW_cwC`, `sFW_cwC`).
 * **`famCE`**: the `PrepFam` of the exact-angle interval unitaries on the coefficient record words

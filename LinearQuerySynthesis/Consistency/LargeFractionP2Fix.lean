@@ -2,7 +2,7 @@
 import LinearQuerySynthesis.Consistency.LargeFractionP2Ok
 import LinearQuerySynthesis.Consistency.LargeFractionP1
 
-/-! # Appendix H.2: the values `lfV` are the fixed point of the scan program -/
+/-! # Appendix H.5: the values `lfV` are the fixed point of the scan program -/
 
 set_option autoImplicit false
 

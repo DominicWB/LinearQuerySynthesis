@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Refined.LinMix
 import LinearQuerySynthesis.Elem.TrmAsm
 
 /-!
-# Terminal of Appendix H.4 in elementary gates
+# Terminal of Appendix H.2 in elementary gates
 
 Defines the terminal register, preparation, label exchange, and reflections.
 

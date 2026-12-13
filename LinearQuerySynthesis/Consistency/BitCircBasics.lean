@@ -2,11 +2,11 @@ import LinearQuerySynthesis.CircuitSynthesis
 import LinearQuerySynthesis.Elem.Addr
 
 /-!
-# The output wire of the Theorem A.1 oracle circuit is one of its wires
+# The output wire of the equal-register oracle circuit is one of its wires
 
 * `SLC.letCirc_below`: the words of a let-circuit lie among its wires.
 * `Prm.bitOut_lt`: the output wire `Prm.bitOut U_in` of the Boolean circuit `Prm.bitCirc U_in` of
-  Theorem A.1 is below `widthX · W₄ + |bitCirc|`. Shared support for the cost statements of
+  the equal-register construction is below `widthX · W₄ + |bitCirc|`. Shared support for the cost statements of
   `Consistency/BitEvaluationCost.lean`, `ElementaryQueryCost.lean` and `ElementaryQueryEval.lean`.
 -/
 

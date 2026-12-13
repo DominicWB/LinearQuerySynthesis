@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.GenA2U5a
 import LinearQuerySynthesis.Consistency.GenA2Chain
 
-/-! # Theorem A.2 uniform quantum-circuit generation: components at the explicit chain -/
+/-! # Theorem A.1 uniform quantum-circuit generation: components at the explicit chain -/
 
 /-!
 * `PcN n p refN` (compiled: `rCh`, `Prm.L`, `abE` are computable), **`PcE_num`**, **`PcE_adj_num`**
@@ -25,7 +25,7 @@ section ChainU5
 
 variable (n p : ℕ)
 
-/-- **The preparation of the reference of the circuit of Theorem A.2 on numbered wires**: `prefN`
+/-- **The preparation of the reference of the circuit of Theorem A.1 on numbered wires**: `prefN`
 with the computed coefficients `abE` at `r = rCh n p`, `L = Prm.L n p`. -/
 def PcN (refN : QA (rCh n p) (Prm.L n p) → ℕ) : ECirc ℕ :=
   prefN (rCh n p) (Prm.L n p) (abE (rCh n p) (estar (Prm.L n p))) refN

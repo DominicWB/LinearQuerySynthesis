@@ -34,7 +34,7 @@ end PrmB
 
 section Main
 
-/-- `Refined.Bin.refined_synthesis_bit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_synthesis_bit_w`. -/
+/-- `Refined.Bin.refined_synthesis_bit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_synthesis_bit_w`. -/
 theorem refined_synthesis_bit_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (PrmB.width n p + 1 - n)))
       (eR : ((Fin (PrmB.width n p) → ZMod 2) × ZMod 2) × Unit ≃
@@ -90,7 +90,7 @@ theorem refined_synthesis_bit_of_w (n p : ℕ) :
           (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5, x6, x7⟩ := (refined_synthesis_bit_w (n := n) (p := p)); exact ⟨x1, x2, x3, x4, x5, x6, (fun U => (fun Uin x8 => (x7 U) Uin (Prm.tolW_of_entry n p _ Uin x8)))⟩)
 
-/-- `Refined.Bin.refined_synthesis_bit_clean` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_synthesis_bit_clean_w`. -/
+/-- `Refined.Bin.refined_synthesis_bit_clean` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_synthesis_bit_clean_w`. -/
 theorem refined_synthesis_bit_clean_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (PrmB.width n p + 3 - n)))
       (eR : ((Fin (PrmB.width n p) → ZMod 2) × ZMod 2) × (Bool × Bool) ≃

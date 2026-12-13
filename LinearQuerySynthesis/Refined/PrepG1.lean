@@ -9,17 +9,17 @@ import LinearQuerySynthesis.Refined.IvCoef
 # The interval preparation with coefficient rotations in elementary gates: the shared gates
 
 The preparation `PrepX.stdPrepS (IvC.famX …)` acts on `XReg Tg K₁ K_W Q (FW r)`: the register of
-the flagged preparation of Theorem A.1, whose flag bit is the target of the coefficient gadget, and
+the flagged preparation of the equal-register construction, whose flag bit is the target of the coefficient gadget, and
 the gadget's workspace (the uniform register and the failure bit). `xgE` splits the register that
 way. The Hadamards on the offset, the two lookups, the subtraction of the left end and the exchange
-act on the Theorem A.1 register alone and leave the workspace untouched; their elementary circuits
+act on the flagged preparation register alone and leave the workspace untouched; their elementary circuits
 are those of `Elem/Pr*.lean`, with the workspace on further wires.
 
 * `WS r`, `xgE`: the gadget workspace and the split of the register.
 * `WSW r`, `wsNE r`: the workspace in binary (the branch bit, the integer, the failure bit).
-* `XW WT pp P r`, `xEnc`: the wires (the Theorem A.1 wires with the pool, then the workspace) and the
+* `XW WT pp P r`, `xEnc`: the wires (the equal-register wires with the pool, then the workspace) and the
   encoding of the register.
-* `impl_lift`: a circuit on the Theorem A.1 wires implements its gate with the identity on the
+* `impl_lift`: a circuit on the equal-register wires implements its gate with the identity on the
   workspace; `LensEnc.prod_left'`: a lens on the left factor is stored on the same wires.
 * **`xHad_impl`**, **`xLensL_enc`**, **`xLensP_enc`**, **`xSub_impl`**, **`xDec_impl`**: the
   Hadamards, the lookup targets, the subtraction and the exchange of `stdPrepS`, exactly.
@@ -47,7 +47,7 @@ variable {Tg : Type*} {K₁ K₂ Q r : ℕ}
 /-- The gadget workspace of a flag register: the uniform register and the failure bit. -/
 abbrev WS (r : ℕ) := Gadget.Unif r × Fin 2
 
-/-- **The register with a flag register, split**: the register of Theorem A.1 (the flag register's
+/-- **The register with a flag register, split**: the register of the equal-register construction (the flag register's
 target as its flag bit) and the gadget workspace. -/
 def xgE : XReg Tg K₁ K₂ Q (IvC.FW r) ≃ GReg Tg K₁ K₂ Q × WS r where
   toFun z := ((z.1, (z.2.1, z.2.2.2.2)), (z.2.2.1, z.2.2.2.1))
@@ -71,7 +71,7 @@ section Enc
 variable {Tg WT : Type*} [Fintype Tg] [DecidableEq Tg] [Fintype WT] [DecidableEq WT]
   {pp : PPar} {P : Type*} [Fintype P] [DecidableEq P] {r : ℕ}
 
-/-- **The wires of a preparation with a flag register**: the wires and pool of Theorem A.1, then
+/-- **The wires of a preparation with a flag register**: the wires and pool of the equal-register construction, then
 the gadget workspace. -/
 abbrev XW (WT : Type*) (pp : PPar) (P : Type*) (r : ℕ) := (PW WT pp ⊕ P) ⊕ WSW r
 
@@ -80,7 +80,7 @@ def xEnc (NT : NumEnc Tg WT) (pp : PPar) (P : Type*) [Fintype P] (r : ℕ) :
     Enc (XReg Tg pp.K₁ pp.KW pp.Qn (IvC.FW r)) (XW WT pp P r) :=
   Enc.prod xgE (pEnc NT pp P) (wsNE r).E
 
-/-- **A circuit on the Theorem A.1 wires** implements its gate with the identity on the workspace. -/
+/-- **A circuit on the equal-register wires** implements its gate with the identity on the workspace. -/
 theorem impl_lift {NT : NumEnc Tg WT} (c : ECirc (PW WT pp ⊕ P))
     {G : Matrix (GReg Tg pp.K₁ pp.KW pp.Qn) (GReg Tg pp.K₁ pp.KW pp.Qn) ℂ} {ε : ℝ}
     (h : Impl (pEnc NT pp P) c.eval G ε) :
@@ -220,7 +220,7 @@ theorem decGatex_eq_kron (code : Tg → (Fin pp.K₁ → ZMod 2)) :
   · classical
     rw [decGatex, dite_eq_right h, decGateg, dite_eq_right h, one_kron_submatrix]
 
-/-- **An exact exchange circuit** of Theorem A.1 is an exact exchange circuit here. -/
+/-- **An exact exchange circuit** of the equal-register construction is an exact exchange circuit here. -/
 theorem xDec_impl {code : Tg → (Fin pp.K₁ → ZMod 2)} {ex : ECirc (PW WT pp ⊕ P)}
     (hex : Impl (pEnc NT pp P) ex.eval (decGateg (K₂ := pp.KW) (Q := pp.Qn) code) 0) :
     Impl (xEnc NT pp P r) (ex.map (Sum.inl : PW WT pp ⊕ P → XW WT pp P r)).eval

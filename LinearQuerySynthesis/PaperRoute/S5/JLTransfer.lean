@@ -432,7 +432,7 @@ theorem union_count_le {cJ : ℝ} (hcJ : 0 < cJ) (k b : ℕ) (hk : 1 ≤ k) {δ 
     have : ((treeNodes m).card : ℝ) ≤ ((2 * k * (2 * k) : ℕ) : ℝ) := by exact_mod_cast this
     push_cast at this
     linarith
-  -- the exponent (`B_λ ≥ 1` on `0 < δ ≤ 1`, Section 6's `one_le_Blam`)
+  -- the exponent (`B_λ ≥ 1` on `0 < δ ≤ 1`, `one_le_Blam` in `PaperRoute/Section6.lean`)
   have hB : 0 < Blam b k δ := lt_of_lt_of_le one_pos (one_le_Blam b hδ0 (by linarith))
   have hexp4 : 4 * Blam b k δ ≤ cJ * ζ ^ 2 * t := by
     have hz2 : 0 < ζ ^ 2 := by positivity

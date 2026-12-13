@@ -1,7 +1,7 @@
 /-
-* `lfAccept_num`: the test of Eq. (H.13) is the sign of the two integers `x1N`, `x2N`.
+* `lfAccept_num`: the test of Eq. (H.28) is the sign of the two integers `x1N`, `x2N`.
 * `lfStep_G_num`: `G_{j+1} = G_j - x x†` in numerators (scale `2^{2c}`).
-* `lfStep_num`: the rounded update of Eq. (H.2) in numerators of `15 R` (scale `2^b`), each a floor
+* `lfStep_num`: the rounded update of Eq. (B.4) in numerators of `15 R` (scale `2^b`), each a floor
   quotient by `15 D`, `D = 120·2^{b+2c} + σ̂ l̃`, `σ̂ = 1 - 8 acc`.
 * `lfInit_num`: `15 R₀ = 128 I`, `G₀ = I`.
 * `lfTruth`, `lfAcc_truth`: the values `RrT`, `GrT`, `accT` of the program are the numerators and
@@ -9,7 +9,7 @@
 -/
 import LinearQuerySynthesis.Consistency.LargeFractionDefs
 
-/-! # Appendix H.2: the numerators of one step of the larger-fraction scan -/
+/-! # Appendix H.5: the numerators of one step of the larger-fraction scan -/
 
 set_option autoImplicit false
 
@@ -176,7 +176,7 @@ theorem lfP1_test2 (hR : SelC.RNum s b (QC.ofQ 15 • R) Rr Ri) (hY : SelC.YNum 
   rw [← sub_nonneg, e, le_div_iff₀ hpos, zero_mul]
   exact_mod_cast Iff.rfl
 
-/-- The coefficient of Eq. (H.2): `σ/(1 + σ l) = 15 σ̂ 2^{b+2c} / D`. -/
+/-- The coefficient of Eq. (B.4): `σ/(1 + σ l) = 15 σ̂ 2^{b+2c} / D`. -/
 theorem lfP1_coef_eq (hR : SelC.RNum s b (QC.ofQ 15 • R) Rr Ri) (hY : SelC.YNum s c r Yr Yi)
     {A : Bool} {acc : ℤ} (hacc : acc = if A then 1 else 0) (hD : 0 < DN s b c Rr Ri Yr Yi acc) :
     lfSg A / (1 + lfSg A * opL R r) =
@@ -250,7 +250,7 @@ section P1
 variable {s b c : ℕ} {R G' : Matrix (Fin s) (Fin s) QC} {r : Matrix Unit (Fin s) QC}
   {Rr Ri Gr Gi : ℕ → ℕ → ℤ} {Yr Yi : ℕ → ℤ}
 
-/-- **Eq. (H.13) is the sign of two integers.** Appendix H, `subsec:fraction`: "accept
+/-- **Eq. (H.28) is the sign of two integers.** Appendix H, `subsec:fraction`: "accept
 `x_j` iff `D_- > β` and `y†(cI + ωG_{j+1})y ≤ D_+ D_-`" with `β = 1/64`, `c = 1/1024`,
 `v = α(1-α) = 7/64`, `α = 1/8`. With `15 R`, `G'`, `r` in numerators at scales `2^b`, `2^{2c}`,
 `2^c`, the test holds iff `x1N ≥ 0` and `x2N ≥ 0`. No hypothesis beyond the numerator forms. -/
@@ -280,8 +280,8 @@ theorem lfStep_G_num {ρ : Type*} {X : Matrix ρ (Fin s) QC} {st : LFState ρ s}
     field_simp
     ring
 
-/-- **The rounded update of `R` in numerators of `15 R`.** ms Eq. (H.2) (`eq:stream-update`) with
-the downward rounding specified after Eq. (H.13): after the step on row `i` with acceptance bit `acc`, `15 R`
+/-- **The rounded update of `R` in numerators of `15 R`.** ms Eq. (B.4) (`eq:stream-update`) with
+the downward rounding specified after Eq. (H.28): after the step on row `i` with acceptance bit `acc`, `15 R`
 has the numerators `nRe15`, `nIm15` at scale `2^b`. `hD`: the floor quotient is by `15 D`, `D > 0`
 (always true in the scan, `lfBounds_copy`). -/
 theorem lfStep_num {ρ : Type*} {X : Matrix ρ (Fin s) QC} {st : LFState ρ s} {i : ρ}

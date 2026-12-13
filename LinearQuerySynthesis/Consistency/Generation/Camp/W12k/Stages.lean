@@ -10,14 +10,14 @@ import LinearQuerySynthesis.Refined.EnvW
 set_option autoImplicit false
 
 /-!
-# The five stage terms of `HwG` against `S_{A.2}`, for EVERY `n`
+# The five stage terms of `HwG` against `S_{A.1}`, for EVERY `n`
 
 `W1k.HwG STA SCA SRB SQ n p U_in` (`GenAB.lean`; stages of `C2Inter.lean`) is
 `N² + |address| + Σ_stages stH(W, nIn, prog)` with `stH W nIn xs = (nIn + |xletsProg| + |xs| + 1)(W + 1)`
 and `|xletsProg nIn xs| = size(xs)` (`GenX.xletsProg_length`). With `N = 2ⁿ`, `Y = n + p + 1`,
-`Z = N² (N + p) Y` (`ZA2`), `S_{A.2} = Z · Y` (`SA2_eq`), each stage has word length `O(Y)` and
+`Z = N² (N + p) Y` (`ZA2`), `S_{A.1} = Z · Y` (`SA2_eq`), each stage has word length `O(Y)` and
 `nIn + size + |prog| = O(Z)` (`stage_le`). `HwStage` bounds (`V¹¹ N²`) are too weak at `n = 0`
-(`S_{A.2} = (p + 1)³` there); the sharp counts here (see `ZA2`, `SA2_eq`, `monos`, `stage_le`, `stH_eq`, `sq_le_pow`, ...).
+(`S_{A.1} = (p + 1)³` there); the sharp counts here (see `ZA2`, `SA2_eq`, `monos`, `stage_le`, `stH_eq`, `sq_le_pow`, ...).
 -/
 
 namespace LinearQuerySynthesis
@@ -57,7 +57,7 @@ theorem monos : n + p + 1 ≤ ZA2 n p ∧ (2 ^ n) ^ 2 * (n + p + 1) ≤ ZA2 n p 
   · calc (2 ^ n) ^ 2 * (2 ^ n + p) = (2 ^ n) ^ 2 * (2 ^ n + p) * 1 := by ring
       _ ≤ (2 ^ n) ^ 2 * (2 ^ n + p) * (n + p + 1) := Nat.mul_le_mul_left _ (by omega)
 
-/-- **One stage**: `A ≤ a Z` and `W + 1 ≤ w Y` give `A (W + 1) ≤ a w S_{A.2}`. -/
+/-- **One stage**: `A ≤ a Z` and `W + 1 ≤ w Y` give `A (W + 1) ≤ a w S_{A.1}`. -/
 theorem stage_le {A W a w : ℕ} (hA : A ≤ a * ZA2 n p) (hW : W + 1 ≤ w * (n + p + 1)) :
     A * (W + 1) ≤ a * w * SA2 n p := by
   rw [SA2_eq]
@@ -192,7 +192,7 @@ theorem stP_A (M : ChainC.Mat (Prm.d₀ n) (Prm.s n) (Prm.J n)) :
   rw [e3] at hS
   omega
 
-/-- **The first stage term of `HwG`: at most `8600000 · 11183 · S_{A.2}`**, every `n`, every input. -/
+/-- **The first stage term of `HwG`: at most `8600000 · 11183 · S_{A.1}`**, every `n`, every input. -/
 theorem stP_le (M : ChainC.Mat (Prm.d₀ n) (Prm.s n) (Prm.J n)) :
     stH (PrmB.Wh n p) (WireP.nIn n p (RS.rCh n p)) (WireP.prog n p (RS.rCh n p) M) ≤
       8600000 * 11183 * SA2 n p := by
@@ -207,7 +207,7 @@ section Perm
 
 variable (n p : ℕ)
 
-/-- **The permutation stage term: at most `1803000 · 11183 · S_{A.2}`**, every `n`. -/
+/-- **The permutation stage term: at most `1803000 · 11183 · S_{A.1}`**, every `n`. -/
 theorem stQ_le : stH (WireQ.Wq n p) (WireQ.nInq n p) (WireQ.progQ n p) ≤ 1803000 * 11183 * SA2 n p := by
   rw [stH_eq]
   refine stage_le n p ?_ (by show PrmB.Wh n p + 1 ≤ _; have := PrmB.Wh_le n p; omega)
@@ -244,7 +244,7 @@ section Term
 variable (n p : ℕ)
 
 
-/-- **The terminal slot term: at most `5504300000 · 64640001 · S_{A.2}`**, every `n`. -/
+/-- **The terminal slot term: at most `5504300000 · 64640001 · S_{A.1}`**, every `n`. -/
 theorem stTA_le : stH (WireTA.WTA n p (RS.rCh n p)) (WireT.nT n p (RS.rCh n p))
     (WireTA.progTA n p (RS.rCh n p)) ≤ 5504300000 * 64640001 * SA2 n p := by
   have hr := RS.rCh_le n p
@@ -320,7 +320,7 @@ theorem ocA_le : ∀ i ≤ Prm.J n, WireCA.oc n p r i ≤
     rw [Nat.succ_mul]
     omega
 
-/-- **The column slot term: at most `100700000000 · 49250001 · S_{A.2}`**, every `n`. -/
+/-- **The column slot term: at most `100700000000 · 49250001 · S_{A.1}`**, every `n`. -/
 theorem stCA_le : stH (WireCA.WWA n p (RS.rCh n p)) (WireC.nC n p (RS.rCh n p))
     (WireCA.progCA n p (RS.rCh n p)) ≤ 100700000000 * 49250001 * SA2 n p := by
   rw [stH_eq]
@@ -465,7 +465,7 @@ theorem ocR_sharp : ∀ i ≤ Prm.J n, WireR.oc n p r i ≤ WireR.nIn n p r + 3 
     rw [e]
     omega
 
-/-- **The row stage term (`stRB_le`): at most `C_RB · S_{A.2}`** for every `n`, from the length and
+/-- **The row stage term (`stRB_le`): at most `C_RB · S_{A.1}`** for every `n`, from the length and
 size hypotheses `h1` (`progRB_length`), `h2` (`progRS_length`), and `hS` (`xletsSize_progRB_le`). -/
 theorem stRB_le
     (h1 : (WireRB.progRB n p (RS.rCh n p)).length = (WireRS.progRS n p (RS.rCh n p)).length)

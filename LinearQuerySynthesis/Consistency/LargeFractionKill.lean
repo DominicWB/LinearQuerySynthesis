@@ -1,7 +1,7 @@
 /- Supporting definitions and lemmas (`gEnt_size`, `pairE_size`, `slotB`, `size_ite_le`, `slotE_size`, `sum_const_on`, ...). -/
 import LinearQuerySynthesis.Consistency.LargeFractionDefs
 
-/-! ## Appendix H.2: the program of the larger-fraction scan (standalone check) -/
+/-! ## Appendix H.5: the program of the larger-fraction scan (standalone check) -/
 
 set_option autoImplicit false
 
@@ -115,7 +115,7 @@ theorem lfProg_size :
       _ = _ := by simp
   omega
 
-/-- **The H.2 instance**: scanning `m₀ = 16 s ≤ d` rows, the program has at most `256 d s²`
+/-- **The H.5 instance**: scanning `m₀ = 16 s ≤ d` rows, the program has at most `256 d s²`
 instructions. -/
 theorem lfScanProg_size {k s : ℕ} (hs1 : 1 ≤ s) (h16 : 16 * s ≤ k + s) (c b W B : ℕ) :
     xletsSize (lfProg (16 * s) s c b W B) ≤ 256 * ((k + s) * (s * s)) := by

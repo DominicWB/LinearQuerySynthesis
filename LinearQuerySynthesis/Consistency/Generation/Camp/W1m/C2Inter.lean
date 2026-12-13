@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1k.GenAB
 
 set_option autoImplicit false
 
-/-! # INTERMEDIATE generation time of Theorem A.2, `O(S_{A.2} (n + p + 1)²)` — not the target -/
+/-! # INTERMEDIATE generation time of Theorem A.1, `O(S_{A.1} (n + p + 1)²)` — not the target -/
 
 namespace LinearQuerySynthesis
 
@@ -38,7 +38,7 @@ noncomputable def SQ : W1k.TStage :=
   ⟨fun n p _ => WireQ.progQ n p, fun n p _ => WireQ.srcQ n p (RS.rCh n p), fun n p _ => WireQ.Wq n p,
     fun n p _ => WireQ.nInq n p, fun n p _ => WireQ.outq n p⟩
 
-/--  **The gate list of the Theorem A.2 circuit is the generic circuit** at these four stages. -/
+/--  **The gate list of the Theorem A.1 circuit is the generic circuit** at these four stages. -/
 theorem GwB_eq (n p : ℕ) (Uin : UM n p) : GwB n p Uin = W1k.GwG STA SCA SRB SQ n p Uin := rfl
 
 /--  The width factor of the bound: `cB (c · Tb) ≤ 4 (4000 c + 1)² (n + p + 1)²`. -/
@@ -49,8 +49,8 @@ theorem cB_Tb_le (c n p : ℕ) : cB (c * Prm.Tb n p) ≤ 4 * (4000 * c + 1) ^ 2 
     _ ≤ 4 * ((4000 * c + 1) * (n + p + 1)) ^ 2 := by gcongr
     _ = 4 * (4000 * c + 1) ^ 2 * (n + p + 1) ^ 2 := by ring
 
-/-- **Intermediate generation-time proposition** (`C · S_{A.2} · (n + p + 1)²`, i.e. `O(S b²)` with `b = Θ(n + p)`):
-the sharper `C · S_{A.2} · v_{A.2}²` bound `IBC.genA2_time_oracleCircB` is proved in `Generation/AFExtra/Frozen.lean`. -/
+/-- **Intermediate generation-time proposition** (`C · S_{A.1} · (n + p + 1)²`, i.e. `O(S b²)` with `b = Θ(n + p)`):
+the sharper `C · S_{A.1} · v_{A.1}²` bound `IBC.genA2_time_oracleCircB` is proved in `Generation/AFExtra/Frozen.lean`. -/
 def GenTimeA2b (A : ℕ → ℕ → ℕ) (G : (n p : ℕ) → UM n p → List Gt) : Prop :=
   ∃ (P : Prog) (C : ℕ), ∀ (n p : ℕ) (Uin : UM n p), 1 ≤ n → AddrP.Adm n p Uin →
     Writes P (inU n p Uin) (serial (EvaluateBit.width (A n p) (G n p Uin).length) (G n p Uin))

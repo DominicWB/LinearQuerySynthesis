@@ -63,7 +63,7 @@ section Compiled
 variable (n p r : ℕ)
 
 /--
- **The circuit of Appendix H.4 in elementary gates with queries of `OW.oracleBitWire`.** For all
+ **The circuit of Appendix H.2 in elementary gates with queries of `OW.oracleBitWire`.** For all
 `n`, `p` and `r` there are wires `W`, address wires `A`, an elementary circuit `os` on the
 compiled wires `CW W K_M A` (the register, the `K_M`-bit word buffer, `A` and the response) with
 `26 J + 106` queries, at most `gatesW n p r` elementary gates and at most `qubitsW n p r` wires,
@@ -188,8 +188,8 @@ theorem refined_wire_compiled_w :
   linarith
 
 /--
- **The circuit of Appendix H.4 in elementary gates with queries of `OW.oracleBitWire`, with
-the reference of the grid transforms prepared once** (H.4, "Fourier phase from a reusable
+ **The circuit of Appendix H.2 in elementary gates with queries of `OW.oracleBitWire`, with
+the reference of the grid transforms prepared once** (H.2, "Fourier phase from a reusable
 register"): as `refined_wire_compiled`, with at most `gatesWR n p r` elementary gates.
 -/
 theorem refined_wire_compiled_ref_w :

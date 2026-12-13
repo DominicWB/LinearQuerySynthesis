@@ -9,7 +9,7 @@
 -/
 import LinearQuerySynthesis.Consistency.RefTwiceIdeal
 
-/-! # Section H.4: the cores of the grid transforms are exact on the ideal reference; a stage on the ideal reference -/
+/-! # Appendix H.2: the cores of the grid transforms are exact on the ideal reference; a stage on the ideal reference -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
 
@@ -244,11 +244,11 @@ variable {K₁ q Kh r β L nR mb s : ℕ} {κ : Type*} [Fintype κ] [DecidableEq
   [DecidableEq Wch] (h : StOK (ppW K₁ q Kh r β) L s mb κ) (Ech : Enc CW Wch) {CWr : Type*}
   {idxEq : CW ≃ (κ ⊕ Fin L) × CWr} {WP : Type*} [Fintype WP] [DecidableEq WP]
 
-/-- **A stage of Appendix H.4 on the ideal reference**: the elementary word circuit `stOpsXO`
+/-- **A stage of Appendix H.2 on the ideal reference**: the elementary word circuit `stOpsXO`
 (the stage with the cores of its grid transforms) implements the stage with local reflections on
 the ideal reference within `stErrX 0 εc`, for a child implemented on the ideal reference within
 `εc`: the cores return the ideal reference exactly, every other operation is off the reference
-(Appendix H.4, phase-gradient reference). -/
+(Appendix H.2, phase-gradient reference). -/
 theorem xst_vimpl (hKh : flagH (2 ^ q) < 2 ^ Kh) (hq : q < 2 ^ Kh) {T : Type*} (tg : Fin 8 → T)
     (ci : ChildIdxE Ech idxEq K₁) (a₀ : κ) (ha₀ : (Enum.equiv a₀ : ℕ) = 0)
     {child : WCirc T (K₁ + CoefW.KW q Kh r β) CW}

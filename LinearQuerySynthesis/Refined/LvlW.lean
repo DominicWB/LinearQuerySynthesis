@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.CntS
 import LinearQuerySynthesis.Refined.WireTop
 
 /-!
-# The levels of Appendix H.4 in elementary gates
+# The levels of Appendix H.2 in elementary gates
 
 * `locBit`: bit `u` of the local field `(x, m, a, offset, label word)` of a lookup, in the layout
   of the wire oracle's address (`WireA.addrW`).
@@ -234,7 +234,7 @@ theorem option_elim_map_inr' {A B : Type*} (o : Option B) (f : A ⊕ B → ZMod 
     (o.map Sum.inr).elim 0 f = o.elim 0 (fun b => f (Sum.inr b)) := by
   cases o <;> rfl
 
-/-- **One stage of Appendix H.4 in elementary gates**: from a level-`i` specification with error
+/-- **One stage of Appendix H.2 in elementary gates**: from a level-`i` specification with error
 `α` and implementation error `ε`, the stage with local reflections gives level `i + 1` with the
 error of `levelSpecX_succ` and implementation error `24 εg + ε`, `εg = 2·e_*·8·2^{-r}` (the
 grid transforms); the degree register on `K₁` wires. -/

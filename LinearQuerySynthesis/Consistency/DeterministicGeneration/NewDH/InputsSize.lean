@@ -49,7 +49,7 @@ theorem srd_sz_le_verified (n p : ℕ) (Uin : UM n p) : SRD.sz n p Uin ≤ 2 * W
   calc (a + y + l + 1) * w ≤ (2 * (a + x + l + 1)) * w := Nat.mul_le_mul_right _ this
     _ = 2 * ((a + x + l + 1) * w) := by ring
 
-/-- **`HwGD ≤ 3 HwG`** at the four stages of Theorem A.2. -/
+/-- **`HwGD ≤ 3 HwG`** at the four stages of Theorem A.1. -/
 theorem HwGD_le_three_verified (n p : ℕ) (Uin : UM n p) :
     HwGD W1m.STA W1m.SCA SRD W1m.SQ n p Uin ≤ 3 * HwG W1m.STA W1m.SCA W1m.SRB W1m.SQ n p Uin := by
   have h1 := HwGD_add W1m.STA W1m.SCA SRD W1m.SRB W1m.SQ n p Uin

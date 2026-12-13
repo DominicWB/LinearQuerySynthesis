@@ -30,7 +30,7 @@ variable {n p r}
 variable (n p r)
 
 /--
- **The circuit of Appendix H.4 at the top, on the words of the wire oracle.** For all `n`, `p`
+ **The circuit of Appendix H.2 at the top, on the words of the wire oracle.** For all `n`, `p`
 and `r` there is one word circuit `c` (unitary, `26 J + 106` lookups) on a register `R` that splits
 as `(Fin (2^n) ⊕ Fin L) × RW` with clean workspace state `rw₀`, a history `hist y` and local fields
 `loc t y` read from the register (the index, degree and output index below `2^{K₁}`), such that for

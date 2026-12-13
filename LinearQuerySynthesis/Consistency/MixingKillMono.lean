@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.MixingPublished
 /-! # Theorem J.1: standalone check of "a longer sequence is no worse" -/
 
 /-!
-Appendix J.2, following Eq. (J.29): "A longer sequence is no worse: every further step composes the
+Appendix J.2, following Eq. (J.30): "A longer sequence is no worse: every further step composes the
 channel difference with a mixture of unitary conjugations, which fixes the Haar twirl and cannot increase
 the diamond norm."
 

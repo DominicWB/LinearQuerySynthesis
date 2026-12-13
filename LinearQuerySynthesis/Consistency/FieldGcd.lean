@@ -10,7 +10,7 @@ The cited fact used for "an irreducible polynomial passes all the tests" and "th
 import LinearQuerySynthesis.Refined.GF2
 import Mathlib.FieldTheory.Finite.Extension
 
-/-! # Appendix H.5: the gcd irreducibility test is exact -/
+/-! # Appendix H.3: the gcd irreducibility test is exact -/
 
 namespace LinearQuerySynthesis
 
@@ -41,7 +41,7 @@ def gcdLoop (f : ℕ) : ℕ → ℕ × Bool
     let x := sqStep f (gcdLoop f i).1
     (x, (gcdLoop f i).2 && decide (pgcd f (x ^^^ 2) = 1))
 
-/-- **The gcd irreducibility test of H.5**: iterated squaring of `X` modulo `f` and
+/-- **The gcd irreducibility test of H.3**: iterated squaring of `X` modulo `f` and
 `gcd(f, X^{2^i} - X) = 1` for `1 ≤ i ≤ ⌊d/2⌋`, `d = deg f = f.size - 1`. -/
 def gcdTest (f : ℕ) : Bool := (gcdLoop f ((f.size - 1) / 2)).2
 
@@ -180,7 +180,7 @@ theorem irreducible_dvd_X_pow_two_pow_sub_X_iff {g : (ZMod 2)[X]} (hg : Irreduci
   have h := hg.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X (n := n)
   rwa [Nat.card_zmod] at h
 
-/-- **Appendix H.5, “Decoding at the requested depth”**: "For each candidate test irreducibility by iterated squaring of `X` modulo that
+/-- **Appendix H.3, “Decoding at the requested depth”**: "For each candidate test irreducibility by iterated squaring of `X` modulo that
 polynomial and taking gcds with `X^{2^i} - X` for `i ≤ ⌊m/2⌋`. Every reducible polynomial has an
 irreducible factor of degree at most `m/2`; that factor divides `X^{2^i} - X` at its degree `i`.
 An irreducible polynomial passes all the tests."  Same hypotheses as `irrTest_iff`. -/

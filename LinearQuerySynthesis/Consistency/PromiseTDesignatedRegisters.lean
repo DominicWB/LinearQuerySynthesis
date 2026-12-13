@@ -33,7 +33,7 @@ end RegPerm
 
 open RegPerm
 
-/-- `oracle_synthesis_circuit_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_reg_w`. -/
+/-- `oracle_synthesis_circuit_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_reg_w`. -/
 theorem oracle_synthesis_circuit_reg_tau (n p : ℕ)
     (e₀ : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × (Bool × Bool) ≃
       Fin (2 ^ n) × Fin (2 ^ (Prm.widthX n p + 3 - n)))
@@ -134,7 +134,7 @@ theorem oracle_synthesis_circuit_reg_of_w (n p : ℕ)
           ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5⟩ := (oracle_synthesis_circuit_reg_w (n := n) (p := p) (e₀ := e₀) (w₁ := w₁)); exact ⟨x1, x2, x3, x4, (fun U => (fun Uin x6 => (x5 U) Uin (Prm.tolW_of_entry n p _ Uin x6)))⟩)
 
-/-- `oracle_synthesis_circuit_disc_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_disc_reg_w`. -/
+/-- `oracle_synthesis_circuit_disc_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_disc_reg_w`. -/
 theorem oracle_synthesis_circuit_disc_reg_tau (n p : ℕ)
     (e₀ : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × Unit ≃
       Fin (2 ^ n) × Fin (2 ^ (Prm.widthX n p + 1 - n)))
@@ -208,7 +208,7 @@ theorem oracle_synthesis_circuit_disc_reg_of_w (n p : ℕ)
           (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5⟩ := (oracle_synthesis_circuit_disc_reg_w (n := n) (p := p) (e₀ := e₀) (w₁ := w₁)); exact ⟨x1, x2, x3, x4, (fun U => (fun Uin x6 => (x5 U) Uin (Prm.tolW_of_entry n p _ Uin x6)))⟩)
 
-/-- `oracle_synthesis_circuit_of_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_of_reg_w`. -/
+/-- `oracle_synthesis_circuit_of_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_of_reg_w`. -/
 theorem oracle_synthesis_circuit_of_reg_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 3 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × (Bool × Bool) ≃
@@ -309,7 +309,7 @@ theorem oracle_synthesis_circuit_of_reg_of_w (n p : ℕ) :
           ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5, x6, x7⟩ := (oracle_synthesis_circuit_of_reg_w (n := n) (p := p)); exact ⟨x1, x2, x3, x4, x5, x6, (fun U => (fun Uin x8 => (x7 U) Uin (Prm.tolW_of_entry n p _ Uin x8)))⟩)
 
-/-- `oracle_synthesis_circuit_disc_of_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_disc_of_reg_w`. -/
+/-- `oracle_synthesis_circuit_disc_of_reg` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_disc_of_reg_w`. -/
 theorem oracle_synthesis_circuit_disc_of_reg_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 1 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × Unit ≃

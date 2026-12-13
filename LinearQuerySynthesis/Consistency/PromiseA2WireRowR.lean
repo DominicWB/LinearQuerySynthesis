@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.PromiseA2WireRowO
 import LinearQuerySynthesis.Consistency.PromiseA2WireRowS
 import LinearQuerySynthesis.Consistency.PromiseA2WireRowV
 
-/-! # Theorem A.2 under the operator tolerance: the declarations of `Refined/WireRowR.lean` re-threaded -/
+/-! # Theorem A.1 under the operator tolerance: the declarations of `Refined/WireRowR.lean` re-threaded -/
 
 /-! ## `LinearQuerySynthesis.Refined.WireRowR` re-threaded at `tolW` -/
 /-

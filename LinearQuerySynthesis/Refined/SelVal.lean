@@ -12,12 +12,12 @@ open scoped Matrix
 # One step of the one-pass scan in integer numerators
 
 For a stored inverse `R` with numerators at scale `2^b` and a row `r` with numerators at scale
-`2^c`, the quantities of one step of the scan of Lemma H.1 (`Exec.opStep`) have integer
+`2^c`, the quantities of one step of the scan of Lemma B.1 (`Exec.opStep`) have integer
 numerators: `R r†` and `r R` at scale `2^{b+c}` (`v_eq`, `p_eq`), `l` and `q` at scales
 `2^{b+2c}` and `2^{2b+2c}` (`opL_eq`, `opQ_eq`), and the acceptance test is the sign of an
 integer (`opW_le_iff`). **`opStep_num`**: the next stored inverse has the numerators
 `nRe`, `nIm` at scale `2^b`, each a numerator of `R` plus a floor quotient by the positive integer
-`D = 16·2^{b+2c} + σ̂ l` with `σ̂ = 16σ = 1 - 16 acc` (`σ` of Lemma H.1).
+`D = 16·2^{b+2c} + σ̂ l` with `σ̂ = 16σ = 1 - 16 acc` (`σ` of Lemma B.1).
 -/
 
 namespace LinearQuerySynthesis

@@ -8,7 +8,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W12l.B2VH
 
 set_option autoImplicit false
 
-/-! # The composition through `F1bVH`, closed; A.1 and A.2 -/
+/-! # The composition through `F1bVH`, closed; `A1` and `A2` -/
 
 namespace LinearQuerySynthesis
 
@@ -35,7 +35,7 @@ theorem blocksHoldVH : BlocksHoldVH :=
 /-- **The composition through `F1bVH`.** -/
 theorem genOfV2WCH_holds : GenOfV2WCH := genOfV2WCH_of_blocks blocksHoldVH
 
-/-! ### The index widths of A.1 and A.2 are computable -/
+/-! ### The index widths of `A1` and `A2` are computable -/
 
 /-- `41 := (16 + 17 + 1) · 2000`. -/
 def tbP : Prog := .seq (.ins (.op .add (.reg 41) (.reg 16) (.reg 17)))
@@ -161,9 +161,9 @@ theorem zwProg_vA2 : ZwProg vA2 := by
     dsimp only
     omega
 
-/-! ### A.1 -/
+/-! ### `A1` -/
 
-/--  **A.1's V-path inputs through `F1bVH`**: `A1InputsV` (`A1V.lean`) with `CoreInV2LH`. -/
+/--  **`A1`'s V-path inputs through `F1bVH`**: `A1InputsV` (`A1V.lean`) with `CoreInV2LH`. -/
 structure A1InputsVH (k T : ℕ) : Prop where
   core : CoreInV2LH (BdA1 k) ZwA1 T
   stT : TStageInV2W (BdA1 k) ZwA1 ST T
@@ -182,7 +182,7 @@ theorem chOffW_A1 {Bd : ℕ → ℕ → ℕ} {T : ℕ} (hC : CoreInV2LH Bd ZwA1 
   obtain ⟨c, hc⟩ := A1_genOfV2WZg_Tb
   exact ⟨c, fun n p => chOff_mono (hc n p) _ _ (chOff_of_fit _ _ (W1v.chFit_cut n p _ _ _ _ (hC.chFit n p)))⟩
 
-/-- **A.1 through `F1bVH`, closed**. -/
+/-- **`A1` through `F1bVH`, closed**. -/
 theorem A1OfVH_holds : A1OfVH := by
   intro k T hI
   obtain ⟨cs, hcs⟩ := size_A1
@@ -212,10 +212,10 @@ theorem A1OfVH_holds : A1OfVH := by
 /--  `A1OfVH` gives `A1OfV` (the `F1bV` inputs are `F1bVH` inputs). -/
 theorem A1OfV_of_H (h : A1OfVH) : A1OfV := fun k T hI => h k T (W12l.A1InputsV.toH hI)
 
-/-! ### A.2 -/
+/-! ### `A2` -/
 
 /--
- **Theorem A.2's generation time through `F1bVH`**: the A.2 inputs
+ **Theorem A.1's generation time through `F1bVH`**: the `A2` inputs
 with `CoreInV2LH` at `Bd = SA2 · vA2²`, `Zw = vA2`, the width side condition, the chain offsets at `c · vA2`
 (`ChOffW vA2`, `chOffW_A2`), a family `G` equal to the generic circuit and `|GwG| + HwG ≤ C · SA2`.
 -/

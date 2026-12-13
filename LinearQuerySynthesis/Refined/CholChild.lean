@@ -6,10 +6,10 @@ import LinearQuerySynthesis.Refined.CholBits
 import LinearQuerySynthesis.Exec.FeedbackStep
 
 /-!
-# The feedback solve by Cholesky decomposition (Appendix H.5)
+# The feedback solve by Cholesky decomposition (Appendix H.3)
 
 The child matrix of a reduction step is `F = A' + B' Z̃ Ω` with `(I - D'Z̃) Ω = C'`. The evaluator
-solves for `Ω` as in Appendix H.5. It rounds `M = D'Z̃` and `C'` down to the mesh `2^{-f}`, forms the
+solves for `Ω` as in Appendix H.3. It rounds `M = D'Z̃` and `C'` down to the mesh `2^{-f}`, forms the
 normal equations `G = (I - M̂)†(I - M̂)` and `B = (I - M̂)† Ĉ` exactly at scale `4^{-f}`, and solves
 `G X = B` for all columns together by the fixed-point Cholesky factorisation and the two
 substitutions of `Refined.CholC` (truncating quotients `rqF`, floor square roots `rsF`).
@@ -207,7 +207,7 @@ noncomputable abbrev xC (f : ℕ) (W : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s
     (bF s k (bRe f (W.toBlocks₂₂ * Zt.get) W.toBlocks₂₁))
     (bF s k (bIm f (W.toBlocks₂₂ * Zt.get) W.toBlocks₂₁))
 
-/-- **The Cholesky solve of the feedback system** (Appendix H.5), as Gaussian rationals on the mesh
+/-- **The Cholesky solve of the feedback system** (Appendix H.3), as Gaussian rationals on the mesh
 `2^{-f}`: the integer parts of `xC` divided by `2^f`. -/
 noncomputable def solveC (f : ℕ) (W : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (Zt : QArr s s) :
     Matrix (Fin s) (Fin k) QC :=
@@ -315,7 +315,7 @@ theorem col_err_le {Mh : Matrix (Fin s) (Fin s) ℂ} (hMn : ‖Mh‖ ≤ 5 / 8)
       ≤ 2 / (3 / 8) ^ 2 * (12 * s * u + 104 * s * u) := by gcongr
     _ ≤ 1650 * s * u := by nlinarith
 
-/-- **The Cholesky feedback update is accurate** (Appendix H.5). With `‖Z‖ ≤ 1`, outer blocks of the
+/-- **The Cholesky feedback update is accurate** (Appendix H.3). With `‖Z‖ ≤ 1`, outer blocks of the
 stored matrix of norm at most `17/16`, `‖D'‖ ≤ 9/16`, `‖Z̃ - Z‖ ≤ 1/16` and `(k + s)·2^{-f} ≤ 2^{-16}`,
 the computed update is within `20‖Z̃ - Z‖ + 2000(k+s)²·2^{-f} + 2k·2^{-b}` of `F_{W'}(Z)`. -/
 theorem feedbackC_err {W : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC}

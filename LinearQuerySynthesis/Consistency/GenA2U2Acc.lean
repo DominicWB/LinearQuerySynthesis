@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
 import LinearQuerySynthesis.Consistency.GenA2HalfAngle6
 
-/-! # Theorem A.2, generation: the computed constants of the terminal and their accuracy -/
+/-! # Theorem A.1, generation: the computed constants of the terminal and their accuracy -/
 
 /-!
 * `rnd_ok`: an `r`-bit rounding of a rational within `2^{-r}/2` (strictly) of `t`, `|t| ≤ 1`, meets the
@@ -54,7 +54,7 @@ def abE (r E : ℕ) (j : Fin E) : ℤ × ℤ :=
 
 /-! #### Computed constants of the terminal
 
-Computes the terminal attenuation and Givens constants (Appendix H.4,
+Computes the terminal attenuation and Givens constants (Appendix H.2,
 "target-independent attenuation constants are computable in polynomial time"). -/
 
 /-- `(T_n(x), T_{n+1}(x))`, the Chebyshev polynomials by their recurrence. -/

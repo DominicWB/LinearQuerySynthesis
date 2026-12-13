@@ -2,7 +2,7 @@ import LinearQuerySynthesis.Consistency.UniformQGen.W3g.NumCore
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
 /-!
-The top circuit of Theorem A.2 is `ecompile (Explicit.convA lw) os`: every gate of `os` on the
+The top circuit of Theorem A.1 is `ecompile (Explicit.convA lw) os`: every gate of `os` on the
 register wires, every lookup of tag `t` into the wires `tgt` replaced by one query between the
 input gates of its site (`siteIn`: exchange the target with the word buffer, compute the address
 `convA lw t`, prepare the response, Hadamards on the buffer) and the output gates (`siteOut`).

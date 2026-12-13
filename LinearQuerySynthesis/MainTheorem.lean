@@ -7,7 +7,7 @@ import LinearQuerySynthesis.ScalarReduction
 import Mathlib.NumberTheory.Bertrand
 
 /-!
-# Theorem A.1: one target-independent oracle circuit `C_{n,p}`
+# Equal-register synthesis: one target-independent oracle circuit `C_{n,p}`
 
 * `topW_of_levelSpec`: the top level of the recursion as a word circuit, with the data register
   `Fin N` exchanged into the index register (and back); its words `G U'` are computed from a
@@ -23,7 +23,7 @@ import Mathlib.NumberTheory.Bertrand
   `128`), the top level has error `α₀ ≤ ε/8`, `ε = 2^{-(p+1)}`, and input tolerance
   `2^{-799(n+p+1)}` (`τ₀ 16^{-J}`).
 * `entry_tol`: entries supplied to `800(n+p+1)` bits give operator-norm error `2^{-799(n+p+1)}`.
-* **`oracle_synthesis`** (Theorem A.1, query, width, accuracy and precision part): for every `n`
+* **`oracle_synthesis`** (equal-register construction, query, width, accuracy and precision part): for every `n`
   and `p` there is **one** oracle circuit `C` on a finite address set `A`, with unitary gates and
   at most `4680 n + 106` Boolean queries, and a map `F` from supplied matrices to Boolean functions
   `A → ZMod 2`, such that for **every** unitary `U` on `n` qubits and every `U'` whose entries are
@@ -411,7 +411,7 @@ end Schedule
 
 section Main
 
-/-- `ℓ = 1 + p + ⌈log₂(n + 1)⌉`, the length parameter of the width bound of Theorem A.1. -/
+/-- `ℓ = 1 + p + ⌈log₂(n + 1)⌉`, the length parameter of the width bound of the equal-register construction. -/
 def ellN (n p : ℕ) : ℕ := 1 + p + Nat.clog 2 (n + 1)
 
 theorem one_le_clog_succ {x : ℕ} (hx : 1 ≤ x) : 1 ≤ Nat.clog 2 (x + 1) := by
@@ -764,7 +764,7 @@ theorem levelSpec_top (n p : ℕ) : ∃ J L K₁ K₂ w : ℕ, J ≤ 180 * n ∧
     rw [← hε]
     exact hchain.mono hacc htol
 
-/-- **Theorem A.1** (queries, width, accuracy and input precision, for the target-independent
+/-- **Equal-register synthesis** (queries, width, accuracy and input precision, for the target-independent
 circuit `C_{n,p}`). For every `n` and `p` there is one oracle circuit `C` on a finite address set
 `A`, whose gates are fixed unitaries and which makes at most `4680 n + 106` Boolean queries
 `O_f |a, b⟩ = |a, b ⊕ f(a)⟩`, whose register and addresses fit in
@@ -813,7 +813,7 @@ theorem oracle_synthesis (n p : ℕ) :
   rw [e] at hf
   exact hf
 
-/-- **Theorem A.1 with exact entries**: the same circuit, and for every unitary `U` the oracle
+/-- **Equal-register synthesis with exact entries**: the same circuit, and for every unitary `U` the oracle
 `f_U = F U` of the exact entries. -/
 theorem oracle_synthesis_exact (n p : ℕ) :
     ∃ (A Wk : Type) (_ : Fintype A) (_ : DecidableEq A) (_ : Fintype Wk) (_ : DecidableEq Wk)
@@ -830,7 +830,7 @@ theorem oracle_synthesis_exact (n p : ℕ) :
   exact ⟨A, Wk, iA, jA, iW, jW, w₀, eR, C, hCU, hCq, hCw, hCA, fun U =>
     ⟨F U, hC U U fun i j => by rw [sub_self, norm_zero]; positivity⟩⟩
 
-/-- **Theorem A.1, in diamond norm**: the same circuit, with
+/-- **Equal-register synthesis, in diamond norm**: the same circuit, with
 `‖Tr_W (C[F U'] · C[F U']†) - U · U†‖_⋄ ≤ 2^{-p}` for the diamond norm `Channels.diamondNorm`
 (the supremum over all finite reference systems of the induced trace norms), for every unitary `U`
 and every `U'` with entries within `2^{-800(n+p+1)}` of those of `U`. -/
@@ -852,7 +852,7 @@ theorem oracle_synthesis_diamond (n p : ℕ) :
   exact ⟨A, Wk, iA, jA, iW, jW, w₀, eR, C, F, hCU, hCq, hCw, fun U U' hU' =>
     Channels.diamondNorm_le_ofReal (by positivity) (hC U U' hU')⟩
 
-/-- **Theorem A.1, the clean isometry and the joint channel**: for every `n`
+/-- **Equal-register synthesis, the clean isometry and the joint channel**: for every `n`
 and `p` there is one oracle circuit `C` with at most `3(4680 n + 106)` queries and register in
 `464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)` bits and a map `F` from supplied matrices to oracles such
 that for every unitary `U` and every `U'` with entries within `2^{-800(n+p+1)}` of those of `U`,

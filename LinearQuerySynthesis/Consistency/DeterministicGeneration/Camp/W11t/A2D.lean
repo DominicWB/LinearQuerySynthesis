@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1k.GenAB
 
 set_option autoImplicit false
 
-/-! # Theorem A.2 generation time for `oracleCircD` -/
+/-! # Theorem A.1 generation time for `oracleCircD` -/
 
 namespace LinearQuerySynthesis
 

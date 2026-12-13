@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D12.GenV
 set_option autoImplicit false
 
 /-!
-# The generation time of Theorem A.2, `O(S v²)`, through `GenOfV`
+# The generation time of Theorem A.1, `O(S v²)`, through `GenOfV`
 
 The environment generators, level loading, numbers and sources at `BdA2` enter through the fields
 `tmpl`, `src`, `nums` of `TStageInV` and `dec`, `ad`, `lv`, `nums` of `CoreInV`.
@@ -50,7 +50,7 @@ theorem size_lt_pow_vA2 (C n p : ℕ) : C * SA2 n p + n + p < 2 ^ ((C + 3) * vA2
     _ = 2 ^ ((C + 3) * vA2 n p) := by rw [← pow_mul, mul_comm]
 
 /--
- **Theorem A.2's generation time `O(S v²)`** from the generic composition `GenOfV` at `Zw = vA2`, `Bd = BdA2`, the first-stage inputs
+ **Theorem A.1's generation time `O(S v²)`** from the generic composition `GenOfV` at `Zw = vA2`, `Bd = BdA2`, the first-stage inputs
 `CoreInV`, the four later-stage inputs `TStageInV` (terminal slot `STA`, column slot `SCA`, row stage `SRB`,
 permutation stage `SQ`), `GenOfV`'s width side condition at `vA2`, and `|GwG| + HwG ≤ C · SA2` for `n ≥ 1`.
 -/

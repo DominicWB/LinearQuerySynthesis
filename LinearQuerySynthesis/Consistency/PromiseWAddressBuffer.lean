@@ -37,7 +37,7 @@ section Main
 variable (n p : ℕ)
 
 /--
- **Theorem A.1 in elementary gates with the query on an address buffer: the clean block.** For
+ **Equal-register synthesis in elementary gates with the query on an address buffer: the clean block.** For
 every `n`, `p` and rotation words `wd` within `η` (of length at most `Lw`): one elementary circuit
 `ops` (gates `H`, `T`, `T†`, `CNOT` and `26 J + 106` Boolean queries) on at most `widthA n p` wires
 with at most `gatesA n p Lw` elementary gates, and `n` data wires `dW`, such that for every unitary
@@ -351,7 +351,7 @@ theorem qOracleA_compileC_w (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.
   exact ⟨h1, h2, h3, fun a => (h4 a).trans (hb4 a).symm⟩
 
 /--
- **Theorem A.1 in elementary gates with the query on an address buffer**: the circuit of
+ **Equal-register synthesis in elementary gates with the query on an address buffer**: the circuit of
 `thm11_elementary_addr_block`; the channel that discards the workspace is within diamond norm
 `4 (2^{-(p+1)}/8 + εE n p η)` of `ρ ↦ U ρ U†`.
 -/
@@ -428,7 +428,7 @@ theorem thm11_elementary_addr_block_rz_w (hRz : RzSynth) : ∃ (c : ℝ) (k : �
   linarith
 
 /--
- **Theorem A.1 in elementary gates with the query on an address buffer and the rotation
+ **Equal-register synthesis in elementary gates with the query on an address buffer and the rotation
 synthesis.** The circuit and counts of `thm11_elementary_addr_block_rz`; the channel that discards
 the workspace is within diamond norm `2^{-p}` of `ρ ↦ U ρ U†`.
 -/

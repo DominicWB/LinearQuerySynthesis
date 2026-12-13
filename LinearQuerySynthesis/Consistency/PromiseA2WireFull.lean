@@ -10,7 +10,7 @@ import LinearQuerySynthesis.Consistency.PromiseA2WireRowO
 import LinearQuerySynthesis.Consistency.PromiseA2WireRowR
 import LinearQuerySynthesis.Consistency.PromiseA2WireTerm
 
-/-! # Theorem A.2 under the operator tolerance: the declarations of `Refined/WireFull.lean` re-threaded -/
+/-! # Theorem A.1 under the operator tolerance: the declarations of `Refined/WireFull.lean` re-threaded -/
 
 /-! ## `LinearQuerySynthesis.Refined.WireFull` re-threaded at `tolW` -/
 /-

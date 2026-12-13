@@ -7,7 +7,7 @@ import LinearQuerySynthesis.Elem.RzGen
 import LinearQuerySynthesis.Gen.QOracleC
 
 /-!
-# Theorem A.1 in elementary gates: three calls, with the queried function generated
+# Equal-register synthesis in elementary gates: three calls, with the queried function generated
 
 `thm11_elementary_amp` with, on the classical side, **the generated queried function**: the
 address adapter of the circuit is `convGs` of explicit coefficients `cf` (in the order `eIn`), and
@@ -39,7 +39,7 @@ namespace Elem
 
 open Matrix SLC
 
-/-- **Theorem A.1 in elementary gates: three calls at the precision parameter `p`, with the queried
+/-- **Equal-register synthesis in elementary gates: three calls at the precision parameter `p`, with the queried
 function generated on the classical side.** The statement of `thm11_elementary_amp`, and a list
 `cs` of the `n_In` adapter coefficients such that, for every input `U_in` with entries in
 `DyC (Prm.inExp n p)` within `2^{-800(n+p+1)}` of those of `U`, the counted generator

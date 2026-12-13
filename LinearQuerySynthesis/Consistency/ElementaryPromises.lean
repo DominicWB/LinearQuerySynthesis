@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.PromiseD2W
 
-/-! # Theorem A.1 in elementary gates: one witness under both input promises -/
+/-! # The refined circuit in elementary gates: one witness under both input promises -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
 
@@ -16,9 +16,9 @@ namespace RS
 
 open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA
 
-/-- **Theorem A.1 in elementary gates, one witness for both input promises** (both input promises): the circuit, counts and oracle of `thm_main_elementary`, with the three
+/-- **The refined circuit in elementary gates, one witness for both input promises** (both input promises): the circuit, counts and oracle of `thm_main_elementary`, with the three
 guarantees at `ε = 2^{-p}` both under the package's entrywise promise `2^{-800(n+p+1)}` and under the
-manuscript's coordinate promise `τ/(2N)` (Section E.6.3, `τ = 16^{-(J+1)} e_mat`). -/
+manuscript's coordinate promise `τ/(2N)` (Appendix E.6.2, `τ = 16^{-(J+1)} e_mat`). -/
 theorem thm_main_elementary_promises (n p : ℕ) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p (rCh n p)) A)))

@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Elem.UnifEG
 import LinearQuerySynthesis.Consistency.AddressBuffer
 
-/-! # Theorem A.1: the clean block with the rotation words of the cited synthesis (no supplied words) -/
+/-! # Equal-register synthesis: the clean block with the rotation words of the cited synthesis (no supplied words) -/
 
 /-!
 ## Discharging the supplied rotation words `WordsOK` from `RzSynth`
@@ -34,7 +34,7 @@ namespace Elem
 
 open Matrix SLC
 
-/-- **Theorem A.1 in elementary gates with the compiled Boolean oracle: the clean block, with the
+/-- **Equal-register synthesis in elementary gates with the compiled Boolean oracle: the clean block, with the
 rotation synthesis.** `thm11_elementary_bit_block` with the rotation words of `RzSynth` at the
 precision `ηE n p` (no words are supplied): there are `c ≥ 0` and `k` such that for every `n`, `p`,
 with words of length at most `ℓ = ⌈c (4n + 5p + 65)^k⌉`, the circuit, data wires and adapter of

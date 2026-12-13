@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Elem.ChainE
 
 /-!
-# Theorem A.1 in elementary gates
+# Equal-register synthesis in elementary gates
 
-* `ppT`, `ppT_ok`: the preparation parameters of Theorem A.1 (`Prm`); `εE`: the elementary error
+* `ppT`, `ppT_ok`: the preparation parameters for the equal-register construction (`Prm`); `εE`: the elementary error
   for rotation words within `η`.
-* **`levelSpecE_top`**: at the parameters of Theorem A.1, the level-`J` circuit with an elementary
+* **`levelSpecE_top`**: at the equal-register parameters, the level-`J` circuit with an elementary
   word circuit implementing it within `εE n p η`, with `nRE` register wires, `nPE` pool wires and
   `gE` gates for rotation words of length at most `Lw`; `widthE`, `gatesE`: the wires and the gates
   of the compiled circuit.
@@ -22,7 +22,7 @@ import LinearQuerySynthesis.Elem.ChainE
   unitary `U` on `n` qubits and every `U'` with entries within `2^{-800(n+p+1)}`.
 * `CηE`, `CbE`, `εE_le`: `εE n p η ≤ η CηE + CbE`; `CbE_le`: the stored flag angles contribute at
   most `2^{-(p+1)}/16`; `ηE`, **`εE_ηE`**: at the rotation precision `ηE n p`, `εE ≤ 2^{-(p+1)}/8`.
-  The counts are bounded and Theorem A.1 is stated with the rotation synthesis in `Elem/CountE.lean`.
+  The counts are bounded and the equal-register result is stated with the rotation synthesis in `Elem/CountE.lean`.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
@@ -43,7 +43,7 @@ section Params
 
 variable (n p : ℕ)
 
-/-- **The preparation parameters of Theorem A.1**: the label width `K₁`, the offset bits `qQ`, the
+/-- **The preparation parameters for the equal-register construction**: the label width `K₁`, the offset bits `qQ`, the
 record width `K₂`, the interval width `Kh`, the flag residue `bF` and the phase bits `D + 3`. -/
 def ppT : PPar := ⟨Prm.K₁ n p, Prm.qQ n p, Prm.K₂ n p, Prm.Kh n p, Prm.bF n p, Prm.D n p + 3⟩
 
@@ -72,10 +72,10 @@ theorem ppT_hK : 0 < (ppT n p).K₁ := by
   have : 1 ≤ 2 ^ n := Nat.one_le_two_pow
   nlinarith
 
-/-- The degree bits of the stages of Theorem A.1. -/
+/-- The degree bits of the stages of the equal-register construction. -/
 def mbT : ℕ := Nat.clog 2 (Prm.L n p + 1)
 
-/-- **The elementary error of Theorem A.1** for rotation words within `η`: the terminal and `J`
+/-- **The elementary error of the equal-register construction** for rotation words within `η`: the terminal and `J`
 stages. -/
 noncomputable def εE (η : ℝ) : ℝ :=
   tErr (tUnErr (ppT n p) (Prm.d₀ n) η) 26 +
@@ -89,33 +89,33 @@ section Counts
 
 variable (n p : ℕ)
 
-/-- The register wires of Theorem A.1: the terminal's and the `J` stages' encoder registers. -/
+/-- The register wires of the equal-register construction: the terminal's and the `J` stages' encoder registers. -/
 noncomputable abbrev nRE : ℕ := nRmax (ppT n p) (Prm.KM n p) (Prm.L n p) (mbT n p) (Prm.J n)
 
-/-- The pool wires of Theorem A.1: the terminal's and the `J` stages' pools. -/
+/-- The pool wires of the equal-register construction: the terminal's and the `J` stages' pools. -/
 noncomputable abbrev nPE : ℕ :=
   Fintype.card (TPool (ppT n p)) +
     Prm.J n * poolB (ppT n p) (Prm.KM n p) (Prm.L n p) (mbT n p) (nRE n p)
 
-/-- The gates of the elementary word circuit of Theorem A.1, for rotation words of length at most
+/-- The gates of the elementary word circuit of the equal-register construction, for rotation words of length at most
 `Lw`. -/
 noncomputable abbrev gE (Lw : ℕ) : ℕ :=
   trmB (ppT n p) (Prm.d₀ n) Lw 26 +
     Prm.J n * stGB (ppT n p) (Prm.KM n p) (Prm.L n p) (mbT n p) Lw (nRE n p)
 
-/-- **The wires of Theorem A.1 in elementary gates**: the level wires, the buffer of the lookups and
+/-- **The wires of the equal-register construction in elementary gates**: the level wires, the buffer of the lookups and
 the one-hot tag addresses, one ancilla. -/
 noncomputable abbrev widthE : ℕ :=
   nRE n p + nPE n p + ((ppT n p).K₁ + (ppT n p).KW + (Prm.J n + 1) * 8) + 1
 
-/-- **The elementary gates of Theorem A.1**: the word circuit and the compiled lookups. -/
+/-- **The elementary gates of the equal-register construction**: the word circuit and the compiled lookups. -/
 noncomputable abbrev gatesE (Lw : ℕ) : ℕ :=
   gE n p Lw + (26 * Prm.J n + 106) * (2 * (19 * (3 * ((ppT n p).K₁ + (ppT n p).KW) + 1) + 7 +
     ((ppT n p).K₁ + (ppT n p).KW)))
 
 end Counts
 
-/-- **The top level of Theorem A.1 in elementary gates**: the level-`J` circuit of
+/-- **The top level of the equal-register construction in elementary gates**: the level-`J` circuit of
 `levelSpecF_top` (error `2^{-(p+1)}/8` for inputs within `2^{-799(n+p+1)}`) with an elementary word
 circuit implementing it within `εE n p η`, for rotation words within `η` of length at most `Lw`. -/
 theorem levelSpecE_top (n p : ℕ) {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}
@@ -235,9 +235,9 @@ theorem block_of_impl {Y W X : Type*} [Fintype Y] [DecidableEq Y] [Fintype W] [D
         exact mul_le_mul hn3 hI (norm_nonneg _) zero_le_one
     _ = ε := by ring
 
-/-! ### Theorem A.1 -/
+/-! ### Equal-register synthesis -/
 
-/-- **Theorem A.1 in elementary gates** (queries and accuracy). For every `n`, `p` and rotation
+/-- **Equal-register synthesis in elementary gates** (queries and accuracy). For every `n`, `p` and rotation
 words `wd` within `η` there is one elementary circuit `ops` (gates `H`, `T`, `T†`, `CNOT` and
 Boolean queries) on the wires `CW Wr K A`, an injection `cl` of the data into its clean basis
 states, and a map `F` from supplied matrices to Boolean functions of the query address, such that
@@ -381,7 +381,7 @@ theorem CbE_le : CbE n p ≤ (1 / 2 : ℝ) ^ (p + 1) / 16 := by
         gcongr
     _ ≤ B * 2 ^ 98 := by nlinarith
 
-/-- The rotation precision of Theorem A.1. -/
+/-- The rotation precision of the equal-register construction. -/
 noncomputable def ηE : ℝ := (1 / 2 : ℝ) ^ (p + 1) / (16 * (CηE n p + 1))
 
 theorem ηE_pos : 0 < ηE n p := by

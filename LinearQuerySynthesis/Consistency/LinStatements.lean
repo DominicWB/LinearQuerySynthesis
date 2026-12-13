@@ -468,7 +468,7 @@ theorem card_decLA_generic (K D : ℕ) : Fintype.card (LBsA K) ≤ 44 * K + 90 :
 
 /-! ### Preparation gates for general parameters
 
-Shared by Corollary D.2 and the linear-ancilla route for Theorem A.1.
+Shared by Corollary D.2 and the linear-ancilla route for the equal-register construction.
 
 The register of Corollary D.2 is the preparation register `Elem.pEnc` of `Elem/PrReg.lean` at the
 parameters `ppD D e` (definitionally: `ppD_reg` below), so each linear gate is built ONCE for

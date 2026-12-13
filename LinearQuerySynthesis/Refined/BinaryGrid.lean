@@ -10,27 +10,27 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
 /-!
-# The binary phase grid (Appendix H.3, `subsec:binary-grid`)
+# The binary phase grid (Appendix H.1, `subsec:binary-grid`)
 
-The refined construction replaces the `L + 1` equal cyclic registers of Theorem A.1 by one degree
+The refined construction replaces the `L + 1` equal-length cyclic registers by one degree
 register of modulus `2^{e_*}`, `e_* = ⌈log₂(2L + 1)⌉`, and, for each `1 ≤ u ≤ L`, `m` registers of
-modulus `2^{e_u}`, `e_u = 1 + ⌊log₂(L/u)⌋` (Eq. (H.20)). The label `i` of an eliminated coordinate
+modulus `2^{e_u}`, `e_u = 1 + ⌊log₂(L/u)⌋` (Eq. (H.1)). The label `i` of an eliminated coordinate
 is a nonzero field element `α_i` of a field of characteristic two with `m` binary coordinates; its
 frequency has degree coordinate one and coordinate `(u, h)` equal to bit `h` of `α_i^{2u-1}`.
 
-* `BGrid L m`: the grid; `chiB w z` its characters (Eq. (H.21)) with multiplication
+* `BGrid L m`: the grid; `chiB w z` its characters (Eq. (H.2)) with multiplication
   (`chiB_add_left`) and orthogonality (`sum_chiB_mul_star`).
 * `freqB`, `msFreqB`: the frequency of a label and of a multiset of labels.
 * `msFreqB_ne_of_card_ne`: different degrees through `2L` give different frequencies
   (`2^{e_*} > 2L`).
 * **`msFreqB_injective`**: two multisets of at most `L` labels with the same frequency coincide.
-  The proof follows the bitwise reconstruction of H.3: given the multiplicities modulo `2^j`, the
+  The proof follows the bitwise reconstruction of H.1: given the multiplicities modulo `2^j`, the
   registers with `e_u > j` give the odd power sums `S_{2u-1}` (`u ≤ ⌊L/2^j⌋`) of the labels whose
   multiplicity has bit `j` set, squaring gives the even ones, and two sets of at most `⌊L/2^j⌋`
   labels with equal power sums `S_1, …, S_{2⌊L/2^j⌋}` coincide: their symmetric difference has
   vanishing power sums, so it is empty by the Vandermonde determinant (`eq_empty_of_powerSums`).
-* `sum_eu_lt`, `sum_eu_sq_lt`: `∑_{u=1}^L e_u < 2L` and `∑_{u=1}^L e_u² < 6L` (Eqs. (H.25),
-  (H.26)) for `L ≥ 1`, by counting the `j` with `2^j u ≤ L`.
+* `sum_eu_lt`, `sum_eu_sq_lt`: `∑_{u=1}^L e_u < 2L` and `∑_{u=1}^L e_u² < 6L` (Eqs. (H.6),
+  (H.7)) for `L ≥ 1`, by counting the `j` with `2^j u ≤ L`.
 -/
 
 open Finset
@@ -65,7 +65,7 @@ abbrev BGrid (L m : ℕ) := ZMod (2 ^ estar L) × ((u : Fin L) → Fin m → ZMo
 variable {L m : ℕ}
 
 /-- The character `χ_w(z) = exp(2πi [w₀z₀/2^{e_*} + ∑_{u,h} w_{u,h} z_{u,h}/2^{e_u}])`
-(Eq. (H.21)). -/
+(Eq. (H.2)). -/
 noncomputable def chiB (w z : BGrid L m) : ℂ :=
   ZMod.stdAddChar (w.1 * z.1) * ∏ u, ∏ h, ZMod.stdAddChar (w.2 u h * z.2 u h)
 
@@ -178,7 +178,7 @@ theorem msFreqB_snd (μ : Multiset (Fin s)) (u : Fin L) (h : Fin m) :
     rw [ih]
     simp [freqB, bitB]
 
-/-- **Degree separation** (H.3): different degrees through `2L` give different frequencies. -/
+/-- **Degree separation** (H.1): different degrees through `2L` give different frequencies. -/
 theorem msFreqB_ne_of_card_ne {μ ν : Multiset (Fin s)} (hμ : Multiset.card μ ≤ 2 * L)
     (hν : Multiset.card ν ≤ 2 * L) (hne : Multiset.card μ ≠ Multiset.card ν) :
     msFreqB (L := L) coord α μ ≠ msFreqB coord α ν := by
@@ -359,7 +359,7 @@ theorem card_filter_bit_le (μ : Multiset (Fin s)) (k : ℕ) :
         rw [Multiset.mem_toFinset] at hj
         exact Multiset.count_eq_zero.2 hj
 
-/-- **Multiset recovery through degree `L`** (H.3). In a field of characteristic two with
+/-- **Multiset recovery through degree `L`** (H.1). In a field of characteristic two with
 injective additive binary coordinates, distinct nonzero labels give frequencies that determine
 every multiset of at most `L` labels. -/
 theorem msFreqB_injective [CharP F 2] (hcoord : Function.Injective coord)
@@ -537,7 +537,7 @@ theorem arith_geom_half_sum (J : ℕ) :
   | zero => simp; norm_num
   | succ J ih => rw [Finset.sum_range_succ, ih, pow_succ]; push_cast; ring
 
-/-- **Eq. (H.25)**: `∑_{u=1}^L e_u < 2L` for `L ≥ 1`. -/
+/-- **Eq. (H.6)**: `∑_{u=1}^L e_u < 2L` for `L ≥ 1`. -/
 theorem sum_eu_lt {L : ℕ} (hL : 1 ≤ L) : ∑ u ∈ Icc 1 L, eu L u < 2 * L := by
   rw [sum_eu_eq]
   have h : ((∑ j ∈ range (L + 1), L / 2 ^ j : ℕ) : ℝ) < 2 * L := by
@@ -553,7 +553,7 @@ theorem sum_eu_lt {L : ℕ} (hL : 1 ≤ L) : ∑ u ∈ Icc 1 L, eu L u < 2 * L :
           nlinarith
   exact_mod_cast h
 
-/-- **Eq. (H.26)**: `∑_{u=1}^L e_u² < 6L` for `L ≥ 1`. -/
+/-- **Eq. (H.7)**: `∑_{u=1}^L e_u² < 6L` for `L ≥ 1`. -/
 theorem sum_eu_sq_lt {L : ℕ} (hL : 1 ≤ L) : ∑ u ∈ Icc 1 L, eu L u ^ 2 < 6 * L := by
   rw [sum_eu_sq_eq]
   have h : ((∑ j ∈ range (L + 1), (2 * j + 1) * (L / 2 ^ j) : ℕ) : ℝ) < 6 * L := by

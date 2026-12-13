@@ -32,7 +32,7 @@ and bit written to the output tape is charged by `IBC.Prog.run`.
   `Sec6.FlagRotProof.RzSynthesis`, and `Elem.RzGen` (with actual `IBC` execution cost).
 * Elementary endpoint corollaries parameterized by `Cited.VMW_PolyTimeGen` for the
   equal-register elementary circuits, dense state preparation, and Appendix F labelled
-  columns. Note that the refined lookup-based constructions of Theorems A.1 and A.2
+  columns. Note that the refined lookup-based constructions for Theorem A.1 and its corollaries
   (`Refined.RS.*`) use exact lookup-based circuits and require no rotation-synthesis
   hypothesis at all.
 -/
@@ -508,7 +508,7 @@ end Cited
 
 /-! ### Elementary endpoint corollaries parameterized by `Cited.VMW_PolyTimeGen`
 
-Note: the refined lookup-based constructions of Theorems A.1 and A.2 (`Refined.RS.*`) use
+Note: the refined lookup-based constructions for Theorem A.1 and its corollaries (`Refined.RS.*`) use
 exact lookup-based circuits in `{H, T, T†, CNOT}` and need no rotation-synthesis
 hypothesis at all. The corollaries below cover the equal-register elementary endpoints,
 dense state preparation, and Appendix F labelled-column endpoints that do consume

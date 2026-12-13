@@ -15,7 +15,7 @@ wires of a stage `O(X²)`, and so on.
 * `EnvP.stGX_le`: the gates of one stage, besides its child's, are at most `8400000 X⁴`;
   `EnvP.gCX_le`: the gates of the word circuit of level `J ≤ X` are at most `2^31 X⁵ - 2^20 X²`;
 * `EnvP.wRX_le`, `EnvP.wPX_le`: its register wires are at most `5 X³`, its pool wires `4500 X⁵`.
-* At the parameters of Theorem A.2, with `X = V = 16384 (n + p + 1) + r` (`envP_top`):
+* At the parameters of Theorem A.1, with `X = V = 16384 (n + p + 1) + r` (`envP_top`):
   **`gatesW_le`**: at most `2^31 V⁵` elementary gates; **`qubitsW_le`**: at most `2^13 V⁵` qubits;
   **`refined_wire_final_poly`**: `refined_wire_final` with these envelopes.
 
@@ -543,7 +543,7 @@ theorem wPX_le {J : ℕ} : wPX K₁ q Kh r β L nR J ≤ 4500 * X ^ 5 := by
 
 end EnvP
 
-/-! ### At the parameters of Theorem A.2 -/
+/-! ### At the parameters of Theorem A.1 -/
 
 section Top
 
@@ -559,7 +559,7 @@ theorem Kh_pow_le : 2 ^ Prm.Kh n p ≤ 2 * Prm.qQ n p + 1 := by
     congr 1
   omega
 
-/-- **The envelope at the parameters of Theorem A.2**, with `X = V = 16384 (n + p + 1) + r`. -/
+/-- **The envelope at the parameters of Theorem A.1**, with `X = V = 16384 (n + p + 1) + r`. -/
 theorem envP_top :
     EnvP (WireM.V n p r) (Prm.K₁ n p) (Prm.qQ n p) (Prm.Kh n p) r (Prm.D n p + 3) (Prm.L n p)
       (fieldDeg n) := by

@@ -227,7 +227,7 @@ theorem div_two_pow_succ (q x : ℕ) (hx : x < (2 ^ q + 1) ^ 2) :
         rw [Nat.sub_zero, Nat.sub_zero]; ring
       omega
 
-/-- **The width of the refined elementary circuit is within the qubit bound of Theorem A.1**:
+/-- **The width of the refined elementary circuit is within the equal-register qubit bound**:
 the bound `2^32 (J + 1)((n + 1) L + n + p + 1)` of `Refined.RS.refined_wire_sharp_channel` is at
 most `2^45 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`, `ℓ = 1 + p + ⌈log₂(n + 1)⌉`. -/
 theorem refined_width_le_A1 (n p : ℕ) :

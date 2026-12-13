@@ -63,7 +63,7 @@ theorem history_gates_w (hJ : 0 < Prm.J n) (U : Matrix.unitaryGroup (Fin (2 ^ n)
     (Nat.add_le_add_left (Nat.mul_le_mul_left _ (history_sum_le n p)) _)
 
 /--
- **The history circuit within the bound of Eq. (A.9).** Its gate count is at most
+ **The history circuit within the bound of Eq. (A.8).** Its gate count is at most
 `C N² (N + p + 1) (n + p + 1)²` with `C = 32 · 437440 · 11182² + 2`, the form of the manuscript's
 arbitrary-accuracy bound `O(N² (N + log(1/ε)) log²(N/ε))` for `p = ⌈log₂(1/ε)⌉`.
 -/

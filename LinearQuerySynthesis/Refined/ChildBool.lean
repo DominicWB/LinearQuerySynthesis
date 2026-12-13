@@ -18,7 +18,7 @@ import LinearQuerySynthesis.Refined.ChildVal
   `CholE.feedbackC b f V Z̃` at scale `2^b` whenever `(k+s+1)⁴·2^{e+q+2f+b+16} < 2^{w-1}`.
 * `childProg_size`: the program has at most `400(k+s+1)³` instructions, so
   **`child_circuit_gates`**: at most `2 + 12800 w²(k+s+1)³` gates, the `O(d³b²)` count of the
-  dense arithmetic of one stage in Appendix H.5 for `w = O(b)`.
+  dense arithmetic of one stage in Appendix H.3 for `w = O(b)`.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator

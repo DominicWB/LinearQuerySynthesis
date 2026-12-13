@@ -32,7 +32,7 @@ section Main
 
 variable (n p : ℕ)
 
-/-- `Elem.thm11_elementary_addr_block` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_addr_block_w`. -/
+/-- `Elem.thm11_elementary_addr_block` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_addr_block_w`. -/
 theorem thm11_elementary_addr_block_tau {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}
     (hwL : ∀ β, (wd β).length ≤ Lw) :
     ∃ (Wr : Type) (_ : Fintype Wr) (_ : DecidableEq Wr) (nW : ℕ)
@@ -113,7 +113,7 @@ section Endpoints
 
 variable (n p : ℕ)
 
-/-- `Elem.qOracleA_compileC` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qOracleA_compileC_w`. -/
+/-- `Elem.qOracleA_compileC` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qOracleA_compileC_w`. -/
 theorem qOracleA_compileC_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)))
     (U : unitaryGroup (Fin (2 ^ n)) ℂ) (hU : (‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p)) :
     (Gen.compileC n p Uin).cost ≤ 2 ^ 101 * ((2 ^ n) ^ 4 * Prm.Tb n p ^ 23) ∧
@@ -147,7 +147,7 @@ theorem qOracleA_compileC_of_w (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (P
           (Gen.compileC n p Uin).val.2 = qOracleA n p Uin a := by
   exact qOracleA_compileC_w (n := n) (p := p) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU)
 
-/-- `Elem.thm11_elementary_addr_bit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_addr_bit_w`. -/
+/-- `Elem.thm11_elementary_addr_bit` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_addr_bit_w`. -/
 theorem thm11_elementary_addr_bit_tau {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}
     (hwL : ∀ β, (wd β).length ≤ Lw) :
     ∃ (Wr : Type) (_ : Fintype Wr) (_ : DecidableEq Wr) (nW : ℕ)
@@ -192,7 +192,7 @@ theorem thm11_elementary_addr_bit_of_w {wd : ℝ → List OG} {η : ℝ} (hwd : 
 
 end Endpoints
 
-/-- `Elem.thm11_elementary_addr_block_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_addr_block_rz_w`. -/
+/-- `Elem.thm11_elementary_addr_block_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_addr_block_rz_w`. -/
 theorem thm11_elementary_addr_block_rz_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 5 * p + 65 : ℕ) : ℝ) ^ k⌉₊) ∧
@@ -244,7 +244,7 @@ theorem thm11_elementary_addr_block_rz_of_w (hRz : RzSynth) : ∃ (c : ℝ) (k :
             (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ (1 / 2 : ℝ) ^ p / 8 := by
   exact (by obtain ⟨x1, x2, x3, x4⟩ := (thm11_elementary_addr_block_rz_w (hRz := hRz)); exact ⟨x1, x2, x3, (fun n p => (by obtain ⟨x5, x6, x7⟩ := (x4 n p); exact ⟨x5, x6, (by obtain ⟨x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18⟩ := x7; exact ⟨x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, (fun U Uin x19 => x18 U Uin (Prm.tolW_of_entry n p _ Uin x19))⟩)⟩))⟩)
 
-/-- `Elem.thm11_elementary_addr_bit_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_addr_bit_rz_w`. -/
+/-- `Elem.thm11_elementary_addr_bit_rz` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_addr_bit_rz_w`. -/
 theorem thm11_elementary_addr_bit_rz_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 5 * p + 65 : ℕ) : ℝ) ^ k⌉₊) ∧
@@ -293,7 +293,7 @@ theorem thm11_elementary_addr_bit_rz_of_w (hRz : RzSynth) : ∃ (c : ℝ) (k : �
           (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4⟩ := (thm11_elementary_addr_bit_rz_w (hRz := hRz)); exact ⟨x1, x2, x3, (fun n p => (by obtain ⟨x5, x6, x7⟩ := (x4 n p); exact ⟨x5, x6, (by obtain ⟨x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18⟩ := x7; exact ⟨x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, (fun U Uin x19 => x18 U Uin (Prm.tolW_of_entry n p _ Uin x19))⟩)⟩))⟩)
 
-/-- `Elem.thm11_elementary_addr_clean1` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_addr_clean1_w`. -/
+/-- `Elem.thm11_elementary_addr_clean1` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_addr_clean1_w`. -/
 theorem thm11_elementary_addr_clean1_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 5 * (2 * p) + 65 : ℕ) : ℝ) ^ k⌉₊) ∧
@@ -354,7 +354,7 @@ theorem thm11_elementary_addr_clean1_of_w (hRz : RzSynth) : ∃ (c : ℝ) (k : �
           ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4⟩ := (thm11_elementary_addr_clean1_w (hRz := hRz)); exact ⟨x1, x2, x3, (fun n p => (by obtain ⟨x5, x6, x7⟩ := (x4 n p); exact ⟨x5, x6, (by obtain ⟨x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18⟩ := x7; exact ⟨x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, (fun U Uin x19 => x18 U Uin (Prm.tolW_of_entry n (2 * p) _ Uin x19))⟩)⟩))⟩)
 
-/-- `Elem.thm11_elementary_addr_amp` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `thm11_elementary_addr_amp_w`. -/
+/-- `Elem.thm11_elementary_addr_amp` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `thm11_elementary_addr_amp_w`. -/
 theorem thm11_elementary_addr_amp_tau (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,
     ∃ wd : ℝ → List OG,
       (∀ β, (wd β).length ≤ ⌈c * ((4 * n + 5 * p + 65 : ℕ) : ℝ) ^ k⌉₊) ∧

@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.CoefGates
 
 /-!
-# Controlled circuits in elementary gates (Appendix H.4)
+# Controlled circuits in elementary gates (Appendix H.2)
 
-In H.4 an operation is conditioned on an additional bit by controlling its entire gate sequence,
+In H.2 an operation is conditioned on an additional bit by controlling its entire gate sequence,
 overall sign included, so that it is the identity on the inactive branch: a controlled Hadamard by
 conjugating a controlled `σ_z` with `𝓗 = (SH)T(SH)†` (the identity `𝓗 σ_z 𝓗† = H` of the section on
 the uniform elementary-gate implementation), a
@@ -450,7 +450,7 @@ theorem Impl.ctrlC {Y : Type*} [Fintype Y] [DecidableEq Y] {E : Enc Y W} {c : EC
     exact (norm_nonneg _).trans h
   · simpa only [↓reduceIte] using h
 
-/-- **The coefficient rotation conditioned on a bit** (H.4): the controlled round implements
+/-- **The coefficient rotation conditioned on a bit** (H.2): the controlled round implements
 `|0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ (⊕_ρ D_ρ)` on clean wires to `8·2^{-r}`. -/
 theorem ctrlRound_impl {X : Type*} [Fintype X] [DecidableEq X] {r : ℕ} {cw : Fin (2 * r + 5) ↪ X}
     {R : Type*} [Fintype R] [DecidableEq R] (S : Sys r cw R) (k : PK) {c s : R → ℝ}

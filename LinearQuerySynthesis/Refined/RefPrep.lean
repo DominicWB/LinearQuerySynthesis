@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.GradGates
 
 /-!
-# The phase-gradient reference from coefficient rotations (Appendix H.4)
+# The phase-gradient reference from coefficient rotations (Appendix H.2)
 
 The reference `|g_E⟩` of the phase-gradient transforms (`GradG`) factors into `E` qubits, qubit `j`
 being a Hadamard followed by the phase `e^{-2πi 2^j/2^E}` on `|1⟩` (`Gradient.gradState_factor`).
@@ -739,7 +739,7 @@ theorem fourS_norm_le {l : List X} (hnd : l.Nodup) : ‖fourS l‖ ≤ 1 := by
   exact norm_le_one_of_mem_unitaryGroup
     (Submonoid.mul_mem _ (permMat_mem_unitaryGroup _) (fourL_mem_unitaryGroup hnd))
 
-/-- **The binary Fourier transform with the prepared reference** (H.4): the gate list of the
+/-- **The binary Fourier transform with the prepared reference** (H.2): the gate list of the
 transform, conjugated by the reference preparation, implements the bit-reversed Fourier transform on
 the data wires `l` with clean references, with error `2·E·8·2^{-r}`. -/
 theorem refQft_impl {ab : Fin E → ℤ × ℤ} (hab : CoefOK r E ab) {l : List X} (hnd : l.Nodup)

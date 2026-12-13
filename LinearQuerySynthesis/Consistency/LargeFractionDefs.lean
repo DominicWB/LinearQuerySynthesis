@@ -2,7 +2,7 @@
 import LinearQuerySynthesis.Consistency.LargeFractionRows
 import LinearQuerySynthesis.Consistency.ScanGates
 
-/-! ## Appendix H.2: the gate count of the larger-fraction scan, definitions -/
+/-! ## Appendix H.5: the gate count of the larger-fraction scan, definitions -/
 
 set_option autoImplicit false
 
@@ -99,7 +99,7 @@ def g0Ent (p : ℕ) : XE :=
   if p < s * s then (if p / s = p % s then .e (.cst (2 ^ (2 * c))) else .e (.cst 0)) else .e (.cst 0)
 
 /-- `G_{u+1} = G_u - x x†` at `(a, j)`: real part `t = 0`, imaginary part `t = 1`
-("form `G_{j+1} = G_j - x x†`", before Eq. (H.13)). -/
+("form `G_{j+1} = G_j - x x†`", before Eq. (H.28)). -/
 def gEnt (u a j t : ℕ) : XE :=
   if t = 0 then
     .e (.sub (.var (grI m s u a j)) (.add (.mul (.var (yrI s u a)) (.var (yrI s u j)))
@@ -221,7 +221,7 @@ end Entries
 
 `Rr`, `Ri`: numerators of `15 R` at scale `2^b`; `Gr`, `Gi`: numerators of `G_{j+1}` at scale
 `2^{2c}`; `Yr`, `Yi`: numerators of the row at scale `2^c`. The numerators of `R r†`, `r R`, `l`,
-`‖y‖²`, `v_lo v̄_hi` are those of the H.1 stack (`SelC.vrN viN prN piN lN qN pN qiN`), applied to
+`‖y‖²`, `v_lo v̄_hi` are those of the B.1 stack (`SelC.vrN viN prN piN lN qN pN qiN`), applied to
 `15 R`. -/
 
 section Num
@@ -238,9 +238,9 @@ def tN : ℤ :=
   ∑ a ∈ Finset.range s, (SelC.prN s Rr Ri Yr Yi a * zrN s Rr Ri Gr Gi Yr Yi a -
     SelC.piN s Rr Ri Yr Yi a * ziN s Rr Ri Gr Gi Yr Yi a)
 
-/-- The first test of Eq. (H.13): `D₋ > β` iff `x1N ≥ 0` (`S₁ = 2^{b+2c}`). -/
+/-- The first test of Eq. (H.28): `D₋ > β` iff `x1N ≥ 0` (`S₁ = 2^{b+2c}`). -/
 def x1N : ℤ := 135 * 2 ^ (b + 2 * c) - 8 * SelC.lN s Rr Ri Yr Yi - 1
-/-- The second test of Eq. (H.13): `y†(cI + vG_{j+1})y ≤ D₊ D₋` iff `x2N ≥ 0`. -/
+/-- The second test of Eq. (H.28): `y†(cI + vG_{j+1})y ≤ D₊ D₋` iff `x2N ≥ 0`. -/
 def x2N : ℤ :=
   16 * (120 * 2 ^ (b + 2 * c) + SelC.lN s Rr Ri Yr Yi) *
       (120 * 2 ^ (b + 2 * c) - 7 * SelC.lN s Rr Ri Yr Yi) -
@@ -249,7 +249,7 @@ def x2N : ℤ :=
 /-- The denominator `D = 120 S₁ + σ̂ l̃` (`= 120 S₁ (1 + σ l)`), `σ̂ = 1 - 8 acc = 8 σ`. -/
 def DN (acc : ℤ) : ℤ := 120 * 2 ^ (b + 2 * c) + (1 - 8 * acc) * SelC.lN s Rr Ri Yr Yi
 
-/-- **The next numerators of `15 R`, real parts** (the floor of Eq. (H.2) at `2^b`, times 15). -/
+/-- **The next numerators of `15 R`, real parts** (the floor of Eq. (B.4) at `2^b`, times 15). -/
 def nRe15 (acc : ℤ) (a j : ℕ) : ℤ :=
   if a < j then
     15 * ((Rr a j * DN s b c Rr Ri Yr Yi acc - (1 - 8 * acc) * SelC.pN s Rr Ri Yr Yi a j) /
@@ -431,7 +431,7 @@ def LTb (M : ℤ) : ℤ := (2 * (s : ℤ) + 400) * (M * M)
 
 end BoundDefs
 
-/-! ### The parameters in Eqs. (H.12)–(H.13) and the circuit of the scan of the first `16 s` rows -/
+/-! ### The parameters in Eqs. (H.27)–(H.28) and the circuit of the scan of the first `16 s` rows -/
 
 section H2
 

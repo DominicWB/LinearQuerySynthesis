@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.DeterministicQuantum.Camp.D9.OracleA
 import LinearQuerySynthesis.Refined.ChanW
 
-/-! The amplitude route adds the residue term in H.4 to the shared block-error
+/-! The amplitude route adds the residue term in H.2 to the shared block-error
 estimate at channel precision. The resulting coefficient is 11/128. -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker

@@ -18,13 +18,13 @@ circuits, and reference preparations (`Explicit.trmOpsX`, `Explicit.stOpsX`, `Ex
 polynomial-time quantum circuit generator `GenA2.genA2_machine_final` emits the exact same
 output `oE n p` satisfying simultaneously:
 
-* **Theorem A.2 (`refined_wire_gen_D`)**: uniform polynomial-time `IBC.Prog` generation of the
+* **Theorem A.1 (`refined_wire_gen_D`)**: uniform polynomial-time `IBC.Prog` generation of the
   numbered one-call and three-call elementary circuits (`UniformQGen (GoodA2D ...)`), sharp
   elementary-gate and qubit bounds (`2^50 B + 5484 R`, `2^32 B`, `2^52 B + 16452 R`, `2^34 B`),
   address buffer disjoint from the response wire, and classical `IBC.Prog` generation + indexed
   bit evaluation of `WireD.oracleCircD` of size `O(SA2)` under the operator-norm promise
   `Prm.tolW n p`, the coordinate-wise `τ/(2N)` promise, and certified dense inputs.
-* **Theorem A.1 (`thm_main_gen_D`, `thm_main_gen_D_fixed_p_tolW`, and `thm_main_gen_D_fixed_p`)**:
+* **Weaker resource bounds (`thm_main_gen_D`, `thm_main_gen_D_fixed_p_tolW`, and `thm_main_gen_D_fixed_p`)**:
   uniform polynomial-time `IBC.Prog` generation of the same numbered quantum circuit
   (`UniformQGen (GoodA1D ...)`), `O((n+p+1)^3)` elementary gates, `O(qA1 n p)` qubits and address
   width, `O(N^4 (n+p+1)^5)` indexed classical circuit generation (and `O_p(N^3 (n+1)^4)` at fixed
@@ -753,7 +753,7 @@ end ChainTopA
 
 section UniformEndpointsD
 
-/-- Full Theorem A.2 clauses wired to `WireD.oracleCircD`, classical `IBC.Writes` generation
+/-- Full Theorem A.1 clauses wired to `WireD.oracleCircD`, classical `IBC.Writes` generation
 machine `P_C`, single-bit evaluation `BitEval.evalA2`, and sharp elementary-gate and qubit bounds
 directly under the operator-norm promise `Prm.tolW n p` for a given circuit `(os, sel, dW, aw, eR)`
 at all `n, p : ℕ` (coordinate-wise `τ/(2N)` and certified dense inputs follow via
@@ -958,7 +958,7 @@ theorem osE_clausesD_all {P_C : IBC.Prog} {Cgen Ksz Keval : ℕ}
   exact h
 
 /-- Numbered output predicate `GoodA2D`: `o` is a numbered quantum circuit satisfying every
-sharp Theorem A.2 clause wired directly to `WireD.oracleCircD` and the classical generator `P_C`
+sharp Theorem A.1 clause wired directly to `WireD.oracleCircD` and the classical generator `P_C`
 under `Prm.tolW n p`. -/
 def GoodA2D (P_C : IBC.Prog) (Cgen Ksz Keval : ℕ) (n p : ℕ) (o : QOut) : Prop :=
   ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
@@ -978,7 +978,7 @@ def GoodA2D (P_C : IBC.Prog) (Cgen Ksz Keval : ℕ) (n p : ℕ) (o : QOut) : Pro
     ClausesA2D P_C Cgen Ksz Keval n p W A os sel dW aw eR
 
 /-- Numbered output predicate `GoodA1D`: `o` is a numbered quantum circuit satisfying every
-Theorem A.1 clause (`O((n+p+1)^3)` elementary gates, `O(qA1 n p)` qubits and address width,
+`GoodA1D` clause (`O((n+p+1)^3)` elementary gates, `O(qA1 n p)` qubits and address width,
 `O(N^4 (n+p+1)^5)` classical generation time, `O(N^4 (n+p+1)^4)` single-bit evaluation time,
 `O(N^4 (n+p+1)^3)` Boolean gate count, directly under the operator-norm promise `Prm.tolW n p`;
 coordinate-wise `τ/(2N)` and certified dense inputs transfer from `GoodA2D` via
@@ -1136,7 +1136,7 @@ theorem goodA2D_goodA1D {P_C : IBC.Prog} {Cgen Ksz Keval : ℕ} (n p : ℕ) (o :
       _ = (4 * Keval) * ((2 ^ n) ^ 4 * (n + p + 1) ^ 4) := by ring
   · exact hlen.trans (Nat.mul_le_mul_left Ksz (IBC.SA2_le_A1 n p))
 
-/-- **Unified Theorem A.2 endpoint**: one fixed classical `IBC.Prog` `P_C` for `WireD.oracleCircD`
+/-- **Unified Theorem A.1 endpoint**: one fixed classical `IBC.Prog` `P_C` for `WireD.oracleCircD`
 AND one fixed uniform polynomial-time quantum-circuit generator `UniformQGen (GoodA2D P_C ...)`
 whose proof witnesses the same numbered quantum circuit `oE n p` (the exported `UniformQGen`
 type existentially quantifies the emitted circuit), for every `n, p : ℕ` (including
@@ -1151,7 +1151,7 @@ theorem refined_wire_gen_D :
   rw [genA2, genA2G_val]
   exact goodA2D_oE hGen hEv n p
 
-/-- **Unified Theorem A.1 endpoint**: one fixed classical `IBC.Prog` `P_C` for `WireD.oracleCircD`
+/-- **Unified `GoodA1D` endpoint**: one fixed classical `IBC.Prog` `P_C` for `WireD.oracleCircD`
 AND one fixed uniform polynomial-time quantum-circuit generator `UniformQGen (GoodA1D P_C ...)`
 whose proof witnesses the same numbered quantum circuit `oE n p` (the exported `UniformQGen`
 type existentially quantifies the emitted circuit), for every `n, p : ℕ` (including
@@ -1261,13 +1261,13 @@ theorem goodA2D_coord_and_dense {P_C : IBC.Prog} {Cgen Ksz Keval n p : ℕ} {o :
   · have cert := Prm.roundedInput_certified n p U
     exact ⟨cert, hOp (Prm.roundedInput n p U) (cert.paper_operator.trans (Prm.tauMs_le_tolW n p))⟩
 
-/-- **Fixed-accuracy uniform Theorem A.1 endpoint under the general operator-norm promise
+/-- **Fixed-accuracy uniform `GoodA1D` endpoint under the general operator-norm promise
 `Prm.tolW n p` (`O_p(N^3 (n + 1)^4)`, all `n : ℕ`)**: one fixed quantum-circuit generator `P_Q`
 (writing `o` in time `Cq * (n + p + 1)^kq` independently of `U`) and one fixed classical
 oracle-circuit generator `P_C` such that for every fixed `p : ℕ` and every `n : ℕ`, whenever
 `‖Exec.cm (Prm.inQC n p Uin) - U‖ ≤ Prm.tolW n p`, `P_C` writes `WireD.oracleCircD` in
 `O_p(N^3 (n + 1)^4)` indexed bit operations, single-bit evaluation costs `O_p(N^3 (n + 1)^4)`,
-and Boolean circuit size is `O_p(N^3 (n + 1)^2)`, together with all Theorem A.1 quantum bounds. -/
+and Boolean circuit size is `O_p(N^3 (n + 1)^2)`, together with the weaker quantum bounds. -/
 theorem thm_main_gen_D_fixed_p_tolW :
     ∃ (P_Q P_C : IBC.Prog) (Cq kq : ℕ), ∀ p : ℕ, ∃ Cgen_p Ksz_p Keval_p : ℕ, ∀ n : ℕ,
     ∃ (o : QOut),
@@ -1363,12 +1363,12 @@ theorem thm_main_gen_D_fixed_p_tolW :
         Nat.mul_le_mul_left Ksz (IBC.SA2_le_fixed_p n p)
       _ = Ksz * ((p + 1) ^ 3) * ((2 ^ n) ^ 3 * (n + 1) ^ 2) := by ring
 
-/-- **Fixed-accuracy uniform Theorem A.1 endpoint (`O_p(N^3 (n + 1)^4)`, all `n : ℕ`)**:
+/-- **Fixed-accuracy uniform `GoodA1D` endpoint (`O_p(N^3 (n + 1)^4)`, all `n : ℕ`)**:
 one fixed quantum-circuit generator `P_Q` (writing `o` in time `Cq * (n + p + 1)^kq` independently
 of `U`) and one fixed classical oracle-circuit generator `P_C` such that for every fixed `p : ℕ`
 and every `n : ℕ`, at the `τ / (2N)` coordinate promise, `P_C` writes `WireD.oracleCircD` in
 `O_p(N^3 (n + 1)^4)` indexed bit operations, single-bit evaluation costs `O_p(N^3 (n + 1)^4)`,
-and Boolean circuit size is `O_p(N^3 (n + 1)^2)`, together with all Theorem A.1 quantum bounds. -/
+and Boolean circuit size is `O_p(N^3 (n + 1)^2)`, together with the weaker quantum bounds. -/
 theorem thm_main_gen_D_fixed_p :
     ∃ (P_Q P_C : IBC.Prog) (Cq kq : ℕ), ∀ p : ℕ, ∃ Cgen_p Ksz_p Keval_p : ℕ, ∀ n : ℕ,
     ∃ (o : QOut),

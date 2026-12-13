@@ -12,7 +12,7 @@ import LinearQuerySynthesis.Elem.MainE
   tolerances `Good`: error `L_{26} ν + 16 i (4^{-L} + η)` at level `i`, the evaluator trees
   `EvalTree`, the register counts `cRB` and the executable words `WB` of `Evaluator.lean`, the
   elementary error, wires and gates of `levelSpecE_chain`.
-* **`levelSpecEG_top`**: at the parameters of Theorem A.1, the level-`J` circuit with error
+* **`levelSpecEG_top`**: at the equal-register parameters, the level-`J` circuit with error
   `2^{-(p+1)}/8` for every output good at the top (`Good` of the level `J`), the words of the
   oracle `Prm.WTop` (complete: `Prm.WTopX`), and the counts `nRE`, `nPE`, `gE`.
 -/
@@ -117,9 +117,9 @@ theorem levelSpecEG_chain (pp : PPar) (hp : pp.OK) (hKh : flagH pp.Qn < 2 ^ pp.K
 
 end Chain
 
-/-! ### The top level of Theorem A.1 -/
+/-! ### The top level of the equal-register construction -/
 
-/-- **The top level of Theorem A.1 in elementary gates, for any evaluator**: error `2^{-(p+1)}/8`
+/-- **The top level of the equal-register construction in elementary gates, for any evaluator**: error `2^{-(p+1)}/8`
 for every output good at the top, the words of the executable oracle `Prm.WTop`, the elementary
 error `εE n p η` and the counts of `levelSpecE_top`. -/
 theorem levelSpecEG_top (n p : ℕ) {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}

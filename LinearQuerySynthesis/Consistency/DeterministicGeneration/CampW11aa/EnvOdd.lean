@@ -6,7 +6,7 @@ set_option autoImplicit false
 # Odd-power table `envOdd` and irreducibility window `findIrr_window`
 
 Definitions and helper lemma for the finite-field odd-powers generator (`g5_oddPowersA` and
-`g5_oddPowersA_fits`, Appendix H.5, “Decoding at the requested depth”).
+`g5_oddPowersA_fits`, Appendix H.3, “Decoding at the requested depth”).
 -/
 
 namespace LinearQuerySynthesis
@@ -30,7 +30,7 @@ def envOdd (n p : ℕ) : Env where
 
 /-- **The search window of `findIrr`** (proved from the package's `GF2.findIrr_spec`): the first irreducible of
 degree `d` is found among the `2^d` monic candidates `2^d + t`, `t < 2^d`, so its search length is at most
-`2^d = 2^m ≤ 2N` (Appendix H.5, “Decoding at the requested depth”: "Enumerate at most $2^m$ monic binary polynomials of degree $m$"). -/
+`2^d = 2^m ≤ 2N` (Appendix H.3, “Decoding at the requested depth”: "Enumerate at most $2^m$ monic binary polynomials of degree $m$"). -/
 theorem findIrr_window {d : ℕ} (hd : 1 ≤ d) : 2 ^ d ≤ Refined.GF2.findIrr d ∧ Refined.GF2.findIrr d < 2 ^ (d + 1) := by
   have h := (Refined.GF2.findIrr_spec hd).1
   exact ⟨Nat.lt_size.mp (by omega), Nat.size_le.mp (by omega)⟩

@@ -194,7 +194,7 @@ theorem mv_le (e bs b B : ℕ) (hc : k + s + 1 ≤ 2 ^ c) (hB : (B : ℤ) ≤ 2 
   have : (0 : ℤ) ≤ 2 ^ Y := by positivity
   linarith
 
-/-- **The selection condition `Tb`** at the bits of Lemma H.1 is at most `2^{2e + 27c + 205}`. -/
+/-- **The selection condition `Tb`** at the bits of Lemma B.1 is at most `2^{2e + 27c + 205}`. -/
 theorem tb_le (e : ℕ) (hc : k + s + 1 ≤ 2 ^ c) :
     SelC.Tb k s (SelC.Mv k s e (onePassSelBits (k + s)) (onePassMeshBits (k + s) s)
       (SelC.selB k s)) ≤ 2 ^ (2 * e + 27 * c + 205) := by
@@ -509,7 +509,7 @@ theorem Wh_le : Wh n p ≤ 11182 * (n + p + 1) := by
   unfold Wh eP tP Prm.Dτ Prm.inExp
   omega
 
-/-- **The history circuit within the bound of Eq. (A.9).** Its gate count is at most
+/-- **The history circuit within the bound of Eq. (A.8).** Its gate count is at most
 `C N² (N + p + 1) (n + p + 1)²` with `C = 32 · 437440 · 11182² + 2`, the form of the manuscript's
 arbitrary-accuracy bound `O(N² (N + log(1/ε)) log²(N/ε))` for `p = ⌈log₂(1/ε)⌉`. -/
 theorem history_gates_table (hJ : 0 < Prm.J n) (U : Matrix.unitaryGroup (Fin (2 ^ n)) ℂ)

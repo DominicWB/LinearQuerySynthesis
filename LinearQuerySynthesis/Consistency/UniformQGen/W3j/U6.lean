@@ -5,7 +5,7 @@ import LinearQuerySynthesis.Consistency.UniformQGen.W3j.U6Gen
 
 * **`goodA2_oE_of`**: the generator output `oE n p` satisfies `GoodA2` once the explicit chain
   satisfies `ClausesA2` (`osE_clauses`).
-* **`sizes_le_of`**: any circuit satisfying the Theorem A.2 clauses has polynomial wire and gate
+* **`sizes_le_of`**: any circuit satisfying the Theorem A.1 clauses has polynomial wire and gate
   counts in `m = n + p + 1` (`≤ 2^44 m³` wires, `≤ 2^46 m³` three-call wires, `≤ 2^62 m³` and
   `≤ 2^64 m³` operations).
 * **`code_lt_of_good`**: for every output satisfying `GoodA2`, every emitted integer lies strictly
@@ -30,7 +30,7 @@ open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA Elem.GenQ Gen
 
 /-! ### The clauses -/
 
-/-- **The value of the generator has every clause of Theorem A.2**, given the clauses of the
+/-- **The value of the generator has every clause of Theorem A.1**, given the clauses of the
 explicit chain. -/
 theorem goodA2_oE_of (n p : ℕ) (hc : ClausesE n p) : GoodA2 n p (oE n p) := by
   unfold GoodA2
@@ -98,7 +98,7 @@ theorem params_le (n p : ℕ) :
   exact ⟨hJ1, hL, hr, hB, hR⟩
 
 /--
- **The sizes of every circuit with the clauses of Theorem A.2 are polynomial** (the arithmetic of
+ **The sizes of every circuit with the clauses of Theorem A.1 are polynomial** (the arithmetic of
 `thm_main_elementary`), for all wire types `W`, `A` and all `os`, `sel`, `dW`, `aw`, `eR`.
 -/
 theorem sizes_le_of {n p : ℕ} {W A : Type} [Fintype W] [DecidableEq W] [Fintype A] [DecidableEq A]
@@ -211,7 +211,7 @@ theorem flatMap_code_mem {W : Type*} (ν : W → ℕ) (l : List (EOp Unit 1 W)) 
   obtain ⟨o, -, rfl⟩ := ha
   exact code_num_mem ν o x hxa
 
-/-- **Every number written for an output with the clauses of Theorem A.2 is below `2^66 m³`**
+/-- **Every number written for an output with the clauses of Theorem A.1 is below `2^66 m³`**
 (`m = n + p + 1`), for EVERY output `o` with `GoodA2 n p o`. -/
 theorem code_lt_of_good' (n p : ℕ) (o : QOut) (h : GoodA2 n p o) :
     ∀ x ∈ o.code, x < 2 ^ 66 * (n + p + 1) ^ 3 := by

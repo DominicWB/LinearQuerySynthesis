@@ -28,8 +28,8 @@ set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 400000
 
 /--
- **Theorem A.1 in elementary gates with the compiled Boolean oracle, with the gate count of
-Eq. (elementarygatebound).** `thm11_elementary_bit` with the gate count
+ **Equal-register synthesis in elementary gates with the compiled Boolean oracle, with the gate count of
+Eq. (E.34).** `thm11_elementary_bit` with the gate count
 `gatesE n p Lw ≤ 11·10⁹ (J+1)[(J+1) X + X²](b⁴ + Lw)` (`X = XE n p`, `b = bE n p`).
 -/
 theorem thm11_elementary_bit_ms_w (n p : ℕ) {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η)

@@ -5,10 +5,10 @@ import LinearQuerySynthesis.Refined.GateCount
 set_option autoImplicit false
 
 /-!
-# The generators at the budgets of Theorems A.2 and A.1
+# The generators at the budgets of Theorem A.1 and its weaker corollary
 
 * **`bdG_le_A2`** (no hypothesis): `BdG ≤ C · BdA2` with an explicit `C` (`BdA2 = SA2 · vA2²`), so the budget
- fits Theorem A.2 without `BdG_fit` for a generator run once;
+ fits Theorem A.1 without `BdG_fit` for a generator run once;
 * Downstream in `W12p/GenA2b.lean`: `bdG_le_A1` and `genSrcC_A1` (for every `4 ≤ k`), together with the
  specialized source and number generators (`genSrcC_A2`, `genNums3_*`).
 -/
@@ -36,7 +36,7 @@ theorem clog_pow_le (n p : ℕ) : 2 ^ Nat.clog 2 (n + p + 3) ≤ 2 * (n + p + 3)
   omega
 
 set_option maxHeartbeats 1000000 in
-/--  **the generator budget fits Theorem A.2**, with no hypothesis. -/
+/--  **the generator budget fits Theorem A.1**, with no hypothesis. -/
 theorem bdG_le_A2 : ∃ C : ℕ, ∀ n p, BdG n p ≤ C * D12.BdA2 n p := by
   set P4 := PK 4
   set P12 := PK 12

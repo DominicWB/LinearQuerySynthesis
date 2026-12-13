@@ -96,7 +96,7 @@ theorem genTA_cube (T : ℕ) (hT : 1 ≤ T) (g : ℕ) :
   -- `EnvGenZB` preserves the output tape (`s'.out = s.out`).
   exact genTA_tape T hT g b a Zi hb ha hZ n p Uin s hs
 
-/-- The cube budget sits in Theorem A.2's generation budget: `(n + p + 1)³ ≤ SA2 · vA2²`. -/
+/-- The cube budget sits in Theorem A.1's generation budget: `(n + p + 1)³ ≤ SA2 · vA2²`. -/
 theorem bdTA_le_bdA2 (n p : ℕ) : BdTA n p ≤ D12.BdA2 n p := by
   unfold BdTA D12.BdA2 SA2
   have h1 : n + 1 ≤ 2 ^ n := Nat.lt_two_pow_self

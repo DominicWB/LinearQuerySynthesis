@@ -1,9 +1,9 @@
 import LinearQuerySynthesis.Exec.RowSelect
 
 /-!
-# Lemma B.1: the deterministic selection rule in the statement
+# Deterministic selection rule for the moving-barrier lemma
 
-* `Exec.lemma_2_1_rule`: Lemma B.1 (`lem:rows`; Lemma 2.1 in the numbering of the Lean names) with the
+* `Exec.lemma_2_1_rule`: the moving-barrier lemma `lemma_2_1` with the
   rule itself: from the empty set, while fewer than `s` rows are chosen some unused row has exact
   score below one, taking any such row keeps the barrier invariant, and after `s` steps
   `‖Y_I‖² < 8s/d`.
@@ -21,7 +21,7 @@ open Matrix
 
 variable {ρ σ : Type*} [Fintype ρ] [Fintype σ] [DecidableEq ρ] [DecidableEq σ]
 
-/-- **Lemma 2.1 (B.1) with the selection rule.** -/
+/-- **Moving-barrier lemma with the selection rule.** -/
 theorem lemma_2_1_rule (Y : Matrix ρ σ ℂ) (hY : ‖Y‖ ≤ 1) (hs : 1 ≤ Fintype.card σ)
     (hsd : 2 * Fintype.card σ ≤ Fintype.card ρ) :
     BarrierInv Y ∅ ∧

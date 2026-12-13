@@ -31,7 +31,7 @@ section CompiledRefA
 variable (n p r : ℕ)
 
 /--
- **The circuit of Appendix H.4 in elementary gates with queries of the new oracle, the reference
+ **The circuit of Appendix H.2 in elementary gates with queries of the new oracle, the reference
 of the grid transforms prepared once, and its address wires** (`refined_wire_compiled_ref_addr_w` on `Bin.OWA.oracleBitWireA`; error plus `(L₂₆ + 128 J) θ_B`).
 -/
 theorem refined_wire_compiled_ref_addr_wA :
@@ -202,7 +202,7 @@ set_option synthInstance.maxSize 8192 in
 set_option synthInstance.maxHeartbeats 1000000 in
 /--
  **`refined_wire_sharp_channel_addr_w` on the new oracle and
-assembly with the slots**: error `2^{-p}` unchanged; size in the form of Eq. (A.9).
+assembly with the slots**: error `2^{-p}` unchanged; size in the form of Eq. (A.8).
 Generated.
 -/
 theorem refined_wire_sharp_channel_addr_wA :

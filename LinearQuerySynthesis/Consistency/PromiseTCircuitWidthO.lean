@@ -22,7 +22,7 @@ namespace Prm
 
 end Prm
 
-/-- `oracle_synthesis_circuit_O` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_O_w`. -/
+/-- `oracle_synthesis_circuit_O` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_O_w`. -/
 theorem oracle_synthesis_circuit_O_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 3 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × (Bool × Bool) ≃
@@ -123,7 +123,7 @@ theorem oracle_synthesis_circuit_O_of_w (n p : ℕ) :
           ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5, x6, x7⟩ := (oracle_synthesis_circuit_O_w (n := n) (p := p)); exact ⟨x1, x2, x3, x4, x5, x6, (fun U => (fun Uin x8 => (x7 U) Uin (Prm.tolW_of_entry n p _ Uin x8)))⟩)
 
-/-- `oracle_synthesis_circuit_disc_O` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_circuit_disc_O_w`. -/
+/-- `oracle_synthesis_circuit_disc_O` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_circuit_disc_O_w`. -/
 theorem oracle_synthesis_circuit_disc_O_tau (n p : ℕ) :
     ∃ (w₀ : Fin (2 ^ (Prm.widthX n p + 1 - n)))
       (eR : ((Fin (Prm.widthX n p) → ZMod 2) × ZMod 2) × Unit ≃

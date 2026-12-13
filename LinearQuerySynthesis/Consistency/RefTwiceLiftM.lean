@@ -13,7 +13,7 @@ argument needs the same statements for matrices:
 import LinearQuerySynthesis.Consistency.ReferenceTwice
 import LinearQuerySynthesis.Refined.StgW5
 
-/-! # Section H.4: matrices on a part of the wires, for the hybrid argument -/
+/-! # Appendix H.2: matrices on a part of the wires, for the hybrid argument -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
 

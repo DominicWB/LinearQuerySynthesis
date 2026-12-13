@@ -4,14 +4,14 @@ import LinearQuerySynthesis.Refined.ChainWord
 import LinearQuerySynthesis.Refined.AddrChain
 import LinearQuerySynthesis.Refined.AddrVal
 
-/-! # Theorem A.2: the leaves of the promise re-threading (evaluator, history circuit, address chain) -/
+/-! # Theorem A.1: the leaves of the promise re-threading (evaluator, history circuit, address chain) -/
 
 /-!
-## the leaves of Theorem A.2 at the level tolerance `sT aW τ₀`
+## the leaves of Theorem A.1 at the level tolerance `sT aW τ₀`
 
 * `Bin.qTreeB_good_tl`, `ChainC.chain_parts_tl`, `ChainC.chain_circuit_pos_tl`, `AddrS.hist_inv_tl`:
   any level tolerance `tl` with `tl ≤ τ₀` and `16 tl(l+1) + 2^{-(Dτ+5(l+1))} ≤ tl l` (the
-  manuscript's recurrence, Eq. `classicalerrorsum`); `AddrS.InvT` is `AddrS.Inv` at `tl`.
+  manuscript's recurrence, Eq. (E.41)); `AddrS.InvT` is `AddrS.Inv` at `tl`.
 * `Bin.PrmB.qEval_goodTop_w`, `Bin.PrmB.history_circuit_w`, `AddrP.chain_at_w`: at
   `‖U_in - U‖ ≤ Prm.tolW n p` (operator norm), with the level tolerance `sT aW τ₀`.
 * `AddrP.AdmW`: admissibility at `tolW`; `AddrP.Adm.admW`: the package's `Adm` implies it.

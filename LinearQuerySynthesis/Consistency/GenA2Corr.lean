@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.GenA2Top
 
-/-! # Theorem A.2, explicit chain: the package's Theorem A.2 endpoint from the explicit circuit -/
+/-! # Deriving the guarantees of Theorem A.1 from the explicit circuit -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker

@@ -46,7 +46,7 @@ variable {D₀ : ℕ} (d : Fin D₀ → ℕ) [NeZero (∑ x, d x)]
 variable {Lb Rc : Type*} [AddCommGroup Lb] [AddCommGroup Rc] [Fintype Lb] [Fintype Rc]
   [DecidableEq Lb] [DecidableEq Rc]
 
-/-- **Lemma 4.1 (D.1) on clean input, exact gates, no gate hypotheses**: for lengths summing to
+/-- **Lemma D.1 on clean input, exact gates, no gate hypotheses**: for lengths summing to
 `2^q` there are a unitary uniform-superposition gate and unitary attenuated preparations `A_n` such
 that the two record lookups and the interval unitaries `intervalU (A n)` give
 `∑_x e^{iφ_x} √(d_x/Q) |x⟩|0⟩_work` exactly. -/

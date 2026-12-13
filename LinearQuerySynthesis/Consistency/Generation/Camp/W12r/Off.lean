@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W12f.FirstLt
 set_option autoImplicit false
 
 /-!
-# The chain layout offsets of the first stage at index width `vA2` (Theorem A.2)
+# The chain layout offsets of the first stage at index width `vA2` (Theorem A.1)
 
 The numeric part of `LvT.ChFit`: along the chain of levels `J - 1, …, 0` from the chain offset `oA`, the six
 offsets that the counted level compares with `2^Z` (`LvT.ChFit`, `LvT.LvFit`, `LvT.StFit` of the package):
@@ -119,7 +119,7 @@ theorem offSum_cut_le (n p : ℕ) {l : ℕ} (hl : l < Prm.J n) :
 
 /-! ### The offsets of the first stage at index width `vA2` -/
 
-/-- **The chain offsets of the first stage of Theorem A.2 are below `2^(208 vA2)`**: from the chain offset
+/-- **The chain offsets of the first stage of Theorem A.1 are below `2^(208 vA2)`**: from the chain offset
 `oA = OW.width + 5 ≤ 2^(71 vA2) + 5` and `J ≤ 180 n` levels of layout numbers `≤ 8 · 2^(196 vA2)` each. -/
 theorem chOff_A2 (n p : ℕ) :
     ChOffR (chCut n p) (208 * vA2 n p) (Prm.J n) (WireP.oA n p (RS.rCh n p)) := by
@@ -152,7 +152,7 @@ theorem chOff_A2_le (n p Z : ℕ) (hZ : 208 * vA2 n p ≤ Z) :
     ChOffR (chCut n p) Z (Prm.J n) (WireP.oA n p (RS.rCh n p)) :=
   ChOffR.mono hZ _ _ (chOff_A2 n p)
 
-/-- **The premise of `GenOfV2W` for Theorem A.2** (index width `Zw = vA2`), with `c = 208`. -/
+/-- **The premise of `GenOfV2W` for Theorem A.1** (index width `Zw = vA2`), with `c = 208`. -/
 theorem chOff_A2_premise :
     ∃ c : ℕ, ∀ n p, ChOffR (chCut n p) (c * vA2 n p) (Prm.J n) (WireP.oA n p (RS.rCh n p)) :=
   ⟨208, chOff_A2⟩

@@ -443,7 +443,7 @@ end TopBitClean
 
 section Main
 
-/-- **Theorem A.1 with the executable oracle bit and clean workspace.** For every `n` and `p`
+/-- **Equal-register synthesis with the executable oracle bit and clean workspace.** For every `n` and `p`
 there is one oracle circuit `C` on `Prm.width n p`-bit binary addresses with two extra qubits
 (fixed gates, at most `3 (4680 n + 106)` Boolean queries, all of them to the address register,
 `width + 3 ≤ 464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)` qubits), a splitting of its register into the

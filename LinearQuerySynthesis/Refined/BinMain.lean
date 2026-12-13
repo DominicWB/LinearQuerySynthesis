@@ -10,7 +10,7 @@ import LinearQuerySynthesis.MainF
 /-!
 # The refined construction for `n` qubits and precision `p`
 
-The parameters are those of Theorem A.1 (`Prm`: the stages `J`, the truncation `L`, the label
+The parameters are those of the equal-register construction (`Prm`: the stages `J`, the truncation `L`, the label
 width `K₁`, the interval size `Q`, the phase resolution `B`, the schedule `d_i`, `s_i = ⌊d_i/128⌋`,
 the tolerances `η`, `δ`, `τ₀`, `ν` and the flagged preparations `Prm.famF` on record words of
 `Prm.KW` bits). The phase grid is the binary grid `BGrid L m`, `m = max(1, n)`, and the stage
@@ -22,7 +22,7 @@ that eliminates `s` coordinates uses the labels `1, …, s` of `𝔽_{2^m}` (`Pr
   output `o` meeting the tolerances for `U`, the channel of `C[F o]` is within diamond norm
   `2^{-p}` of `ρ ↦ U ρ U†`.
 * `PrmB.qEval`: the mathematical evaluator specification of the refined construction (`noncomputable
-  def`, using the complex Cholesky solve with the one-pass row selection of Lemma H.1 and binary-phase
+  def`, using the complex Cholesky solve with the one-pass row selection of Lemma B.1 and binary-phase
   column records; the separate binary erasure-record family `RR` is discharged by `PrmB.RR_good`;
   the raw-address Boolean oracle circuit for `PrmB.oracleBit` is `AddrM.oracleCircR` at `Refined/AddrMainR.lean:158`,
   while the direct-wire circuits `WireM.oracleCircW` / `WireD.oracleCircD` serve `OW.oracleBitWire` / `OWA.oracleBitWireA`);
@@ -73,7 +73,7 @@ def w : ℕ :=
 def bZ : ℕ := Prm.D n p + n + 2 * estar (Prm.L n p) + 2 * Prm.lam n p + 20
 
 /-- **The mathematical evaluator specification of the refined construction** (`noncomputable def`,
-using the complex Cholesky solve): `qTreeB` with the one-pass row selection of Lemma H.1 and the
+using the complex Cholesky solve): `qTreeB` with the one-pass row selection of Lemma B.1 and the
 parameters of `Prm`, on a supplied Gaussian-rational matrix. -/
 noncomputable def qEval (Uq : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) QC) : Tree n p :=
   qTreeB (L := Prm.L n p) RowSelector.onePass (Prm.Q n p) (Prm.prec n p) (Prm.bB n p)

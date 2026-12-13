@@ -9,7 +9,7 @@ import LinearQuerySynthesis.SLWord
 import LinearQuerySynthesis.Elem.DenseUAlg
 
 /-!
-# The coefficient-selected rotation in elementary gates (Appendix H.4)
+# The coefficient-selected rotation in elementary gates (Appendix H.2)
 
 The gadget of `Refined.Gadget` (a uniform register, a failure bit, the comparison with the threshold
 of the branch, and one amplification round) as a list of `H`, `T`, `T†` and CNOT gates on wires.
@@ -1306,7 +1306,7 @@ theorem cleanE_emb (S : Sys r cw R) :
   rw [port_eq_basisEmb, ctrl_basisEmb, encE_emb, basisEmb_mul_basisEmb]
   rfl
 
-/-- **The coefficient-selected rotation in elementary gates** (Appendix H.4): one amplification
+/-- **The coefficient-selected rotation in elementary gates** (Appendix H.2): one amplification
 round `roundW` of the gadget, on the clean workspace and for every record `ρ` whose coefficients
 `a ρ / 2^r`, `b ρ / 2^r` (magnitudes at most `2^r`) are within `2^{-r}` of the cosine and sine of
 `D_ρ = c_ρ I - i s_ρ P`, implements `⊕_ρ D_ρ` to `8·2^{-r}`, on every coherent superposition of

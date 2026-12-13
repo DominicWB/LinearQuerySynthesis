@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.CircuitSynthesis
 import LinearQuerySynthesis.Consistency.InputPromiseCore
 
-/-! # Theorem A.1: the manuscript's input tolerance and the 16-recurrence -/
+/-! # Equal-register synthesis: the manuscript's input tolerance and the 16-recurrence -/
 
 /-! ## Declarations -/
 
@@ -68,18 +68,18 @@ noncomputable def capW : ℝ := aW n p + τ₀ n p / 16
 noncomputable def tolW : ℝ := sT (aW n p) (τ₀ n p) (J n)
 
 /-- The manuscript's local block-error allowance `η = 2^{-p}/(128 (J+1))`
-(Eq. `localtolerancechoice`). -/
+(Eq. (E.26)). -/
 noncomputable def etaMs : ℝ := (1 / 2 : ℝ) ^ p / (128 * ((J n : ℝ) + 1))
 
-/-- The manuscript's visit cutoff `L = max{1, ⌈log₂(1/η)/2⌉}` (Eq. `visitcutoffchoice`). -/
+/-- The manuscript's visit cutoff `L = max{1, ⌈log₂(1/η)/2⌉}` (Eq. (E.27)). -/
 noncomputable def LMs : ℕ := max 1 ⌈Real.logb 2 (1 / etaMs n p) / 2⌉₊
 
 /-- The manuscript's matrix allowance `e_mat = min{1/16, η/(2¹² (L+1)² max{1, L_q})}` with the
-manuscript's `η`, `L` and `q = 26` (Eq. `matrixallowance`). -/
+manuscript's `η`, `L` and `q = 26` (Eq. (E.48)). -/
 noncomputable def eMat : ℝ :=
   min (1 / 16) (etaMs n p / (2 ^ 12 * ((LMs n p : ℝ) + 1) ^ 2 * max 1 (ampLip 26)))
 
-/-- The manuscript's input tolerance `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`). -/
+/-- The manuscript's input tolerance `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)). -/
 noncomputable def tauMs : ℝ := (1 / 16) ^ (J n + 1) * eMat n p
 
 theorem L1sq_pos : (0 : ℝ) < ((L n p : ℝ) + 1) ^ 2 := by positivity
@@ -190,7 +190,7 @@ theorem η_eq : η n p = etaMs n p / 4 := by
   field_simp
   ring
 
-/-- `4^L ≥ 1/η` for the manuscript's `L` (as used after Eq. `visitcutoffchoice`), in integers. -/
+/-- `4^L ≥ 1/η` for the manuscript's `L` (as used after Eq. (E.27)), in integers. -/
 theorem four_pow_LMs : 128 * (J n + 1) * 2 ^ p ≤ 4 ^ LMs n p := by
   have hη := etaMs_pos n p
   have hinv : 1 / etaMs n p = ((128 * (J n + 1) * 2 ^ p : ℕ) : ℝ) := by

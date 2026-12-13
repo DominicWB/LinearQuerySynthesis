@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.GenA2KillArith
 import LinearQuerySynthesis.Refined.StgW5
 
-/-! # Theorem A.2, generation: the core of gate 5 of a stage on numbered wires (standalone check) -/
+/-! # Theorem A.1, generation: the core of gate 5 of a stage on numbered wires (standalone check) -/
 
 /-!
 * Naturality of the wire-polymorphic constructors (`permRC_map`, `addRC_map`, `qftW_map`,
@@ -186,7 +186,7 @@ theorem c5X_eq : RS.c5X K₁ q Kh r β L nR mb Wch WP =
   rfl
 
 /--
- **standalone check, value (A.2 family): the numbered core of `gate₅` is the same constructor on the
+ **standalone check, value (`A2` family): the numbered core of `gate₅` is the same constructor on the
 numbers**, for every injective numbering `ν` of the stage wires: the transforms of the numbered
 grid registers, the reference wires renamed.
 -/
@@ -220,7 +220,7 @@ theorem c5N_val (cm : CostIface) (b c₀ : ℕ) {ν : RS.StWqX K₁ q Kh r β L 
 
 /--
  **standalone check, cost**: at most `675 (e_*² + 6 nR L) + 618 (e_* + 2 nR L)` entries, polynomial in
-`L` and `nR`, hence in `n + p` at the parameters of Theorem A.2.
+`L` and `nR`, hence in `n + p` at the parameters of Theorem A.1.
 -/
 theorem c5N_cost_le (cm : CostIface) (b c₀ : ℕ) (hL : 1 ≤ L)
     {ν : RS.StWqX K₁ q Kh r β L nR mb Wch WP → ℕ} (hν : Function.Injective ν) :

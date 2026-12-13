@@ -3,7 +3,7 @@ import LinearQuerySynthesis.PhaseGrid
 /-!
 # Lemma C.1: arbitrary frequencies with zeroth coordinate one
 
-* `lemma_3_1_freq`: Lemma C.1 (`lem:tail`; Lemma 3.1 in the numbering of the Lean names) for any
+* `lemma_3_1_freq`: Lemma C.1 (`lem:tail`) for any
   frequencies `ν_i` of the grid whose zeroth coordinate is one, as the manuscript states it;
   `lemma_3_1` is the instance `ν = freqVec P` (the closing `example`).
 -/
@@ -41,7 +41,7 @@ theorem freqRest_mem_unitaryGroup (ν : Fin s → Grid M L) (z' : Fin L → ZMod
     freqRest ν z' ∈ unitaryGroup (Fin s) ℂ :=
   diagonal_unimodular_mem_unitaryGroup fun _ => AddChar.norm_apply _ _
 
-/-- The code of eq. (3.3) is an instance. -/
+/-- The frequency code in Eqs. (C.24)–(C.25) is an instance. -/
 theorem gridPhase_eq_freqPhase (P : ℕ) (z : Grid M L) :
     gridPhase (s := s) P z = freqPhase (freqVec P) z := rfl
 
@@ -60,7 +60,7 @@ noncomputable def freqCtrlFeedback (ν : Fin s → Grid M L) (V : Matrix (κ ⊕
     Matrix (Grid M L × κ) (Grid M L × κ) ℂ :=
   ctrl fun z => feedback V (freqPhase ν z)
 
-/-- **Lemma 3.1 (Lemma C.1 of the manuscript) for arbitrary frequencies with zeroth coordinate
+/-- **Lemma C.1 for arbitrary frequencies with zeroth coordinate
 one.** Let `V` be unitary with `‖D‖ ≤ r < 1` and `2L < M`. Then for `t = L, 2L` and
 `T = 𝓔_t, 𝓡_t`, `0 ⪯ I - T†T` and `‖I - T†T‖ ≤ r^{2t}`, and
 `‖𝓡_L† F̃ 𝓔_L - V‖ ≤ (3 + 2(1 + r^L)/(1 - r)) r^{2L}`. -/

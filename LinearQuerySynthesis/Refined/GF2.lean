@@ -10,7 +10,7 @@ import Mathlib.Data.Nat.Size
 import Mathlib.Data.Nat.Bitwise
 
 /-!
-# Executable binary fields `𝔽_{2^d}` (Appendix H.3 and H.5)
+# Executable binary fields `𝔽_{2^d}` (Appendices H.1 and H.3)
 
 The decoder of the binary grid works in a field `𝔽_{2^m}` with a polynomial basis. This file builds
 that field executably.

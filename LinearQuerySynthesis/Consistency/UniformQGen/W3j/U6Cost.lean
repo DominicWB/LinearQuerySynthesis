@@ -11,7 +11,7 @@ For any family of component generators `G: A2Gen`:
  `wQ n p` bits;
 * `euLC_cost_le`: the package's counted exponents `Gen.PrmC.euLC L` at width `Z`;
 * **`stageC_cost_le`**, **`eoC_cost_le`**, **`genA2G_cost_le`**: the structural cost bound of the
- generator, under the clauses of Theorem A.2.
+ generator, under the clauses of Theorem A.1.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
@@ -333,7 +333,7 @@ theorem eoC_cost_le (n p : ℕ) (hc : ClausesE n p) :
     unfold stB at ih ka ks e ⊢
     omega
 
-/-- **The structural cost of the generator** (for every `G`), under the clauses of Theorem A.2:
+/-- **The structural cost of the generator** (for every `G`), under the clauses of Theorem A.1:
 the numbers, the exponents, the coefficients of the terminal, `J + 1` levels, the coefficients and
 the preparation of the reference and its adjoint, the compilation, the three-call circuit. -/
 theorem genA2G_cost_le (n p : ℕ) (hc : ClausesE n p) :

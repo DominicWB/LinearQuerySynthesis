@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.BinFourier
 import LinearQuerySynthesis.Refined.Decoder
 
 /-!
-# The input encoder on the binary grid (Appendix D.1, Appendix H.3)
+# The input encoder on the binary grid (Appendix D.1, Appendix H.1)
 
 The port of `LinearQuerySynthesis.Encoder` to the binary grid (namespace `Refined.Bin`). The label
 code `K` bundles the binary coordinates of the field, their inverse and the labels; `K.Valid` asks
@@ -342,7 +342,7 @@ theorem coeff_readout [CharP F 2] (hK : K.Valid)
     simp only [hdeg, hm, ite_false, star_inv₀, Complex.star_def, Complex.conj_ofReal]
     rw [inv_mul_cancel₀ (by exact_mod_cast hpos.ne')]
 
-/-- **The selected block of the input encoder on the binary grid** (Appendix D.1, Appendix H.3): in
+/-- **The selected block of the input encoder on the binary grid** (Appendix D.1, Appendix H.1): in
 exact arithmetic, `K₀ = 𝓔_L / 2`, where `𝓔_L` is the input field map of eq. (C.11) on the binary
 grid. The hypotheses are those of the decoder: characteristic two, `ofCoord` inverting the
 coordinates, and distinct nonzero labels. -/

@@ -1562,7 +1562,7 @@ theorem wszT_eq_wsz {T : Type} (l : List (NOp T)) : wszT l = wsz l := by
 theorem encNLU_len_le {T : Type} (tg : T → ℤ) (l : List (NOp T)) : (encNLU tg l).length ≤ 2 * wszT l := by
   have := two_length_encNLU_le tg l; omega
 
-/-- The bounds of Theorem A.2's sizes at the canonical chain. -/
+/-- The bounds of Theorem A.1's sizes at the canonical chain. -/
 theorem sizes (n p : ℕ) :
     Fintype.card (CTop n p) ≤ 2 ^ 44 * (n + p + 1) ^ 3 ∧ Fintype.card (XTop n p) ≤ 2 ^ 46 * (n + p + 1) ^ 3 ∧
       Lo n p ≤ 2 ^ 62 * (n + p + 1) ^ 3 ∧

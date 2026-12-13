@@ -24,7 +24,7 @@ open SLC SLC.WExp Exec SelC Matrix FbC
 
 variable (n p : ℕ)
 
-/-- `Prm.oracle_bit_circuit_perm` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_bit_circuit_perm_w`. -/
+/-- `Prm.oracle_bit_circuit_perm` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_bit_circuit_perm_w`. -/
 theorem oracle_bit_circuit_perm_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :

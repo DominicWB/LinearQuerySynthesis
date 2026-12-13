@@ -1,5 +1,5 @@
 /-
-Endpoints for twice-paid reference preparation and Eq. (H.30) coefficient precision.
+Endpoints for twice-paid reference preparation and Eq. (H.12) coefficient precision.
 -/
 import LinearQuerySynthesis.Consistency.PromiseA2ChanW
 import LinearQuerySynthesis.Consistency.PromiseQTreeW
@@ -7,19 +7,19 @@ import LinearQuerySynthesis.Consistency.RefTwiceLevel
 import LinearQuerySynthesis.Consistency.CoefficientPrecision
 
 /-!
-# Theorem A.2: the reference preparation paid twice, and the coefficient precision of Eq. (H.30)
+# Theorem A.1: the reference preparation paid twice, and the coefficient precision of Eq. (H.12)
 
 Uses `RefTwice.ecompile_impl_ref_twice` and `err_twice_le` to replace the per-transform reference
 preparation term `48 e_* J` by `2 e_*` (the shared phase reference in Appendix H, "its preparation error
 is paid twice in one use of the complete circuit, independently of how many transforms are made"):
 
-* **`refined_wire_compiled_ref_twice`**: compiled Appendix H.4 circuit with block error
+* **`refined_wire_compiled_ref_twice`**: compiled Appendix H.2 circuit with block error
   `2^{-(p+1)}/8 + (32 L_26 + 4096 J) 2^{-r} + (53 d₀ + 2 e_*)·8·2^{-r}` and address-wire conjuncts
   (implying `refined_wire_compiled_ref_addr_of_twice` when `1 ≤ J`).
 * **`refined_wire_sharp_channel_twice`**: channel endpoint for every coefficient precision `r` with
   `p + 95 + ⌈log₂(J + e_* + 2)⌉ ≤ r ≤ rCh n p` (giving `refined_wire_sharp_channel_addr_of_twice` at
   `r = rCh n p`).
-* **`refined_wire_sharp_channel_H23`**: channel endpoint at the Eq. (H.30) precision
+* **`refined_wire_sharp_channel_H23`**: channel endpoint at the Eq. (H.12) precision
   `rH23 n p = p + ⌈log₂(95 (J + e_* + 2))⌉ + 95` (`E = e_*`, `C = 95`).
 -/
 
@@ -37,13 +37,13 @@ namespace RS
 
 open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA
 
-/-! ### The precision of Eq. (H.30) -/
+/-! ### The precision of Eq. (H.12) -/
 
 section Prec
 
 variable (n p : ℕ)
 
-/-- **The coefficient precision of Eq. (H.30)**, `r = p + ⌈log₂(C (J + E + 2))⌉ + C` with
+/-- **The coefficient precision of Eq. (H.12)**, `r = p + ⌈log₂(C (J + E + 2))⌉ + C` with
 `E = e_*` and the absolute constant `C = 95`. -/
 def rH23 : ℕ := p + Nat.clog 2 (95 * (Prm.J n + estar (Prm.L n p) + 2)) + 95
 
@@ -54,7 +54,7 @@ theorem prec_le_rH23 : p + 95 + Nat.clog 2 (Prm.J n + estar (Prm.L n p) + 2) ≤
   unfold rH23
   omega
 
-/-- **The precision of Eq. (H.30) is at most the precision `rCh` of the channel theorems.** -/
+/-- **The precision of Eq. (H.12) is at most the precision `rCh` of the channel theorems.** -/
 theorem rH23_le_rCh : rH23 n p ≤ rCh n p := by
   obtain ⟨U, hUdef⟩ : ∃ U : ℕ, U = 16384 * (n + p + 1) := ⟨_, rfl⟩
   have hUe : GateX.U n p = U := hUdef ▸ rfl
@@ -122,8 +122,8 @@ section Compiled
 
 variable (n p r : ℕ)
 
-/-- **The circuit of Appendix H.4 with the reference of the grid transforms prepared once: its
-preparation error is paid twice** (H.4, "Fourier phase from a reusable register"). The circuit,
+/-- **The circuit of Appendix H.2 with the reference of the grid transforms prepared once: its
+preparation error is paid twice** (H.2, "Fourier phase from a reusable register"). The circuit,
 the counts and the address wires of `refined_wire_compiled_ref_addr`; the block of the circuit
 between the clean data inputs is within
 `2^{-(p+1)}/8 + (32 L_{26} + 4096 J) 2^{-r} + (53 d₀ + 2 e_*)·8·2^{-r}` of `U`, whatever the
@@ -324,13 +324,13 @@ theorem refined_wire_compiled_ref_addr_of_twice (hJ : 1 ≤ Prm.J n) :
 
 end Compiled
 
-/-! ### The channel endpoint at the precision of Eq. (H.30) -/
+/-! ### The channel endpoint at the precision of Eq. (H.12) -/
 
 section Channel
 
 variable (n p : ℕ)
 
-/-- **Theorem A.2 at every coefficient precision from Eq. (H.30) up to `rCh`**: the statement of
+/-- **Theorem A.1 at every coefficient precision from Eq. (H.12) up to `rCh`**: the statement of
 `refined_wire_sharp_channel_addr` (the linear counts, the three-call circuit, the address wires,
 the classical circuit of the oracle, the channel guarantees) with the coefficient precision
 `rCh n p` replaced by any `r` with `p + 95 + ⌈log₂(J + e_* + 2)⌉ ≤ r ≤ rCh n p`
@@ -509,7 +509,7 @@ theorem refined_wire_sharp_channel_addr_of_twice : RefTwiceChannel n p (rCh n p)
           (1 / 2 : ℝ) ^ (800 * (n + p + 1)))) :=
   refined_wire_sharp_channel_twice n p (rCh n p) (prec_H23_le_rCh n p) le_rfl
 
-/-- **Theorem A.2 at the coefficient precision of Eq. (H.30)**,
+/-- **Theorem A.1 at the coefficient precision of Eq. (H.12)**,
 `r = rH23 n p = p + ⌈log₂(95 (J + e_* + 2))⌉ + 95`. -/
 theorem refined_wire_sharp_channel_H23 : RefTwiceChannel n p (rH23 n p) (fun U Uin => (∀ i j, ‖(Uin i j).toC - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) i j‖ ≤
           (1 / 2 : ℝ) ^ (800 * (n + p + 1)))) :=

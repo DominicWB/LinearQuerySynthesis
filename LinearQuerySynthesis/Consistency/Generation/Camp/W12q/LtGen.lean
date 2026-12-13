@@ -11,7 +11,7 @@ set_option autoImplicit false
 * `bd_pow_lt`: `C · (2^{aZ})^D < 2^{(C + aD) Z}` for `Z ≥ 1`;
 * **`NE.lt_of_pow`**: a template over an environment whose natural numbers are at most `2^{aZ}` (loop
  variables bounded by `bcd` in the same scale) is below `2^{(C + aD) Z}`, `(C, D) = cdA bcd` of the template;
-* **`numsL_of_lin`**, **`srcL_of_lin`** (stronger form, every width at least linear in `n + p + 1`, so A.1's
+* **`numsL_of_lin`**, **`srcL_of_lin`** (stronger form, every width at least linear in `n + p + 1`, so `A1`'s
  `ZwA1 = Tb` among them): `NumsInB → NumsInL` with no further input, and `SrcInGB → SrcInL` given only that the
  input count is at most `2^{c(n+p+1)}`; the template and environment are those of the given input;
 * `numsL_mk`, `srcL_mk`: assembling `NumsInL` / `SrcInL` from the parts.
@@ -92,7 +92,7 @@ theorem srcL_mk {Bd Zw : ℕ → ℕ → ℕ} {src : (n p : ℕ) → UM n p → 
     SrcInL Bd Zw src nIn₂ T :=
   ⟨t, E, h1, h2, h3, h4⟩
 
-/-! ### Widths at least linear in `n + p + 1` (A.1: `Zw = Tb`) -/
+/-! ### Widths at least linear in `n + p + 1` (`A1`: `Zw = Tb`) -/
 
 /-- **Every number template is within a linear width** (stronger: every width `Zw` with
 `n + p + 1 ≤ k · Zw`, no input beyond `NumsInB`; the template and environment are those of `h`). -/

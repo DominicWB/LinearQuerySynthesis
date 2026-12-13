@@ -1,12 +1,12 @@
 import LinearQuerySynthesis.Gen.QOracleC
 
 /-!
-# Theorem A.1: the Boolean oracle circuit on exactly `widthX` input wires
+# Equal-register synthesis: the Boolean oracle circuit on exactly `widthX` input wires
 
 * `Prm.bitCircA_spec`: for any unitary `U` and dyadic input `U_in` with `‖(U_in i j).toC - U i j‖ ≤ 2^{-800(n+p+1)}`
   entrywise, the circuit `Prm.bitCircA U_in` (the padding prefixed to `Prm.bitCirc U_in`) is
   well formed on the `widthX` oracle-input bits, has `1 + widthX · W₄` more gates and computes
-  `Prm.oracleBitX U_in a` for every address `a`: the Boolean circuit for `f` of Theorem A.1 on the
+  `Prm.oracleBitX U_in a` for every address `a`: the Boolean circuit for `f` of the equal-register construction on the
   oracle-input bits themselves.
 -/
 

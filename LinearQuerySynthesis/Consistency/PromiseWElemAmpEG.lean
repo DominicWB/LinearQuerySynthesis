@@ -49,7 +49,7 @@ variable {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} (dW : Fin n ↪ X)
 end Amp
 
 /--
- **Theorem A.1 in elementary gates: clean isometry and joint channel with three calls, at the
+ **Equal-register synthesis in elementary gates: clean isometry and joint channel with three calls, at the
 precision parameter `p` and with the oracle compiled at `p`.** Under `RzSynth` there are `c ≥ 0`
 and `k` such that for every `n` and `p`, with the rotation words of the parameters `(n, p)` (length
 at most `ℓ = ⌈c (4n + 5p + 65)^k⌉`): the one-traversal circuit `ops`, data wires `dW` and address

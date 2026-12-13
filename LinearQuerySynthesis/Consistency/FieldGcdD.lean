@@ -17,7 +17,7 @@ candidate, `O(2^m m²)` charged operations in all, each charged `c_B(Z) = O(m²)
 -/
 import LinearQuerySynthesis.Consistency.FieldGcdC
 
-/-! # Appendix H.5, Eq. (H.33): the counted gcd search with degree tracking, O(N(n+1)^4) -/
+/-! # Appendix H.3, Eq. (H.16): the counted gcd search with degree tracking, O(N(n+1)^4) -/
 
 namespace LinearQuerySynthesis
 

@@ -1,10 +1,10 @@
 import LinearQuerySynthesis.Elem.UnifEG
 
 /-!
-# Theorem A.1, elementary circuit: the query reads an address buffer written by elementary gates
+# Equal-register elementary circuit: the query reads an address buffer written by elementary gates
 
 * `Elem.thm11_elementary_addr_block`, `_bit`, `_block_rz`, `_bit_rz`, `_clean1`, `_amp`: the elementary
-  endpoints of Theorem A.1 (item 1; Section E.4) for a NEW circuit in which the reversible address
+  endpoints of the equal-register construction (Appendix E.4) for a NEW circuit in which the reversible address
   circuit `Elem.convRC` writes the `awq`-bit address on clean wires before each query and erases it
   afterwards, and every query reads only the `Kq + awq = Prm.widthX` wires of the address buffer
   (`qWordA`, `qWordA_congr`) and is answered by the run of `Prm.bitCirc U_in` on the padded input that `Prm.bitIn` forms from them (`qOracleA`). This is the query
@@ -162,7 +162,7 @@ def qOracleA (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)))
     (a : Fin (Kq n p + awq n p) → ZMod 2) : ZMod 2 :=
   run (Prm.bitIn n p a) (Prm.widthX n p * Prm.wJ4 n p) (Prm.bitCirc n p Uin) (Prm.bitOut n p Uin)
 
-/-- The register and pool wires of Theorem A.1. -/
+/-- The register and pool wires of the equal-register construction. -/
 noncomputable abbrev mE : ℕ := nRE n p + nPE n p
 
 /-- **The wires with the address buffer**: register, mask, address arithmetic, address, response. -/
@@ -174,7 +174,7 @@ address arithmetic and its inverse. -/
 noncomputable abbrev gatesA (Lw : ℕ) : ℕ :=
   gatesE n p Lw + (26 * Prm.J n + 106) * (38 * (4 * convG (mE n p) (awq n p + 1) + awq n p))
 
-/-- **Theorem A.1 in elementary gates with the query on an address buffer: the clean block.** For
+/-- **Equal-register synthesis in elementary gates with the query on an address buffer: the clean block.** For
 every `n`, `p` and rotation words `wd` within `η` (of length at most `Lw`): one elementary circuit
 `ops` (gates `H`, `T`, `T†`, `CNOT` and `26 J + 106` Boolean queries) on at most `widthA n p` wires
 with at most `gatesA n p Lw` elementary gates, and `n` data wires `dW`, such that for every unitary
@@ -558,7 +558,7 @@ theorem qOracleA_compileC (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.in
   obtain ⟨-, -, -, hb4⟩ := Prm.bitCirc_spec n p Uin U hU
   exact ⟨h1, h2, h3, fun a => (h4 a).trans (hb4 a).symm⟩
 
-/-- **Theorem A.1 in elementary gates with the query on an address buffer**: the circuit of
+/-- **Equal-register synthesis in elementary gates with the query on an address buffer**: the circuit of
 `thm11_elementary_addr_block`; the channel that discards the workspace is within diamond norm
 `4 (2^{-(p+1)}/8 + εE n p η)` of `ρ ↦ U ρ U†`. -/
 theorem thm11_elementary_addr_bit {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK wd η) {Lw : ℕ}
@@ -631,7 +631,7 @@ theorem thm11_elementary_addr_block_rz (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ)
   rw [e1] at h3 ⊢
   linarith
 
-/-- **Theorem A.1 in elementary gates with the query on an address buffer and the rotation
+/-- **Equal-register synthesis in elementary gates with the query on an address buffer and the rotation
 synthesis.** The circuit and counts of `thm11_elementary_addr_block_rz`; the channel that discards
 the workspace is within diamond norm `2^{-p}` of `ρ ↦ U ρ U†`. -/
 theorem thm11_elementary_addr_bit_rz (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p : ℕ,

@@ -11,7 +11,7 @@ The evaluator selects `s` rows of the rational frame `X = (16/17) V'_{:,S}` gree
 it computes approximate barrier scores from rounded Neumann inverses and takes the **first**
 unused row (in a fixed scan order) whose approximate score is below `3/4`.
 
-* `exScore Y I i`: the exact score `g_i = v_i†R v_i + v_i†R² v_i / b` of Lemma B.1.
+* `exScore Y I i`: the exact score `g_i = v_i†R v_i + v_i†R² v_i / b` of the moving-barrier lemma.
 * `barrierInv_insert`: an unused row with exact score below one keeps the barrier invariant.
 * `exists_exScore_le`: some unused row has exact score at most `(d/2)/(d - |𝓘|)`.
 * `scoreData`, `apxScore`, `selStep`, `selRows`: the executable scores and the greedy scan, in
@@ -53,7 +53,7 @@ noncomputable def exB (Y : Matrix ρ σ ℂ) (I : Finset ρ) : ℝ := rtr (exA Y
 noncomputable def rowQuad (Y : Matrix ρ σ ℂ) (i : ρ) (M : Matrix σ σ ℂ) : ℝ :=
   (trace (rowVec Y i * M * (rowVec Y i)ᴴ)).re
 
-/-- **The exact score** `g_i = v_i†R v_i + v_i†R² v_i / b` (Lemma B.1). -/
+/-- **The exact score** `g_i = v_i†R v_i + v_i†R² v_i / b` (the moving-barrier lemma `lemma_2_1`). -/
 noncomputable def exScore (Y : Matrix ρ σ ℂ) (I : Finset ρ) (i : ρ) : ℝ :=
   rowQuad Y i (exR Y I) + rowQuad Y i (exR Y I * exR Y I) / exB Y I
 
@@ -72,7 +72,7 @@ theorem exB_ge [Nonempty σ] {Y : Matrix ρ σ ℂ} {I : Finset ρ} (hI : Barrie
   have htr : 0 < rtr (exR Y I * exR Y I) := rtr_pos hRR
   exact ⟨hb, lt_of_lt_of_le (mul_pos hΔ0 htr) hb⟩
 
-/-- **An unused row with exact score below one keeps the invariant** (proof of Lemma B.1). -/
+/-- **An unused row with exact score below one keeps the invariant** (proof of the moving-barrier lemma). -/
 theorem barrierInv_insert [Nonempty σ] {Y : Matrix ρ σ ℂ} {I : Finset ρ} (hI : BarrierInv Y I)
     (hd : 0 < Fintype.card ρ) {i : ρ} (hiI : i ∉ I) (hg : exScore Y I i < 1) :
     BarrierInv Y (insert i I) := by
@@ -121,7 +121,7 @@ theorem barrierInv_insert [Nonempty σ] {Y : Matrix ρ σ ℂ} {I : Finset ρ} (
     have := hq₂i; rw [hb] at this; simp only [R] at this ⊢; linarith
   linarith
 
-/-- The scores sum to at most `d/2` (proof of Lemma B.1). -/
+/-- The scores sum to at most `d/2` (proof of the moving-barrier lemma). -/
 theorem sum_exScore_le [Nonempty σ] {Y : Matrix ρ σ ℂ} (hY : Yᴴ * Y ≤ 1) {I : Finset ρ}
     (hI : BarrierInv Y I) (hd : 0 < Fintype.card ρ) :
     (∀ i, 0 ≤ exScore Y I i) ∧ ∑ i, exScore Y I i ≤ Fintype.card ρ / 2 := by
@@ -651,7 +651,7 @@ theorem apxScore_err {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1) (hs1 : 1
 
 /-- **The greedy scan keeps the exact barrier invariant**: for a frame with
 `‖X‖ ≤ 1`, `1 ≤ s` and `128 s ≤ d`, after `j ≤ s` steps the selected rows are distinct, there are
-`j` of them, and they satisfy the exact barrier invariant of Lemma B.1. -/
+`j` of them, and they satisfy the exact barrier invariant of the moving-barrier lemma. -/
 theorem selRows_spec {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1) (hs1 : 1 ≤ s)
     (h128 : 128 * s ≤ Fintype.card ρ) {rows : List ρ} (hrows : ∀ i, i ∈ rows) (dflt : ρ) :
     ∀ j ≤ s, (selRows X rows dflt (Fintype.card ρ) j).Nodup ∧

@@ -36,7 +36,7 @@ end Prm
 
 section Main
 
-/-- `oracle_synthesis_dyadic` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_dyadic_w`. -/
+/-- `oracle_synthesis_dyadic` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_dyadic_w`. -/
 theorem oracle_synthesis_dyadic_tau (n p : ℕ) :
     ∃ (A Wk : Type) (_ : Fintype A) (_ : DecidableEq A) (_ : Fintype Wk) (_ : DecidableEq Wk)
       (w₀ : Wk) (eR : (A × ZMod 2) × Unit ≃ Fin (2 ^ n) × Wk) (C : OCirc A Unit)
@@ -86,7 +86,7 @@ theorem oracle_synthesis_dyadic_of_w (n p : ℕ) :
           (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) ((1 / 2 : ℝ) ^ p) := by
   exact (by obtain ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14⟩ := (oracle_synthesis_dyadic_w (n := n) (p := p)); exact ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, (fun U => (fun Uq x15 => (x14 U) Uq (Prm.tolW_of_entryQ n p _ Uq x15)))⟩)
 
-/-- `oracle_synthesis_evaluators` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_evaluators_w`. -/
+/-- `oracle_synthesis_evaluators` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_evaluators_w`. -/
 theorem oracle_synthesis_evaluators_tau (n p : ℕ) :
     ∃ (A Wk : Type) (_ : Fintype A) (_ : DecidableEq A) (_ : Fintype Wk) (_ : DecidableEq Wk)
       (w₀ : Wk) (eR : (A × ZMod 2) × Unit ≃ Fin (2 ^ n) × Wk) (C : OCirc A Unit)

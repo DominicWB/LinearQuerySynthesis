@@ -17,10 +17,10 @@ output equals the refined oracle bit at every address) is counted gate by gate:
 * **`GateX.oracleCircR_gates_le`**: at most `2^51 (n+p+1)² N³ + 2^218 (n+p+1)^13 N²` gates;
 * **`GateX.oracleCircR_gates_fixed`**: for each fixed accuracy `p` there is a constant `C` with at
   most `C N³ (n+1)²` gates for every `n`: the fixed-accuracy Boolean gate count `O(N³ n²)` of
-  Eq. (A.9) and Appendix H.5, for this circuit.
+  Eq. (A.8) and Appendix H.3, for this circuit.
 
 The `N²` term carries the factor `(n+p+1)^13`, so this count does not give the arbitrary-accuracy
-entry `O(N² [N + log(1/ε)] log²(N/ε))` of Eq. (A.9): the word lengths of the column and erasure
+entry `O(N² [N + log(1/ε)] log²(N/ε))` of Eq. (A.8): the word lengths of the column and erasure
 stages grow quadratically in `p`.
 -/
 

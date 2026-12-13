@@ -1,7 +1,7 @@
 /- Supporting definitions and lemmas (`xgiv_small_impl`, `xgivP_impl`, `xurow_small_impl`, `xtrm_urow_impl`). -/
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
-/-! ## Theorem A.2, explicit chain: explicit-definition terminal Givens lemmas corresponding to `Refined.TrmW4` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition terminal Givens lemmas corresponding to `Refined.TrmW4` -/
 
 /-!
 Re-proves `xgivP_impl`, `xgiv_small_impl`, `xtrm_urow_impl`, and `xurow_small_impl` under the explicit definitions of `Ex.Defs`.

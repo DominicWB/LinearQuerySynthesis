@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.PromiseA2AddressWires
 
-/-! # Theorem A.2 under the manuscript's input promise (`..._coord_tau`) and the corollaries `..._of_w` -/
+/-! # Theorem A.1 under the manuscript's input promise (`..._coord_tau`) and the corollaries `..._of_w` -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
@@ -16,7 +16,7 @@ namespace RS
 
 open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA
 
-/-- `refined_wire_compiled_ref_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_compiled_ref_addr_w`. -/
+/-- `refined_wire_compiled_ref_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_compiled_ref_addr_w`. -/
 theorem refined_wire_compiled_ref_addr_tau (n p r : ℕ)  :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -104,7 +104,7 @@ theorem refined_wire_compiled_ref_addr_of_w (n p r : ℕ)  :
 
 example : type_of% @refined_wire_compiled_ref_addr := @refined_wire_compiled_ref_addr_of_w
 
-/-- `refined_wire_sharp_channel_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_sharp_channel_addr_w`. -/
+/-- `refined_wire_sharp_channel_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_sharp_channel_addr_w`. -/
 theorem refined_wire_sharp_channel_addr_tau (n p : ℕ)  :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p (rCh n p)) A)))
@@ -264,7 +264,7 @@ theorem refined_wire_sharp_channel_addr_of_w (n p : ℕ)  :
 
 example : type_of% @refined_wire_sharp_channel_addr := @refined_wire_sharp_channel_addr_of_w
 
-/-- `refined_wire_sharp_channel_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_sharp_channel_of_addr_w`. -/
+/-- `refined_wire_sharp_channel_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_sharp_channel_of_addr_w`. -/
 theorem refined_wire_sharp_channel_of_addr_tau (n p : ℕ)  :
 
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
@@ -409,7 +409,7 @@ theorem refined_wire_sharp_channel_of_addr_of_w (n p : ℕ)  :
 
 example : type_of% @refined_wire_sharp_channel_of_addr := @refined_wire_sharp_channel_of_addr_of_w
 
-/-- `refined_wire_compiled_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_compiled_addr_w`. -/
+/-- `refined_wire_compiled_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_compiled_addr_w`. -/
 theorem refined_wire_compiled_addr_tau (n p r : ℕ)  :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -497,7 +497,7 @@ theorem refined_wire_compiled_addr_of_w (n p r : ℕ)  :
 
 example : type_of% @refined_wire_compiled_addr := @refined_wire_compiled_addr_of_w
 
-/-- `refined_wire_compiled_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_compiled_of_addr_w`. -/
+/-- `refined_wire_compiled_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_compiled_of_addr_w`. -/
 theorem refined_wire_compiled_of_addr_tau (n p r : ℕ)  :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -570,7 +570,7 @@ theorem refined_wire_compiled_of_addr_of_w (n p r : ℕ)  :
 
 example : type_of% @refined_wire_compiled_of_addr := @refined_wire_compiled_of_addr_of_w
 
-/-- `refined_wire_compiled_ref_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_compiled_ref_of_addr_w`. -/
+/-- `refined_wire_compiled_ref_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_compiled_ref_of_addr_w`. -/
 theorem refined_wire_compiled_ref_of_addr_tau (n p r : ℕ)  :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -643,7 +643,7 @@ theorem refined_wire_compiled_ref_of_addr_of_w (n p r : ℕ)  :
 
 example : type_of% @refined_wire_compiled_ref_of_addr := @refined_wire_compiled_ref_of_addr_of_w
 
-/-- `refined_wire_sharp_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_sharp_addr_w`. -/
+/-- `refined_wire_sharp_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_sharp_addr_w`. -/
 theorem refined_wire_sharp_addr_tau (n p r : ℕ) (hr : p + 93 + 2 * Nat.clog 2 (16384 * (n + p + 1)) ≤ r) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -761,7 +761,7 @@ theorem refined_wire_sharp_addr_of_w (n p r : ℕ) (hr : p + 93 + 2 * Nat.clog 2
 
 example : type_of% @refined_wire_sharp_addr := @refined_wire_sharp_addr_of_w
 
-/-- `refined_wire_sharp_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_sharp_of_addr_w`. -/
+/-- `refined_wire_sharp_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_sharp_of_addr_w`. -/
 theorem refined_wire_sharp_of_addr_tau (n p r : ℕ) (hr : p + 93 + 2 * Nat.clog 2 (16384 * (n + p + 1)) ≤ r) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -864,7 +864,7 @@ theorem refined_wire_sharp_of_addr_of_w (n p r : ℕ) (hr : p + 93 + 2 * Nat.clo
 
 example : type_of% @refined_wire_sharp_of_addr := @refined_wire_sharp_of_addr_of_w
 
-/-- `refined_wire_channel_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_channel_addr_w`. -/
+/-- `refined_wire_channel_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_channel_addr_w`. -/
 theorem refined_wire_channel_addr_tau (n p : ℕ)  :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p (rCh n p)) A)))
@@ -1018,7 +1018,7 @@ theorem refined_wire_channel_addr_of_w (n p : ℕ)  :
 
 example : type_of% @refined_wire_channel_addr := @refined_wire_channel_addr_of_w
 
-/-- `refined_wire_channel_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_channel_of_addr_w`. -/
+/-- `refined_wire_channel_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_channel_of_addr_w`. -/
 theorem refined_wire_channel_of_addr_tau (n p : ℕ)  :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p (rCh n p)) A)))
@@ -1154,7 +1154,7 @@ theorem refined_wire_channel_of_addr_of_w (n p : ℕ)  :
 
 example : type_of% @refined_wire_channel_of_addr := @refined_wire_channel_of_addr_of_w
 
-/-- `refined_wire_final_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_final_addr_w`. -/
+/-- `refined_wire_final_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_final_addr_w`. -/
 theorem refined_wire_final_addr_tau (n p r : ℕ) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))
@@ -1272,7 +1272,7 @@ theorem refined_wire_final_addr_of_w (n p r : ℕ) :
 
 example : type_of% @refined_wire_final_addr := @refined_wire_final_addr_of_w
 
-/-- `refined_wire_final_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_wire_final_of_addr_w`. -/
+/-- `refined_wire_final_of_addr` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_wire_final_of_addr_w`. -/
 theorem refined_wire_final_of_addr_tau (n p r : ℕ) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
       (os : List (EOp Unit 1 (CW W (OW.KM n p r) A)))

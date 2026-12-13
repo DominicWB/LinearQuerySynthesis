@@ -28,7 +28,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1m.C2Inter
 
 Defines the width-hinted Boolean-block template compile-step interface `F1bVYwH` (whose precondition
 places the step widths `Zs, Zb` in registers `4, 5`, alongside `BcW W`, `ycm.LtY E Zs Zb q`,
-`E.TabOK`, and `YC.YLetsOK`) and its four-stage composition into the deterministic Theorem A.2
+`E.TabOK`, and `YC.YLetsOK`) and its four-stage composition into the deterministic Theorem A.1
 generator `genA2_time_oracleCircD`:
 
 * `F1bVYwH`: width-hinted Boolean-block template compile-step interface (`s.reg 4 = Zs ∧ s.reg 5 = Zb`).
@@ -131,7 +131,7 @@ def GenOfVD4H : Prop :=
       (GwGD S₁ S₂ S₃ S₄ n p Uin).length + HwGD S₁ S₂ S₃ S₄ n p Uin + n + p < 2 ^ (c * Zw n p)) →
     ChOffWD Zw → ZwProgD Zw → GenStmtVD Bd Zw S₁ S₂ S₃ S₄
 
-/-- **Theorem A.2's generation time from the width-hinted composition `GenOfVD4H`**. -/
+/-- **Theorem A.1's generation time from the width-hinted composition `GenOfVD4H`**. -/
 theorem genA2_of_genOfVD4H (hV : GenOfVD4H) (hF : F1bVYwH) {T : ℕ} (S₁ S₂ : W1k.TStage) (S₃ : TStageY)
     (S₄ : W1k.TStage) (hcore : CoreInV2LHD BdA2 vA2 T) (h₁ : W1k.TStageInV2W BdA2 vA2 S₁ T)
     (h₂ : W1k.TStageInV2W BdA2 vA2 S₂ T) (h₃ : TStageInVY4 BdA2 vA2 S₃ T) (h₄ : W1k.TStageInV2W BdA2 vA2 S₄ T)
@@ -145,7 +145,7 @@ theorem genA2_of_genOfVD4H (hV : GenOfVD4H) (hF : F1bVYwH) {T : ℕ} (S₁ S₂ 
     GenTimeA2W Aw G :=
   genA2_of_genStmtVD S₁ S₂ S₃ S₄ G (hV BdA2 vA2 T S₁ S₂ S₃ S₄ hF hcore h₁ h₂ h₃ h₄ hw hch hzw) hG hlen
 
-/-- **Theorem A.2 generator bound `genA2_time_oracleCircD` from the width-hinted inputs** (`GenOfVD4H` and `F1bVYwH`). -/
+/-- **Theorem A.1 generator bound `genA2_time_oracleCircD` from the width-hinted inputs** (`GenOfVD4H` and `F1bVYwH`). -/
 theorem genA2_time_oracleCircD_of4H (hG : GenOfVD4H) (hF : F1bVYwH) {T : ℕ}
     (hcore : CoreInV2LHD BdA2 vA2 T)
     (hT : W1k.TStageInV2W BdA2 vA2 W1m.STA T) (hC : W1k.TStageInV2W BdA2 vA2 W1m.SCA T)

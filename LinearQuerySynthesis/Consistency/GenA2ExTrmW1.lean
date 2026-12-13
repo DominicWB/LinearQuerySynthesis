@@ -1,7 +1,7 @@
 /- Supporting definitions and lemmas (`xtrm_port_test`, `xtrm_refl_diag`, `xtrm_refl_impl`, `xtrm_nrefl_impl`). -/
 import LinearQuerySynthesis.Consistency.GenA2ExDefs
 
-/-! ## Theorem A.2, explicit chain: explicit-definition terminal reflection lemmas corresponding to `Refined.TrmW1` -/
+/-! ## Theorem A.1, explicit chain: explicit-definition terminal reflection lemmas corresponding to `Refined.TrmW1` -/
 
 /-!
 Re-proves `xtrm_nrefl_impl`, `xtrm_port_test`, `xtrm_refl_diag`, and `xtrm_refl_impl` under the explicit definitions of `Ex.Defs`.

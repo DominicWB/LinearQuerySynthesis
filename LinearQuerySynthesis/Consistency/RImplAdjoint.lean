@@ -1,7 +1,7 @@
 import LinearQuerySynthesis
 
 /-!
-# Appendix H.4 circuits: the reverse of every implemented word circuit is implemented
+# Appendix H.2 circuits: the reverse of every implemented word circuit is implemented
 
 * `Refined.RImp.RImpl.isUnitary`, `RImpl.adj'`: `RImpl.adj` without its hypothesis `c.IsUnitary`, which
   `RImpl E Ed e c` implies. States no manuscript item; it makes the sentence of

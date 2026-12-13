@@ -6,7 +6,7 @@ import LinearQuerySynthesis.EvalMain
 import LinearQuerySynthesis.Exec.QEval
 
 /-!
-# Theorem A.1 with the executable dyadic evaluator
+# Equal-register synthesis with the executable dyadic evaluator
 
 The precision parameters of the executable evaluator `qTree` are fixed in terms of `n` and `p`
 (with `D`, `λ`, `K_M` of `Prm`):
@@ -344,7 +344,7 @@ theorem qEval_goodTop (n p : ℕ) (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     show _ ≤ Prm.δ n p + Prm.τ₀ n p / 2
     linarith
 
-/-- **Theorem A.1 with the executable dyadic evaluator**. The oracle circuit `C`
+/-- **Equal-register synthesis with the executable dyadic evaluator**. The oracle circuit `C`
 and the map `F` of `oracle_synthesis_good` (at most `4680 n + 106` Boolean queries, register in
 `464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)` bits), fed with the output of the executable evaluator
 `Prm.qEval n p Uq` on a Gaussian-rational matrix `Uq` whose entries are within `2^{-800(n+p+1)}`

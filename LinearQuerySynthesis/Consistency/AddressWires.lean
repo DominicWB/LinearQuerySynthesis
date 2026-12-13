@@ -13,11 +13,11 @@ import LinearQuerySynthesis.Refined.LinW
 import LinearQuerySynthesis.Refined.FinW
 
 /-!
-# Theorem A.2: every query reads its address from wires of the circuit
+# Theorem A.1: every query reads its address from wires of the circuit
 
 * `Refined.RS.refined_wire_compiled_addr`, `refined_wire_compiled_ref_addr`, `refined_wire_channel_addr`,
   `refined_wire_sharp_addr`, `refined_wire_sharp_channel_addr`, `refined_wire_final_addr`: the endpoints
-  of the refined wire route with the clause of Theorem A.2 "total qubits including the oracle input register": each
+  of the refined wire route with the clause of Theorem A.1 "total qubits including the oracle input register": each
   query XORs the oracle bit into the one response wire and reads its address from `OW.width` pairwise
   distinct wires of the circuit, none of them the response wire. The package endpoints are the
   `..._of_addr` corollaries.
@@ -290,7 +290,7 @@ variable {J L nR K₁ q Kh r β : ℕ} {F : PrepFam (CoefW.KW q Kh r β) (2 ^ q)
   {hd0 : 1 ≤ d₀} {s : ℕ → ℕ}
   {RR : (s k : ℕ) → BGrid L nR × (Fin (L + 1) × Fin k) → Recs (TgR L s (Fin k))}
 
-/-- **One stage of Appendix H.4 in elementary gates**: from a level-`i` specification with error
+/-- **One stage of Appendix H.2 in elementary gates**: from a level-`i` specification with error
 `α` and implementation error `ε`, the stage with local reflections gives level `i + 1` with the
 error of `levelSpecX_succ` and implementation error `24 εg + ε`, `εg = 2·e_*·8·2^{-r}` (the
 grid transforms); the degree register on `K₁` wires. -/
@@ -605,7 +605,7 @@ section Top
 
 variable (n p r : ℕ)
 
-/-- **The circuit of Appendix H.4 at the parameters of Theorem A.2 in elementary gates**: at the
+/-- **The circuit of Appendix H.2 at the parameters of Theorem A.1 in elementary gates**: at the
 top level `J`, the logical error of `levelSpecX_top`, the implementation error
 `53 d₀·8·2^{-r} + J·24·2 e_*·8·2^{-r}` and the counts `wRX`, `wPX`, `gCX` of level `J`. -/
 theorem levelSpecXEI_top :
@@ -652,11 +652,11 @@ section Compiled
 
 variable (n p r : ℕ)
 
-/-- **The circuit of Appendix H.4 with its address wires** (`refined_wire_compiled_ref` and: every
+/-- **The circuit of Appendix H.2 with its address wires** (`refined_wire_compiled_ref` and: every
 query is a lookup into the response wire, and bit `u` of its address `sel` is the value of the
 wire `aw u`, for `OW.width n p r` pairwise distinct wires `aw` of the circuit, none the response).
-**The circuit of Appendix H.4 in elementary gates with queries of `OW.oracleBitWire`, with
-the reference of the grid transforms prepared once** (H.4, "Fourier phase from a reusable
+**The circuit of Appendix H.2 in elementary gates with queries of `OW.oracleBitWire`, with
+the reference of the grid transforms prepared once** (H.2, "Fourier phase from a reusable
 register"): as `refined_wire_compiled`, with at most `gatesWR n p r` elementary gates. -/
 theorem refined_wire_compiled_ref_addr :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)

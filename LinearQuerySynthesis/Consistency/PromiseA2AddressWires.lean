@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.AddressWires
 import LinearQuerySynthesis.Consistency.PromiseA2ChanW
 import LinearQuerySynthesis.Consistency.PromiseA2WireFull
 
-/-! # Theorem A.2 under the operator tolerance: the address-wire endpoints re-threaded -/
+/-! # Theorem A.1 under the operator tolerance: the address-wire endpoints re-threaded -/
 
 /-! ## `LinearQuerySynthesis.Consistency.AddressWires` re-threaded at `tolW` -/
 /-
@@ -81,11 +81,11 @@ section Compiled
 
 variable (n p r : ℕ)
 
-/-- **The circuit of Appendix H.4 with its address wires** (`refined_wire_compiled_ref` and: every
+/-- **The circuit of Appendix H.2 with its address wires** (`refined_wire_compiled_ref` and: every
 query is a lookup into the response wire, and bit `u` of its address `sel` is the value of the
 wire `aw u`, for `OW.width n p r` pairwise distinct wires `aw` of the circuit, none the response).
-**The circuit of Appendix H.4 in elementary gates with queries of `OW.oracleBitWire`, with
-the reference of the grid transforms prepared once** (H.4, "Fourier phase from a reusable
+**The circuit of Appendix H.2 in elementary gates with queries of `OW.oracleBitWire`, with
+the reference of the grid transforms prepared once** (H.2, "Fourier phase from a reusable
 register"): as `refined_wire_compiled`, with at most `gatesWR n p r` elementary gates. -/
 theorem refined_wire_compiled_ref_addr_w :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)

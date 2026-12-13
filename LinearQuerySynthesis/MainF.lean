@@ -6,7 +6,7 @@ import LinearQuerySynthesis.ConstructionF
 import LinearQuerySynthesis.GateOracle
 
 /-!
-# The flagged construction at the parameters of Theorem A.1
+# The flagged construction at the equal-register parameters
 
 The circuit with flagged interval preparations (`ConstructionF.lean`) at the parameters `Prm`
 of the executable evaluator (`EvalMain.lean`): the interval size `Q = 2^{qQ}` and the phase
@@ -47,7 +47,7 @@ theorem hKh : flagH (2 ^ qQ n p) < 2 ^ Kh n p := flagH_lt_Kh n p le_rfl
 
 theorem hbF : 2 ≤ bF n p := by unfold bF; omega
 
-/-- **The preparation family of Theorem A.1**: the exact-angle interval unitaries on complete
+/-- **The preparation family of the equal-register construction**: the exact-angle interval unitaries on complete
 records, with the Hadamards on all offset bits. -/
 noncomputable def famF : PrepFam (KW n p) (Q n p) (B n p) :=
   prepFamE (qQ n p) (K₂ n p) (Kh n p) (bF n p) (B n p) (ok n p).hrec (hKh n p) (hbF n p)
@@ -68,7 +68,7 @@ theorem two_Q_le : 2 * Q n p ≤ 2 ^ KW n p := by
 
 end Prm
 
-/-- **The flagged construction at the parameters of Theorem A.1**: for
+/-- **The flagged construction at the equal-register parameters**: for
 every `n` and `p`, the level-`J` circuit with the exact-angle flagged preparations has error at
 most `2^{-(p+1)}/8` for every unitary `U` on `n` qubits and every supplied matrix within
 `2^{-799(n+p+1)}` of it. -/

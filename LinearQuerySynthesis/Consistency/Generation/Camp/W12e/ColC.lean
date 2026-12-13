@@ -243,7 +243,7 @@ theorem progCAX_ob_agree {E E' : Env} (h : AgreeC E E') : WCA9.progCAX.ob E [] =
 
 /-! ### The cost of the column compile step -/
 
-/-- **The arithmetic of the column stage cost**: with `Q = N² X v`, `P = N² (N + p) X` and `Y = S_{A.2} v²`,
+/-- **The arithmetic of the column stage cost**: with `Q = N² X v`, `P = N² (N + p) X` and `Y = S_{A.1} v²`,
 the five terms of `stepsCostV_one_le` are at most a constant times `Y`. -/
 theorem cost_arithC {s Q P Y X v ob bg1 bg2 xs W cb1 cb2 cb3 cb4 cb5 KO KS KW A B C D : ℕ}
     (hQ : 1 ≤ Q) (hXQ : X ≤ Q) (hob : ob ≤ KO * Q) (hbg1 : bg1 ≤ s * (ob + 1)) (hbg2 : bg2 ≤ s * (ob + 1))

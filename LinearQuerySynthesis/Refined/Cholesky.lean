@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.Numerics
 import Mathlib.Algebra.Order.Chebyshev
 
 /-!
-# The rounded Cholesky factorisation (Appendix H.5)
+# The rounded Cholesky factorisation (Appendix H.3)
 
 The feedback solve of the cubic compiler factors the normal-equation matrix `G = 𝒢†𝒢` by a
 Cholesky decomposition in fixed point. Here the factorisation is analysed for **any** rounding: a
@@ -702,7 +702,7 @@ section SolveSpec
 
 variable {k : ℕ} {rq : ℂ → ℂ} {rs : ℝ → ℝ} {G : Matrix (Fin d) (Fin d) ℂ} {a A h : ℝ}
 
-/-- **The rounded solve for all right-hand sides** (Appendix H.5). Under the hypotheses of
+/-- **The rounded solve for all right-hand sides** (Appendix H.3). Under the hypotheses of
 `chol_spec`, the forward substitution `Y = fwd B` and the back substitution `X = bwd Y` with the
 computed factor have entrywise residuals `|(L Y - B)_ic| ≤ h(√A + h)` and
 `|(L† X - Y)_ic| ≤ h(√A + h)`, and `G X - B = (L Y - B) + L (L† X - Y) - (L L† - G) X` with
@@ -787,7 +787,7 @@ theorem lower_n2 {G : Matrix (Fin d) (Fin d) ℂ} {a : ℝ}
 
 variable {k : ℕ} {rq : ℂ → ℂ} {rs : ℝ → ℝ} {G : Matrix (Fin d) (Fin d) ℂ} {a A h : ℝ}
 
-/-- **The forward error of the rounded solve** (Appendix H.5). Under the hypotheses of
+/-- **The forward error of the rounded solve** (Appendix H.3). Under the hypotheses of
 `chol_spec`, let `Ω` solve `G Ω = B` and let `X = bwd (fwd B)` be the computed solution. Every
 column satisfies `‖X_c - Ω_c‖ ≤ (2/a)(√d·h(√A + h)(1 + √(d(A + η))) + (dη/a)‖B_c‖)` with
 `η = h(2√A + h)`: a fixed polynomial in `d` times `h`, for `‖B_c‖` bounded. -/
@@ -948,7 +948,7 @@ theorem sqrt_thirteen_eighths_sq : Real.sqrt ((13 / 8 : ℝ) ^ 2) = 13 / 8 :=
   Real.sqrt_sq (by norm_num)
 
 /-- **The rounded Cholesky factorisation of the feedback normal equations.** For
-`G = (I - M)†(I - M)` with `‖M‖ ≤ 5/8` (`M = D'Z̃`, Appendix H.5), the hypotheses of `chol_spec` hold
+`G = (I - M)†(I - M)` with `‖M‖ ≤ 5/8` (`M = D'Z̃`, Appendix H.3), the hypotheses of `chol_spec` hold
 with `a = (3/8)²` and `A = (13/8)²` (`Refined.Numerics.normalEq_bounds`): if the roundings are
 within `h` and `d·h(13/4 + h) ≤ 9/128`, every pivot is at least `3/(8√2) - h > 0` and every entry
 of `L L† - G` has modulus at most `h(13/4 + h)`. -/
@@ -969,7 +969,7 @@ theorem chol_normalEq {M : Matrix (Fin d) (Fin d) ℂ} (hM : ‖M‖ ≤ 5 / 8) 
   have := hres i k
   rwa [sqrt_thirteen_eighths_sq] at this
 
-/-- **The rounded feedback solve** (Appendix H.5). For `G = (I - M)†(I - M)` with `‖M‖ ≤ 5/8`, roundings
+/-- **The rounded feedback solve** (Appendix H.3). For `G = (I - M)†(I - M)` with `‖M‖ ≤ 5/8`, roundings
 within `h` and `d·h(13/4 + h) ≤ 9/128`, the Cholesky factor, the forward and the back
 substitution solve `G Ω = B` for all columns of `B` together, and every column of the computed
 `X` satisfies `‖X_c - Ω_c‖ ≤ (2/(3/8)²)(√d·h(13/8 + h)(1 + √(d((13/8)² + η))) + (dη/(3/8)²)‖B_c‖)`

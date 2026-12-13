@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Refined.BinStageCircuitF
 import LinearQuerySynthesis.Refined.PrepScr
 
 /-!
-# One binary recursion level with approximate interval preparations (Appendix H.4)
+# One binary recursion level with approximate interval preparations (Appendix H.2)
 
 The stage of `BinStageCircuitF` (the amplified input encoder, the child call, the adjoint amplified
 output encoder, the row permutation) with the preparations `PrepX.stdPrepS` of a `PrepFamX`: the

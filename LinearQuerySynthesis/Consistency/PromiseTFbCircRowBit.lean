@@ -24,7 +24,7 @@ open SLC SLC.WExp Exec SelC Matrix FbC
 
 variable (n p : ℕ)
 
-/-- `Prm.oracle_bit_circuit3` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_bit_circuit3_w`. -/
+/-- `Prm.oracle_bit_circuit3` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_bit_circuit3_w`. -/
 theorem oracle_bit_circuit3_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :
@@ -89,7 +89,7 @@ theorem oracle_bit_circuit3_of_w (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC 
       C.length ≤ 2 + 6 * wJ3 n p ^ 2 * letsSize P := by
   exact oracle_bit_circuit3_w (n := n) (p := p) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU)
 
-/-- `Prm.oracle_bit_circuit_row` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_bit_circuit_row_w`. -/
+/-- `Prm.oracle_bit_circuit_row` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_bit_circuit_row_w`. -/
 theorem oracle_bit_circuit_row_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :

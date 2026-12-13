@@ -199,7 +199,7 @@ theorem ylcost_progRD_le (n p r : ℕ) :
   unfold progRD
   omega
 
-/-! ### Eq. (H.33), second term -/
+/-! ### Eq. (H.16), second term -/
 
 /-- The arithmetic of the row stage at `rCh` (`b = n + p + 1`, `Y = N² (L + 1)`): `c ≤ 64 W² = O(b²)`, word
 nodes `O(Y)` (`n b ≤ 3 Y` since `p ≤ 2 (L + 1)`), decoders `O(Y b²)`. -/
@@ -309,7 +309,7 @@ private theorem WWrS_pos (n p r : ℕ) : 1 ≤ WireRS.WWrS n p r := by
 
 /-- **STRONGER FORM of `circRD_H26` (explicit constant, every `n`, also `n = 0`)**: the row stage with the
 Boolean-block decoder at the precision `rCh` has at most `857359105744134400022488578 · N² (L + 1) (n + p + 1)²`
-gates, the second term of Eq. (H.33) alone. -/
+gates, the second term of Eq. (H.16) alone. -/
 theorem circRD_H26_K (n p : ℕ) :
     (circRD n p (RS.rCh n p)).length ≤
       857359105744134400022488578 * ((2 ^ n) ^ 2 * (Prm.L n p + 1) * (n + p + 1) ^ 2) :=
@@ -321,8 +321,8 @@ theorem circRD_H26_K (n p : ℕ) :
     (decoders_cost n p (RS.rCh n p) (WireRS.WWrS n p (RS.rCh n p)))
 
 /--
- **The row stage within the second term of Eq. (H.33) alone**
-(Appendix H, Eq. (H.33), "the second allows for all retained degrees and for decoding"):
+ **The row stage within the second term of Eq. (H.16) alone**
+(Appendix H, Eq. (H.16), "the second allows for all retained degrees and for decoding"):
 `|circRD| ≤ K N² (L + 1) b²`, `b = n + p + 1`, at the precision `rCh`. The decoders by `decoders_cost`
 (`J (n+2)³ = O(N²)`); the other words: `J (1200 N + 9910 V + 3098)` nodes (`rowBS_size_le`,
 `pre4_size`, `sel_size`) at most `30 WWrS² + 32 WWrS + 2 = O(b²)` gates each (`ylcost_map_x`,

@@ -11,7 +11,7 @@ division and square root cost `Θ(W²)`; they also write `Θ(W²)` gates (`mulAu
 * **`xcompInsC_cost_sharp`**: an extended instruction at most `(20 L + 60 (W + 1)) cB Zc`;
 * **`xcompWC_cost_sharp`**: a program at most `21 G cB Zc + |prog| · 62 (W + 1) cB Zc`, `G` its gates.
 
-This is the accounting in Appendix H.5, “Evaluation and generation” (`O(S v²)`: a constant number of operations
+This is the accounting in Appendix H.3, “Evaluation and generation” (`O(S v²)`: a constant number of operations
 per gate) at the instruction level.
 -/
 

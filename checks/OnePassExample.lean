@@ -7,7 +7,7 @@ import LinearQuerySynthesis
 `exampleV` rotates the pairs of coordinates `(inl 0, inr 0)` and `(inl 1, inr 1)` by the angle with
 cosine `4/5` and is the identity elsewhere. In the last two columns the rows `inl 0` and `inl 1`
 carry `3/5`; the scan rejects them and accepts the next two rows, which vanish there. The greedy
-choice `Exec.execRows` of Theorem A.1 is shown for comparison.
+choice `Exec.execRows` of the equal-register construction is shown for comparison.
 -/
 
 open LinearQuerySynthesis.Exec

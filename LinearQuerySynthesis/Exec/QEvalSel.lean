@@ -17,7 +17,7 @@ the selector `sel`.
   construction.
 
 `qTreeSel_good RowSelector.onePass` is the evaluator guarantee with the one-pass selector of
-Lemma H.1.
+Lemma B.1.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator

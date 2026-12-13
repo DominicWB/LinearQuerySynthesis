@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.LargeFractionP5
 
-/-! # Appendix H.2 under the manuscript's column hypothesis: the copy, the state bounds and the gate count -/
+/-! # Appendix H.5 under the manuscript's column hypothesis: the copy, the state bounds and the gate count -/
 
 open scoped Matrix Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
@@ -16,8 +16,8 @@ section Cols
 
 variable {k s : ℕ}
 
-/-- Under the column hypothesis of Appendix H.2, the selection copy `(255/256) rnd(V'_{:,S})` is a contraction (`Exec.lfRows_spec`,
-Appendix H.2, before Eq. (H.12): `(255/256)(1 + 1/1024 + 1/1024) < 1`). -/
+/-- Under the column hypothesis of Appendix H.5, the selection copy `(255/256) rnd(V'_{:,S})` is a contraction (`Exec.lfRows_spec`,
+Appendix H.5, before Eq. (H.27): `(255/256)(1 + 1/1024 + 1/1024) < 1`). -/
 theorem lfCopy_norm_le_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     {Y : Matrix (Fin k ⊕ Fin s) (Fin s) ℂ} (hY : ‖Y‖ ≤ 1)
     {e : ℝ} (hYe : ‖(cm V').submatrix id Sum.inr - Y‖ ≤ e) (he1 : e ≤ 1 / 1024) : ‖cm (lfCopy V')‖ ≤ 1 := by
@@ -61,10 +61,10 @@ theorem lfCopy_norm_le_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC)
   nlinarith [norm_nonneg Y0]
 
 /--
- (column hypothesis, Appendix H.2, before Eq. (H.12): only `‖V'_{:,S} - Y‖ ≤ 1/1024` is assumed) **The bounds hold for the H.2 scan** of the first `16 s` rows of the copy (from
-`lfScan_potential` (`R` positive definite), `lfScan_rtr_le` (`c Tr R ≤ m₀`, after Eq. (H.18)),
-`lfScan_G` (`G = I - Σ x x†`, before Eq. (H.13)), the copy's `‖·‖ ≤ 1`, `lfTruth`, `lfAcc_truth`). The
-hypotheses are those of `Exec.lfRows_spec` (Appendix H.2, hypotheses before and after Eq. (H.12): `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`),
+ (column hypothesis, Appendix H.5, before Eq. (H.27): only `‖V'_{:,S} - Y‖ ≤ 1/1024` is assumed) **The bounds hold for the H.5 scan** of the first `16 s` rows of the copy (from
+`lfScan_potential` (`R` positive definite), `lfScan_rtr_le` (`c Tr R ≤ m₀`, after Eq. (H.33)),
+`lfScan_G` (`G = I - Σ x x†`, before Eq. (H.28)), the copy's `‖·‖ ≤ 1`, `lfTruth`, `lfAcc_truth`). The
+hypotheses are those of `Exec.lfRows_spec` (Appendix H.5, hypotheses before and after Eq. (H.27): `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`),
 and the input words hold the copy's numerators.
 -/
 theorem lfBounds_copy_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
@@ -117,13 +117,13 @@ theorem lfBounds_copy_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) 
       linarith
     · linarith
 
-/-- **The gate count of the larger-fraction scan under the manuscript's column hypothesis** (Appendix H.2, before Eq. (H.12): `‖Y' - Y‖ ≤ 1/1024` for the selected columns only). `lf_scan_gates` is the case `Y = U_{:,S}`. The final paragraph of Appendix H.2 (`subsec:fraction`) gives the cost:
+/-- **The gate count of the larger-fraction scan under the manuscript's column hypothesis** (Appendix H.5, before Eq. (H.27): `‖Y' - Y‖ ≤ 1/1024` for the selected columns only). `lf_scan_gates` is the case `Y = U_{:,S}`. The final paragraph of Appendix H.5 (`subsec:fraction`) gives the cost:
 "The second matrix--vector product and the update of `G_j` change only the constant in the bit cost
 `O(d s² (1 + log d)²)`." The Boolean circuit `lfScanCirc k s` (words of `lfW d = 40⌈log₂ d⌉ + 480`
 bits) has at most `2^32 d s² (1 + ⌈log₂ d⌉)²` gates, is well formed, and on the numerators of the
 selection copy (`lfIn V'`) its output word of row `u < 16 s` is `1` iff the row is among the rows
 `lfRows V'` chosen by the scan `lfScan` (`Exec.lfRows_spec` gives `‖Y_I‖ < 0.497`).
-Hypotheses: those of `Exec.lfRows_spec_cols` (Appendix H.2, hypotheses before and after Eq. (H.12): `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`);
+Hypotheses: those of `Exec.lfRows_spec_cols` (Appendix H.5, hypotheses before and after Eq. (H.27): `‖Y' - Y‖ ≤ 1/1024`, `m₀ = 16 s ≤ d`);
 no dyadic hypothesis on `V'` is needed (the input is the copy, which is dyadic by construction). -/
 theorem lf_scan_gates_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (hs1 : 1 ≤ s)
     (h16 : 16 * s ≤ k + s) {Y : Matrix (Fin k ⊕ Fin s) (Fin s) ℂ} (hYc : ‖Y‖ ≤ 1)

@@ -1,7 +1,7 @@
 /- Definitions and lemmas for `LinearQuerySynthesis.Consistency.LargeFractionP2Ok` (`oT_eq`, `oP_eq`, `SS_eq`, `stB_succ`, `nIn_le_stB`, `rrI_lt`, ...). -/
 import LinearQuerySynthesis.Consistency.LargeFractionKill
 
-/-! ## Appendix H.2: every entry of the scan program is well formed -/
+/-! ## Appendix H.5: every entry of the scan program is well formed -/
 
 set_option autoImplicit false
 

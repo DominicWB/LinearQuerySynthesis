@@ -7,13 +7,13 @@ import LinearQuerySynthesis.MainTheorem
 /-! Definitions and lemmas for `LinearQuerySynthesis.Consistency.GenA2Statements` (`NOp`, `EOp.num`, `NOp.code`, `codeL`, `QOut`, `QOut.code`, ...). -/
 
 /-!
-Manuscript clauses:
-* Theorem A.1: "There is a uniform family of quantum circuits, one for each $n$ and $p$,
- generated in time polynomial in $n+p$ and independent of $U$."
-* Theorem A.2: "For each $n,p$ we can generate in polynomial time, independently of the
- target, a quantum oracle circuit".
-* Appendix H.4: "All loop bounds, qubit assignments, phases of the shared reference state and target-independent attenuation constants are
- computable in polynomial time in $n+p$; only the contents of the oracle depend on $U$."
+Uniform generation in the manuscript
+
+* Theorem A.1 gives a uniform algorithm that generates the quantum circuit for each
+  `n, p` in time polynomial in `n + p`, independently of the target `U`.
+* Appendix H.2 explains that the loop bounds, qubit assignments, phases of the shared
+  reference state and target-independent attenuation constants are computable in time
+  polynomial in `n + p`. Only the oracle contents depend on `U`.
 * Theorem J.1: "The quantum circuit can be generated in time
 polynomial in $n+p$ and uses polynomially many qubits and elementary gates outside the oracle."
 -/
@@ -174,7 +174,7 @@ theorem amp3Ops_eq {T : Type*} {K : ℕ} (ops : List (EOp T K X)) :
 
 end Amp
 
-/-! ### The clauses of Theorem A.2 for a written output -/
+/-! ### The clauses of Theorem A.1 for a written output -/
 
 /-- Auxiliary specification `ClausesA2`. -/
 def ClausesA2 (n p : ℕ) (W A : Type) [Fintype W] [DecidableEq W] [Fintype A] [DecidableEq A]
@@ -285,15 +285,15 @@ theorem goodA2_exists (n p : ℕ) : ∃ o, GoodA2 n p o := by
   · intro x; simp only [ν, Sum.elim_inl]; exact (eC x).2
 
 
-/-! ### Theorem A.1 clauses for a written output (`goodA2_goodA1_pf`, `thm_main_gen_pf` in `UniformQGen/D3/D3Final.lean`) -/
+/-! ### Coarser bounds for a written output (`goodA2_goodA1_pf`, `thm_main_gen_pf` in `UniformQGen/D3/D3Final.lean`) -/
 
 /--
-**The qubit bound of Theorem A.1**:
-`(n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`, `ℓ = 1 + p + ⌈log₂(n + 1)⌉` (Eq. (A.7)).
+**Width factor for `GoodA1`**. With `ℓ = 1 + p + ⌈log₂(n + 1)⌉`,
+the factor is `(n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)`.
 -/
 def qA1 (n p : ℕ) : ℕ := (n + 1) * ellN n p * (n + Nat.clog 2 (ellN n p + 1))
 
-/-- **The clauses of Theorem A.1 for a written output**. -/
+/-- **Specification for a written output with coarser resource bounds**. -/
 def GoodA1 (n p : ℕ) (o : QOut) : Prop :=
   ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
     (os : List (EOp Unit 1 (CW W (OW.KM n p (rCh n p)) A)))
@@ -518,7 +518,7 @@ end CEnumSigma
 /-! #### Computed constants of the terminal
 
 Definitions and theorems for the polynomial-time computable terminal attenuation and Givens constants
-(Appendix H.4) are in `Consistency/GenA2U2Acc.lean` and
+(Appendix H.2) are in `Consistency/GenA2U2Acc.lean` and
 `Consistency/GenA2U2Att.lean`, imported here. -/
 
 

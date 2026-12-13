@@ -6,7 +6,7 @@ import LinearQuerySynthesis.PhaseGrid
 import LinearQuerySynthesis.Refined.BinaryGrid
 
 /-!
-# Lemma C.1 on the binary grid (Appendices H.3 and C.1)
+# Lemma C.1 on the binary grid (Appendices H.1 and C.1)
 
 The phase matrix of the binary grid is `Z(z) = diag(χ_{ν_i}(z))`. Every frequency has degree
 coordinate one, so `Z(z) = ω(z₀) W(z')` with the common phase `ω(z₀) = e^{2πi z₀/2^{e_*}}` and the

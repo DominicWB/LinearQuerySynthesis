@@ -32,7 +32,7 @@ variable (n p : ℕ)
 
 end PrmB
 
-/-- `Refined.Bin.refined_synthesis_dyadic` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `refined_synthesis_dyadic_w`. -/
+/-- `Refined.Bin.refined_synthesis_dyadic` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `refined_synthesis_dyadic_w`. -/
 theorem refined_synthesis_dyadic_tau (n p : ℕ) :
     ∃ (A Wk : Type) (_ : Fintype A) (_ : DecidableEq A) (_ : Fintype Wk) (_ : DecidableEq Wk)
       (w₀ : Wk) (eR : (A × ZMod 2) × Unit ≃ Fin (2 ^ n) × Wk) (C : OCirc A Unit)

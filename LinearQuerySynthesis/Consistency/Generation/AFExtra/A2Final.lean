@@ -47,7 +47,7 @@ namespace AFIN2
 
 open Exec Gen SLC Refined Refined.XC RandomSubcubic Refined.GenS Refined.Bin F1bW1i W1k D12 W12l
 
-/-- The table count of A.2 (`envCA` needs `T ≥ 292`). -/
+/-- The table count of `A2` (`envCA` needs `T ≥ 292`). -/
 abbrev T2 : ℕ := 292
 
 theorem envOKA_mono : type_of% @_root_.LinearQuerySynthesis.IBC.AFIN.envOKA_mono :=
@@ -156,9 +156,9 @@ theorem stW_SQ : TStageInV2W BdA2 vA2 W1m.SQ T2 := by
     fun n p Uin _ => W12f.sq_cost_c 4004 n p Uin⟩,
     sQ, nQ, h.ok, h.srcLt, h.uoLt, fun n p Uin hA => (h.W.choose_spec n p Uin hA).1⟩
 
-/-! ### Theorem A.2 -/
+/-! ### Theorem A.1 -/
 
-/-- **Theorem A.2's generation time `O(S v²)` (`genA2_time_oracleCircB_of_open`)**, parameterized by the
+/-- **Theorem A.1's generation time `O(S v²)` (`genA2_time_oracleCircB_of_open`)**, parameterized by the
 six explicit row-stage hypotheses `hgenRB`, `h1`, `h2`, `hokRB`, `hS`, and `hRB` (all discharged
 unconditionally in `Generation/AFExtra/Frozen.lean`). -/
 theorem genA2_time_oracleCircB_of_open

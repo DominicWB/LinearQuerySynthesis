@@ -4,7 +4,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.Statements
 set_option autoImplicit false
 
 /-!
-# The generation time of Theorem A.2 for `WireB.oracleCircB`
+# The generation time of Theorem A.1 for `WireB.oracleCircB`
 
     GenTimeA2 (fun n p => OW.width n p (rCh n p))
       (fun n p Uin => (WireB.oracleCircB n p (rCh n p) Uin
@@ -25,7 +25,7 @@ namespace IBC
 
 open Exec Gen SLC RandomSubcubic
 
-/-- **The gate list of the Theorem A.2 circuit**: `WireB.oracleCircB` at the precision
+/-- **The gate list of the Theorem A.1 circuit**: `WireB.oracleCircB` at the precision
 `RS.rCh n p` with the terminal slot `WireBA.termSlotA` and the column slot `WireBA.colSlotA`. -/
 noncomputable abbrev GwB (n p : ℕ)
     (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p))) : List Gt :=

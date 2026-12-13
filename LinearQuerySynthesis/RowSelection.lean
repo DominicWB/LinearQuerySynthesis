@@ -6,9 +6,9 @@ import LinearQuerySynthesis.Basic
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
 /-!
-# Selecting a contracting submatrix (Appendix B, Lemma B.1)
+# Selecting a contracting submatrix (auxiliary moving-barrier lemma `lemma_2_1`)
 
-Let `Y` be a `d × s` contraction with `1 ≤ s ≤ d/2`. Lemma B.1 chooses `s` distinct rows `𝓘`
+Let `Y` be a `d × s` contraction with `1 ≤ s ≤ d/2`. The moving-barrier lemma chooses `s` distinct rows `𝓘`
 with `‖Y_𝓘‖² < 8s/d`, by the one-sided barrier argument of Batson, Spielman and Srivastava.
 
 Write the rows as `v_i†`, so that `∑_i v_i v_i† = Y†Y ⪯ I`. With `T` the sum of the outer
@@ -18,7 +18,7 @@ products of the selected rows, the proof maintains `T ≺ u I` and
 
 The formal proof uses only matrix identities and the Loewner order:
 * `potential_drop`: with `R = ((u + Δ)I - T)⁻¹` and `b = Φ_u(T) - Tr R`, `b ≥ Δ Tr(R²)`
-  (the manuscript: "Comparing eigenvalues gives `b ≥ Δ Tr(R²) > 0`"), from the resolvent
+  by the resolvent
   identity and the positivity of `R (uI - T)⁻¹ R`;
 * `sum_rows_quadratic` (used inside `barrierInv_step`): the scores `g_i = v_i†R v_i + v_i†R²v_i / b`
   sum to at most `Tr R + Tr(R²)/b`, since `Tr(X(I - Y†Y)) ≥ 0` for `X ⪰ 0`;
@@ -26,8 +26,8 @@ The formal proof uses only matrix identities and the Loewner order:
   has trace `Tr R + v†R²v / (1 - v†Rv)` (Sherman–Morrison); positivity is read off from the
   positive definite inverse.
 
-Main result: `lemma_2_1`. The application with `s = ⌊d/128⌋` for `d ≥ 256` (Appendix B, after the
-lemma) is `rowSelection_quarter`.
+Main result: `lemma_2_1`. The application with `s = ⌊d/128⌋` for `d ≥ 256` (the dimension schedule of
+Appendix B) is `rowSelection_quarter`.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator MatrixOrder ComplexOrder
@@ -153,7 +153,7 @@ theorem posDef_of_posDef_add {A : Matrix σ σ ℂ} (hA : A.PosDef) {Δ : ℝ} (
   exact hA.add_posSemidef h1
 
 /-- **Potential drop**: with `A = uI - T ≻ 0`, `A' = A + Δ I` and `R = A'⁻¹`,
-`Tr A⁻¹ - Tr R ≥ Δ Tr(R²)` (proof of Lemma B.1). -/
+`Tr A⁻¹ - Tr R ≥ Δ Tr(R²)` (proof of the moving-barrier lemma). -/
 theorem potential_drop {A : Matrix σ σ ℂ} (hA : A.PosDef) {Δ : ℝ} (hΔ : 0 < Δ) :
     Δ * rtr ((A + Δ • (1 : Matrix σ σ ℂ))⁻¹ * (A + Δ • (1 : Matrix σ σ ℂ))⁻¹) ≤
       rtr A⁻¹ - rtr (A + Δ • (1 : Matrix σ σ ℂ))⁻¹ := by
@@ -265,7 +265,7 @@ theorem rankOne_update {A : Matrix σ σ ℂ} (hA : A.PosDef) (v : Matrix Unit �
 
 end RankOne
 
-/-! ### Lemma B.1 -/
+/-! ### Moving-barrier lemma -/
 
 section Lemma21
 
@@ -301,7 +301,7 @@ theorem posDef_mul_self {R : Matrix σ σ ℂ} (hR : R.PosDef) : (R * R).PosDef 
   have h := Matrix.PosDef.conjTranspose_mul_self R hR.mulVec_injective
   rwa [hR.isHermitian.eq] at h
 
-/-- **One selection step** (proof of Lemma B.1). If the invariant holds for `𝓘` with
+/-- **One selection step** (proof of the moving-barrier lemma). If the invariant holds for `𝓘` with
 `|𝓘| < s ≤ d/2` and `Y†Y ⪯ I`, some unused row keeps it for `𝓘 ∪ {i}`. -/
 theorem barrierInv_step [Nonempty σ] {Y : Matrix ρ σ ℂ} (hY : Yᴴ * Y ≤ 1)
     (hsd : 2 * Fintype.card σ ≤ Fintype.card ρ) {I : Finset ρ} (hI : BarrierInv Y I)
@@ -408,7 +408,7 @@ theorem norm_lt_of_posDef_sub [Nonempty σ] {T : Matrix σ σ ℂ} (hT : 0 ≤ T
   have := hsp.spectrum_pos hmem
   linarith
 
-/-- **Lemma B.1** (Row selection). Let `Y` be a `d × s` contraction with `1 ≤ s ≤ d/2`. There
+/-- **Moving-barrier lemma** (Row selection). Let `Y` be a `d × s` contraction with `1 ≤ s ≤ d/2`. There
 are `s` distinct rows `𝓘` with `‖Y_𝓘‖² < 8s/d`. -/
 theorem lemma_2_1 (Y : Matrix ρ σ ℂ) (hY : ‖Y‖ ≤ 1) (hs : 1 ≤ Fintype.card σ)
     (hsd : 2 * Fintype.card σ ≤ Fintype.card ρ) :

@@ -190,7 +190,7 @@ noncomputable def cfE (n p : ℕ) : (ℤ × ℤ) × List (ℤ × ℤ) :=
   ((attAE (rCh n p) (Prm.d₀ n), attBE (rCh n p) (Prm.d₀ n)),
     (List.range (Prm.d₀ n - 1)).map fun k => (gvAE (rCh n p) (Prm.d₀ n) k, gvBE (rCh n p) (Prm.d₀ n) k))
 
-/-- The clauses of Theorem A.2 for the explicit chain (the statement of `osE_clauses`). -/
+/-- The clauses of Theorem A.1 for the explicit chain (the statement of `osE_clauses`). -/
 abbrev ClausesE (n p : ℕ) : Prop :=
   ClausesA2 n p (WRE n p (Prm.J n) ⊕ (WPE n p ⊕ QA (rCh n p) (Prm.L n p))) (AW n p) (osE n p)
     (selE n p) (dWE n p) (awE n p) (eRE n p)

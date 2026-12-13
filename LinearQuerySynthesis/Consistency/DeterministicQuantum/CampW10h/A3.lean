@@ -27,9 +27,9 @@ namespace BitEval
 
 open SLC Gen Exec RandomSubcubic Bin
 
-/-- **The classical clauses of Theorem A.2 for any family of circuits, any admissibility predicate and
+/-- **The classical clauses of Theorem A.1 for any family of circuits, any admissibility predicate and
 any queried bit**: if under `Ad` the circuit computes `f`, is well formed, outputs on its last wire and
-has a gate, and it satisfies Eq. (A.9) under `Ad` (`n ≥ 1`), then `ClassicalA2F Ad f G`, with the
+has a gate, and it satisfies Eq. (A.8) under `Ad` (`n ≥ 1`), then `ClassicalA2F Ad f G`, with the
 constant `C_G + 9 (2^51 + C_G + 4)(2^51 + C_G)` (instantiated below by `classicalA2F_oracleCircB`). -/
 theorem classicalA2F_of
     (Ad : (n p : ℕ) → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (Prm.inExp n p)) → Prop)

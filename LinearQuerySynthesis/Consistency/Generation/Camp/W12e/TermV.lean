@@ -78,7 +78,7 @@ theorem readT_le (n p r : ℕ) : ∀ i ∈ readT,
       CoefR.SW, TmW.KR]
     omega
 
-/-! ### The widths of Theorem A.2 -/
+/-! ### The widths of Theorem A.1 -/
 
 
 /-- `n + p + 3 ≤ 2^{vA2}`. -/

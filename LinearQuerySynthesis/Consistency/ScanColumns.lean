@@ -1,14 +1,14 @@
 import LinearQuerySynthesis.Consistency.ScanGates
 import LinearQuerySynthesis.Consistency.StreamColumns
 
-/-! # Lemma H.1: the gate count of the scan under the lemma's own (column-only) hypothesis -/
+/-! # Lemma B.1: the gate count of the scan under the lemma's own (column-only) hypothesis -/
 
 /-!
-Lemma H.1 (One-pass selection, `lem:stream-rows`): "Suppose
-`1 ≤ s ≤ d/64`, and the computed last `s` columns `Y'` approximate a `d × s` contraction `Y` […]
-with `‖Y' - Y‖ ≤ 1/16`. A deterministic scan selects `s` distinct rows `I` with `‖Y_I‖ < 1/2`.
-Given the selection copy of the columns specified below, the scan uses `O(d s² (1 + log d)²)`
-Boolean gates."
+Lemma B.1 (One-pass selection, `lem:stream-rows`) assumes `1 ≤ s ≤ d/64` and
+a `d × s` contraction `Y` with `‖Y' - Y‖ ≤ 1/16`. A deterministic scan of the
+rows of `Y'` selects `s` distinct indices `I` for which `‖Y_I‖ < 1/2`.
+Given the rounded entries specified in the proof, the scan uses
+`O(d s² (1 + log d)²)` Boolean gates.
 
 `Refined.SelC.onePass_scan_gates` (`Consistency/ScanGates.lean`) proves the gate count under the
 package's whole-matrix hypothesis (`‖U‖ ≤ 1`, `‖cm V' - U‖ ≤ ε ≤ 1/16`) and for dyadic entries of
@@ -36,7 +36,7 @@ Declarations:
   hypothesis, for arbitrary matrix input words.
 * **`Refined.SelC.onePass_scan_of_copy`**: the same with the input stated as in the lemma: the
   copy words are the numerators of the selection copy `onePassCopy V'`.
-* **`Refined.SelC.onePass_lemma_H1`**: Lemma H.1 in one statement (selection and gate count).
+* **`Refined.SelC.onePass_lemma_H1`**: Lemma B.1 in one statement (selection and gate count).
 * `Refined.SelC.onePass_scan_gates_cols`, `onePass_scan_gates_of_cols`: the form of
   `onePass_scan_gates` under the column hypothesis, and the statement of `onePass_scan_gates`
   itself derived from it.
@@ -444,13 +444,13 @@ theorem selBounds_copyMat_cols (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) 
 
 end Cols
 
-/-! ### The gate count of the scan under the hypothesis of Lemma H.1 -/
+/-! ### The gate count of the scan under the hypothesis of Lemma B.1 -/
 
 section MainCols
 
 variable {k s : ℕ}
 
-/-- **Lemma H.1, the gate count of the scan, under the lemma's own hypothesis and for arbitrary
+/-- **Lemma B.1, the gate count of the scan, under the lemma's own hypothesis and for arbitrary
 matrix input words.** Let `d = k + s`, `s ≥ 1`, and let the last `s` columns `Y'` of the supplied
 matrix `V'` be within `1/16` of a contraction `Y`. Let the input words `x` hold the numerators of
 the selection copy on the copy words (`StageC.nW k s ≤ u < oR0 k s`; see `scanIn_copy`), **the
@@ -540,7 +540,7 @@ theorem copy_index {u : ℕ} (h1 : StageC.nW k s ≤ u) (h2 : u < oR0 k s) :
       (u - StageC.nW k s - (k + s) * s) % s)
     omega
 
-/-- **Lemma H.1, the gate count of the scan, given the selection copy.** The statement of
+/-- **Lemma B.1, the gate count of the scan, given the selection copy.** The statement of
 `onePass_scan_cols` with the input as in the lemma: the input words of the copy block hold the
 numerators of the selection copy `onePassCopy V'` at scale `2^{bs+3}`, `bs = ⌈log₂ d⌉ + 10` (word
 `yrI u j` the real part and word `yiI u j` the imaginary part of entry `(u, j)`); the `2 d²` matrix
@@ -577,7 +577,7 @@ theorem onePass_scan_of_copy (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC
   · exact_mod_cast (div_left_inj' hp).1 hre
   · exact_mod_cast (div_left_inj' hp).1 him
 
-/-- **Lemma H.1 (`lem:stream-rows`) in one statement.** Suppose `1 ≤ s ≤ d/64`, `d = k + s`, and
+/-- **Lemma B.1 (`lem:stream-rows`) in one statement.** Suppose `1 ≤ s ≤ d/64`, `d = k + s`, and
 the computed last `s` columns `Y'` of `V'` are within `1/16` of a `d × s` contraction `Y`. Then the
 one-pass scan selects `s` distinct rows `I = onePassRows V'` with `‖Y_I‖ < 1/2`; and, given the
 selection copy (input words `x` holding its numerators; the matrix words arbitrary), the Boolean

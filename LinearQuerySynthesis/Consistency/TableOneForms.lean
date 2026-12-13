@@ -1,6 +1,6 @@
 /-
 The counts of `Refined.RS.refined_wire_sharp_channel` in the variables of
-Table 1 at ARBITRARY accuracy: with `λ = 1 + p + ⌈log₂(n + 2)⌉` (Appendix H.4 of the manuscript; `λ = Θ(log(n/ε))`
+Table 1 at ARBITRARY accuracy: with `λ = 1 + p + ⌈log₂(n + 2)⌉` (Appendix H.2 of the manuscript; `λ = Θ(log(n/ε))`
 for `p = ⌈log₂(1/ε)⌉`),
 
 * gates (one traversal)  `≤ 2^62 ((n + 1)² + ⌈log₂ λ⌉) λ`   -- Table 1: O([n² + log log(n/ε)] log(n/ε))
@@ -17,7 +17,7 @@ import LinearQuerySynthesis.Refined.LinW
 # Table 1: gate and qubit counts of the refined wire route at arbitrary accuracy
 
 * `Refined.RS.sharp_channel_table`: the counts of `refined_wire_sharp_channel` in the variables of
-  Table 1, with `λ = 1 + p + ⌈log₂(n+2)⌉` (Appendix H.4): gates `≤ 2^62 ((n+1)² + ⌈log₂ λ⌉) λ` and qubits
+  Table 1, with `λ = 1 + p + ⌈log₂(n+2)⌉` (Appendix H.2): gates `≤ 2^62 ((n+1)² + ⌈log₂ λ⌉) λ` and qubits
   `≤ 2^44 (n+1)² λ` for one traversal, `2^64` and `2^46` for three calls.
 -/
 
@@ -50,7 +50,7 @@ theorem B_table : (Prm.J n + 1) * ((n + 1) * Prm.L n p + (n + p + 1)) ≤
         Nat.mul_le_mul (by omega) (by omega)
     _ = 3420 * ((n + 1) ^ 2 * lam) := by ring
 
-/-- **The coefficient-rotation term of Eq. (H.31) in the table variables**:
+/-- **The coefficient-rotation term of Eq. (H.13) in the table variables**:
 `r_ch ⌈log₂(L + 1)⌉ ≤ 125 λ (⌈log₂ λ⌉ + 5)`. -/
 theorem R_table : rCh n p * Nat.clog 2 (Prm.L n p + 1) ≤
     125 * ((1 + p + Nat.clog 2 (n + 2)) * (Nat.clog 2 (1 + p + Nat.clog 2 (n + 2)) + 5)) := by

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.StgW4
 
 /-!
-# A stage of Appendix H.4 in elementary gates: assembly
+# A stage of Appendix H.2 in elementary gates: assembly
 
 The stage with local reflections `Bin.stageCL` (the amplified input encoder, the child call, the
 adjoint amplified output encoder, the row permutation), with the preparations of the wire oracle
@@ -283,7 +283,7 @@ variable {K₁ q Kh r β L nR mb s : ℕ} {κ : Type*} [Fintype κ] [DecidableEq
   [DecidableEq Wch] (h : StOK (ppW K₁ q Kh r β) L s mb κ) (Ech : Enc CW Wch) {CWr : Type*}
   {idxEq : CW ≃ (κ ⊕ Fin L) × CWr} {WP : Type*} [Fintype WP] [DecidableEq WP]
 
-/-- **A stage of Appendix H.4 in elementary gates**: for reference coefficients `ab` admissible at
+/-- **A stage of Appendix H.2 in elementary gates**: for reference coefficients `ab` admissible at
 `r`, a child index on known wires, a clean index `a₀` of number `0`, and a child circuit
 implemented within `εc` on its register wires, the pool and the reference, the elementary word
 circuit `stOpsX` implements the stage with local reflections and the preparations of the wire

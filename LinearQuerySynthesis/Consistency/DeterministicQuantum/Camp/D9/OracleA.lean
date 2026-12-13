@@ -10,7 +10,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.D9.OracleA
 The words of the new oracle are `CoefA.cwA ρ z` for the evaluator's record `ρ` of a label and that
 label's amplitude `z`: the evaluator keeps its records (`Bin.qTreeB`, unchanged, residues included
 as a proof-only index), and a companion tree `qAmpB`, built by the same recursion, keeps the
-amplitudes whose phases the manuscript encodes (Appendices H.4 and H.5):
+amplitudes whose phases the manuscript encodes (Appendices H.2 and H.3):
 the terminal entries `Uq i j` (`Exec.termRecsQ`: residue `angleIdx (Uq i j)`) and the conjugated
 column entries `star g̃` (`Exec.colPhQ`: residue `angleIdx (star g̃)`); `0` (unit phase `1`) on the
 kept-mass, failure and row records (residue `0`).
@@ -224,7 +224,7 @@ variable (n p : ℕ)
 amplitudes** within `θ_B`: on every record of a nonempty interval of every node, the residue is
 `angleIdx` of the amplitude (`Exec.termRecsQ`, `Exec.colPhQ`), or `0` with amplitude `0`, and
 `Exec.angleIdx_err` bounds the distance. The residue is the package's; the manuscript has none
-(H.4 encodes the amplitude's phase directly), so this is the one Lean-internal step of the route.
+(H.2 encodes the amplitude's phase directly), so this is the one Lean-internal step of the route.
 -/
 theorem qAmp_ok (Uq : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) QC) :
     AmpGoodT (Prm.B n p) (thetaB n p) (Prm.J n) (qEval n p Uq) (qAmp n p Uq) := by

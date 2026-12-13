@@ -22,7 +22,7 @@ open Exec SLC SLC.WExp FbC Prm
 
 variable (n p : ℕ)
 
-/-- `Gen.compileC_cost_le` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `compileC_cost_le_w`. -/
+/-- `Gen.compileC_cost_le` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `compileC_cost_le_w`. -/
 theorem compileC_cost_le_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : Matrix.unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :
@@ -44,7 +44,7 @@ theorem compileC_cost_le_of_w (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (in
     (compileC n p Uin).cost ≤ 2 ^ 101 * ((2 ^ n) ^ 4 * Tb n p ^ 23) := by
   exact compileC_cost_le_w (n := n) (p := p) (Uin := Uin) (U := U) (hU := Prm.tolW_of_entry n p _ Uin hU)
 
-/-- `Gen.compileC_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `compileC_spec_w`. -/
+/-- `Gen.compileC_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `compileC_spec_w`. -/
 theorem compileC_spec_tau (Uin : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (DyC (inExp n p)))
     (U : Matrix.unitaryGroup (Fin (2 ^ n)) ℂ)
     (hU : ‖Exec.cm (Prm.inQC n p Uin) - (U : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)‖ ≤ Prm.tauMs n p) :

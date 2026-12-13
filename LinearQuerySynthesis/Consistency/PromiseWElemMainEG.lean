@@ -48,7 +48,7 @@ section Main
 variable (n p : ℕ)
 
 /--
- **Theorem A.1 in elementary gates with the compiled Boolean oracle: the clean block.** For
+ **Equal-register synthesis in elementary gates with the compiled Boolean oracle: the clean block.** For
 every `n`, `p` and rotation words `wd` within `η` (of length at most `Lw`): the circuit, data wires
 and adapter of `thm11_elementary_bit` (the adapter is `convGs` of explicit coefficients `cf`); for
 every unitary `U` and every promised dyadic input `U_in`, with the queries answered by the adapter followed by `Prm.bitCirc U_in`, the isometry
@@ -334,7 +334,7 @@ theorem thm11_elementary_bit_block_w {wd : ℝ → List OG} {η : ℝ} (hwd : Wo
     _ = (1 / 2 : ℝ) ^ (p + 1) / 8 + εE n p η := add_comm _ _
 
 /--
- **Theorem A.1 in elementary gates with the compiled Boolean oracle.** For every `n`, `p` and
+ **Equal-register synthesis in elementary gates with the compiled Boolean oracle.** For every `n`, `p` and
 rotation words `wd` within `η` (of length at most `Lw`) there are: one elementary circuit `ops`
 (gates `H`, `T`, `T†`, `CNOT` and `26 J + 106 ≤ 4680 n + 106` Boolean queries) on at most
 `widthE n p` wires with at most `gatesE n p Lw` elementary gates; `n` data wires `dW` (the data
@@ -380,7 +380,7 @@ theorem thm11_elementary_bit_w {wd : ℝ → List OG} {η : ℝ} (hwd : WordsOK 
   exact channel_error_le_four_mul _ hV 0 U (by rw [workspaceKraus_cleanV]; exact hB)
 
 /--
- **Theorem A.1 in elementary gates with the compiled Boolean oracle and the rotation
+ **Equal-register synthesis in elementary gates with the compiled Boolean oracle and the rotation
 synthesis.** Under `RzSynth` there are `c ≥ 0` and `k` such that for every `n` and `p`, with
 rotation words of length at most `⌈c (4n + 5p + 65)^k⌉`: one elementary circuit with at most
 `4680 n + 106` Boolean queries, at most `10^6 Z^6` wires and at most

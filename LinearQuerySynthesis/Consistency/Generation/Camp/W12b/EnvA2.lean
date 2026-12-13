@@ -124,7 +124,7 @@ theorem numsFirst_A2 (hfit : W1jB.BdG_fit) (hgen : W1jB.NumsFirst) : ∀ T,
       WireP.oA n p (RS.rCh n p), Aw n p].getD j 0) T :=
   fun T => numsInB_A2 hfit (hgen T)
 
-/-- **All environment generators of Theorem A.2 at `BdA2`, at one table count `T ≥ 290`.** -/
+/-- **All environment generators of Theorem A.1 at `BdA2`, at one table count `T ≥ 290`.** -/
 theorem genAll_A2 (hfit : W1jB.BdG_fit) (hD : W1jB.GenDecW) (hA : W1jB.GenAdW) (hQ : W1jB.GenQ)
     (hS : W1jB.GenSrcQ) (hC : W1jB.GenCb) (hT : W1jB.GenWTb) (hR : W1jB.GenWRb) (hL : W1jB.GenLv)
     (hN : W1jB.NumsFirst) (T : ℕ) (h290 : 290 ≤ T) :

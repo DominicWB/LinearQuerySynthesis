@@ -5,17 +5,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.RowSelection
 
 /-!
-# The dimension schedule (Appendix B, after Lemma B.1; Appendix E.6)
+# The dimension schedule (Appendix B, after Lemma B.1)
 
 * `rowSelection_quarter`: for `d ≥ 256` and `s = ⌊d/128⌋` the selected block has norm below
-  `1/4` (Appendix B: "The lemma gives norm at most `1/4` in exact arithmetic").
+  `1/4` by the auxiliary moving-barrier lemma `lemma_2_1`.
 * `schedule_step`: `256 (d - ⌊d/128⌋) ≤ 255 d` for `d ≥ 256` ("Since `s ≥ d/256`").
 * `schedule_reaches`: starting from `N = 2^n`, the schedule `d ↦ d - ⌊d/128⌋` reaches a dimension
-  below `256` within `180 n` stages ("a fixed dimension schedule reaches `d < 256` in
-  `J = O(n+1)` stages").
-* `cube_step`: `d² s ≤ d³ - (d - s)³` (Appendix E.6), and `sum_cube_steps`: the stage costs
+  below `256` within `180 n` stages (Appendix B,
+  after Lemma B.1).
+* `cube_step`: `d² s ≤ d³ - (d - s)³`, and `sum_cube_steps`: the stage costs
   telescope to at most `N³`.
-* `perturbed_margins`: the numerical margins of the perturbed row selection (Appendix E.6, "Choosing a row with a robust comparison").
+* `perturbed_margins`: the numerical margins of the multiple-pass row selection with perturbed data.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator
@@ -24,7 +24,7 @@ namespace LinearQuerySynthesis
 
 open Matrix
 
-/-- Appendix B: for `d ≥ 256` and `s = ⌊d/128⌋`, Lemma B.1 selects `s` rows with
+/-- For `d ≥ 256` and `s = ⌊d/128⌋`, the moving-barrier lemma selects `s` rows with
 `‖Y_𝓘‖ < 1/4`. -/
 theorem rowSelection_quarter {ρ σ : Type*} [Fintype ρ] [Fintype σ] [DecidableEq ρ] [DecidableEq σ]
     (Y : Matrix ρ σ ℂ) (hY : ‖Y‖ ≤ 1) (hd : 256 ≤ Fintype.card ρ)
@@ -71,8 +71,8 @@ theorem schedule_iterate (N t : ℕ) :
           _ = 255 ^ t * 255 * N := by ring
     · left; rw [scheduleNext, ite_eq_right hd]; omega
 
-/-- **The number of stages** (Appendix B: "a fixed dimension schedule reaches `d < 256` in
-`J = O(n+1)` stages"): from `N = 2^n`, at most `180 n` stages. -/
+/-- **The number of stages** (Appendix B, after Lemma B.1): the schedule reaches `d < 256` in
+`J = O(n+1)` stages. Starting from `N = 2^n`, it takes at most `180 n` stages. -/
 theorem schedule_reaches (n : ℕ) : scheduleNext^[180 * n] (2 ^ n) < 256 := by
   rcases schedule_iterate (2 ^ n) (180 * n) with h | h
   · exact h
@@ -92,7 +92,7 @@ theorem schedule_reaches (n : ℕ) : scheduleNext^[180 * n] (2 ^ n) < 256 := by
         _ < 256 ^ (180 * n) * 256 := by omega
     omega
 
-/-- Appendix E.6: "A `d`-dimensional stage costs `O(d²s)`, and `d²s ≤ d³ - (d-s)³`". -/
+/-- A telescoping bound for the cubic cost in Appendix H.3: `d²s ≤ d³ - (d-s)³`. -/
 theorem cube_step {d s : ℝ} (hs0 : 0 ≤ s) (hsd : s ≤ d) : d ^ 2 * s ≤ d ^ 3 - (d - s) ^ 3 := by
   have h : d ^ 3 - (d - s) ^ 3 - d ^ 2 * s = s * (2 * d - s) * (d - s) := by ring
   have : 0 ≤ s * (2 * d - s) * (d - s) := by
@@ -100,7 +100,7 @@ theorem cube_step {d s : ℝ} (hs0 : 0 ≤ s) (hsd : s ≤ d) : d ^ 2 * s ≤ d 
   linarith
 
 /-- The stage costs telescope: for dimensions `d₀ ≥ d₁ ≥ ⋯ ≥ d_J ≥ 0` with `s_j = d_j - d_{j+1}`,
-`∑ d_j² s_j ≤ d₀³` (Appendix E.6: "Given its bases, the matrix arithmetic … is cubic in `N`"). -/
+`∑ d_j² s_j ≤ d₀³` (see the dense arithmetic cost in Appendix H.3). -/
 theorem sum_cube_steps (J : ℕ) (d : ℕ → ℝ) (hmono : ∀ j < J, d (j + 1) ≤ d j)
     (hnonneg : ∀ j ≤ J, 0 ≤ d j) :
     ∑ j ∈ Finset.range J, d j ^ 2 * (d j - d (j + 1)) ≤ d 0 ^ 3 := by
@@ -115,14 +115,14 @@ theorem sum_cube_steps (J : ℕ) (d : ℕ → ℝ) (hmono : ∀ j < J, d (j + 1)
   have := hnonneg J le_rfl
   nlinarith [pow_nonneg this 3]
 
-/-- The margins of the perturbed row selection (Appendix E.6, "Choosing a row with a robust comparison"): with `e* = 1/16`,
+/-- The margins of the multiple-pass row selection with perturbed data: with `e* = 1/16`,
 `(1 + e*)/4 + e* < 1/2`; a reported score below `3/4` with error `1/16` has exact score below one;
 and an exact score below `0.51` is reported below `3/4`. -/
 theorem perturbed_margins :
     (1 + 1 / 16 : ℝ) / 4 + 1 / 16 < 1 / 2 ∧ (3 / 4 + 1 / 16 : ℝ) < 1 ∧ (0.51 + 1 / 16 : ℝ) < 3 / 4 := by
   norm_num
 
-/-- The smallest unused score in Appendix E.6 is at most `(d/2)/(d - s + 1) < 0.51` on the schedule
+/-- The smallest unused score in the multiple-pass selection is at most `(d/2)/(d - s + 1) < 0.51` on the schedule
 `s = ⌊d/128⌋`, `d ≥ 256`. -/
 theorem smallest_score_bound {d : ℕ} (hd : 256 ≤ d) :
     ((d : ℝ) / 2) / (d - d / 128 + 1 : ℕ) < 0.51 := by

@@ -44,7 +44,7 @@ variable [Inhabited T]
 end Conv
 
 /--
- **Theorem A.1 in elementary gates** (queries and accuracy). For every `n`, `p` and rotation
+ **Equal-register synthesis in elementary gates** (queries and accuracy). For every `n`, `p` and rotation
 words `wd` within `η` there is one elementary circuit `ops` (gates `H`, `T`, `T†`, `CNOT` and
 Boolean queries) on the wires `CW Wr K A`, an injection `cl` of the data into its clean basis
 states, and a map `F` from supplied matrices to Boolean functions of the query address, such that

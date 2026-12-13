@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W1k.A1Skel
 set_option autoImplicit false
 
 /-!
-# `GenNums3` for the terminal, column and permutation stages (A.1 and A.2)
+# `GenNums3` for the terminal, column and permutation stages (`A1` and `A2`)
 
 * the column stages: `n_C = iB 0 + Σ_{i<J} nB i` and `o_C = n_C + 2 + Σ_{i<J} nE i` (`iB_sum`, `ocC_sum`,
  `ocCA_sum`), the per-level `nB`, `nE` reflected over the level atoms `aMr`;
@@ -150,7 +150,7 @@ theorem tab_STA : TabW (fun n p i => (((stF (AE.lit 0) (AE.lit 0) fSTA n p).getD
 theorem tab_SQ : TabW (fun n p i => (((stF (AE.lit 0) (AE.lit 0) fSQ n p).getD i 0 : ℕ) : ℤ)) :=
   stW _ _ lit0_wf lit0_mx lit0_ops lit0_wf lit0_mx lit0_ops fSQ fSQ_ok.1 fSQ_ok.2.1 fSQ_ok.2.2.1 fSQ_ok.2.2.2
 
-/--  **`GenNums3 BdG` of the column stage `SC`** (Theorem A.1). -/
+/--  **`GenNums3 BdG` of the column stage `SC`** (`A1`). -/
 theorem genNums3_SC : W12jG.GenNums3 BdG W1k.SC := by
   intro T g _
   have h := genN_of_tab _ tab_SC T g
@@ -158,7 +158,7 @@ theorem genNums3_SC : W12jG.GenNums3 BdG W1k.SC := by
     funext n p Uin; rw [stF_SC]; rfl
   rw [hE]; exact h
 
-/--  **`GenNums3 BdG` of the column stage `SCA`** (Theorem A.2). -/
+/--  **`GenNums3 BdG` of the column stage `SCA`** (Theorem A.1). -/
 theorem genNums3_SCA : W12jG.GenNums3 BdG W1m.SCA := by
   intro T g _
   have h := genN_of_tab _ tab_SCA T g
@@ -166,7 +166,7 @@ theorem genNums3_SCA : W12jG.GenNums3 BdG W1m.SCA := by
     funext n p Uin; rw [stF_SCA]; rfl
   rw [hE]; exact h
 
-/--  **`GenNums3 BdG` of the terminal stage `ST`** (Theorem A.1). -/
+/--  **`GenNums3 BdG` of the terminal stage `ST`** (`A1`). -/
 theorem genNums3_ST : W12jG.GenNums3 BdG W1k.ST := by
   intro T g _
   have h := genN_of_tab _ tab_ST T g
@@ -174,7 +174,7 @@ theorem genNums3_ST : W12jG.GenNums3 BdG W1k.ST := by
     funext n p Uin; rw [stF_ST]; rfl
   rw [hE]; exact h
 
-/--  **`GenNums3 BdG` of the terminal stage `STA`** (Theorem A.2). -/
+/--  **`GenNums3 BdG` of the terminal stage `STA`** (Theorem A.1). -/
 theorem genNums3_STA : W12jG.GenNums3 BdG W1m.STA := by
   intro T g _
   have h := genN_of_tab _ tab_STA T g
@@ -182,7 +182,7 @@ theorem genNums3_STA : W12jG.GenNums3 BdG W1m.STA := by
     funext n p Uin; rw [stF_STA]; rfl
   rw [hE]; exact h
 
-/--  **`GenNums3 BdG` of the permutation stage `SQ`** (Theorem A.1). -/
+/--  **`GenNums3 BdG` of the permutation stage `SQ`** (`A1`). -/
 theorem genNums3_SQ1 : W12jG.GenNums3 BdG W1k.SQ := by
   intro T g _
   have h := genN_of_tab _ tab_SQ T g
@@ -190,7 +190,7 @@ theorem genNums3_SQ1 : W12jG.GenNums3 BdG W1k.SQ := by
     funext n p Uin; rw [stF_SQ]; rfl
   rw [hE]; exact h
 
-/--  **`GenNums3 BdG` of the permutation stage `SQ`** (Theorem A.2). -/
+/--  **`GenNums3 BdG` of the permutation stage `SQ`** (Theorem A.1). -/
 theorem genNums3_SQ : W12jG.GenNums3 BdG W1m.SQ := by
   intro T g _
   have h := genN_of_tab _ tab_SQ T g

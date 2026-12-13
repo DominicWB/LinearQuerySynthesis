@@ -36,7 +36,7 @@ namespace Gen
 
 open Exec SLC SLC.WExp Elem
 
-/-- `Gen.qOracleC_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `qOracleC_spec_w`. -/
+/-- `Gen.qOracleC_spec` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `qOracleC_spec_w`. -/
 theorem qOracleC_spec_tau (n p : ℕ) {Wr : Type*} [Fintype Wr] [DecidableEq Wr] {nIn : ℕ} (Wd : ℕ)
     (eIn : Fin nIn ≃ Aq n ⊕ Wr) (cf : Aq n ⊕ Wr → ℕ) (hWd : 2 ≤ Wd)
     (hcf : ∀ v, (cf v : ℤ) < 2 ^ (Wd - 1))

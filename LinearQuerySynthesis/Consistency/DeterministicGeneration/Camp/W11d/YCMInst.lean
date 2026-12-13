@@ -121,7 +121,7 @@ noncomputable def ycm : YCM where
 theorem ycm_szY_progRDY : ycm.szY RowDY.progRDY = 24358 := szYP_progRDY
 
 
-/-- **The first term of `stepCostVY` for the row stage at `c · v_{A.2}`** (template `progRDY`, environment
+/-- **The first term of `stepCostVY` for the row stage at `c · v_{A.1}`** (template `progRDY`, environment
 `envWRD`, word length `W = SRD.W`): at most `C · BdA2`. -/
 theorem srd_traffic_ob (c : ℕ) : ∃ C : ℕ, ∀ (n p : ℕ) (Uin : UM n p),
     (ycm.szY RowDY.progRDY * (ycm.obY (RowDY.envWRD n p (RS.rCh n p)) RowDY.progRDY + 1) + SRD.W n p Uin + 1) *

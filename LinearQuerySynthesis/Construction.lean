@@ -14,7 +14,7 @@ level `i`. Every level uses the same fixed gates for every target: only the word
 lookups depend on the target.
 
 * `stageC_tagsIn`: a stage reads only its own eight tags and its child's.
-* `exists_rowPerm` (Appendix B, Lemma B.1): for a contraction `U` of dimension `d ≥ 256` and
+* `exists_rowPerm` (the moving-barrier lemma `lemma_2_1`): for a contraction `U` of dimension `d ≥ 256` and
   `s = ⌊d/128⌋` there is a permutation `π` of the indices with `‖D(P_π⁻¹ U)‖ ≤ 1/2`.
 * `robustPerm`, `robustPerm_spec`: the row choice computed from the supplied
   matrix `U'` alone (rows passing the barrier certificate for the frame `(16/17) U'_{:,S}`); for
@@ -93,7 +93,7 @@ section RowSelection
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] {s : ℕ}
 
-/-- **The row selection** (Appendix B, Lemma B.1 with `s = ⌊d/128⌋`): a permutation `π` of the
+/-- **The row selection** (the moving-barrier lemma `lemma_2_1` with `s = ⌊d/128⌋`): a permutation `π` of the
 indices of a contraction `U` with `‖D(P_π⁻¹ U)‖ ≤ 1/2`, where `D` is the block on the last `s`
 indices. -/
 theorem exists_rowPerm (U : Matrix (κ ⊕ Fin s) (κ ⊕ Fin s) ℂ) (hU : ‖U‖ ≤ 1)
@@ -153,7 +153,7 @@ theorem blkD_permOfRows (U : Matrix (κ ⊕ Fin s) (κ ⊕ Fin s) ℂ) (I : Fins
 
 open Classical in
 /-- **The robust row choice**, a function of the supplied matrix `U'` only: rows
-`I` with `|I| = s` passing the barrier certificate `‖(16/17) U'_{I,S}‖² < 8s/d` of Lemma B.1 for
+`I` with `|I| = s` passing the barrier certificate `‖(16/17) U'_{I,S}‖² < 8s/d` of the moving-barrier lemma for
 the rational frame `(16/17) U'_{:,S}`, put on the last `s` indices. -/
 noncomputable def robustPerm (U' : Matrix (κ ⊕ Fin s) (κ ⊕ Fin s) ℂ) : Equiv.Perm (κ ⊕ Fin s) :=
   if h : ∃ I : Finset (κ ⊕ Fin s), I.card = s ∧

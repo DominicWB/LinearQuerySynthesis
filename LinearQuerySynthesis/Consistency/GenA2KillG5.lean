@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.GenA2Core
 
-/-! # Theorem A.2, generation: gate 5 of a stage on numbered wires (standalone check) -/
+/-! # Theorem A.1, generation: gate 5 of a stage on numbered wires (standalone check) -/
 
 /-!
 `Elem.g5C` (`Elem/StgAsm.lean`) is the grid Fourier transform of a stage: `L + 1` Fourier circuits

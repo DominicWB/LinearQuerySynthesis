@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.ChnW
 
 /-!
-# The circuit of Appendix H.4 compiled to queries of `OW.oracleBitWire`
+# The circuit of Appendix H.2 compiled to queries of `OW.oracleBitWire`
 
 The elementary word circuit of `levelSpecXE_top` reads its words by lookups. Each lookup is
 compiled (`Elem.ecompile`) to one query of a Boolean function of the word buffer (the mask), the
@@ -598,7 +598,7 @@ theorem cleanSt_top_data (n p r : ℕ)
     rw [dite_eq_right hnex]
     rcases rr with (k | aa) | v <;> rfl
 
-/-- **The circuit of Appendix H.4 in elementary gates with queries of `OW.oracleBitWire`.** For all
+/-- **The circuit of Appendix H.2 in elementary gates with queries of `OW.oracleBitWire`.** For all
 `n`, `p` and `r` there are wires `W`, address wires `A`, an elementary circuit `os` on the
 compiled wires `CW W K_M A` (the register, the `K_M`-bit word buffer, `A` and the response) with
 `26 J + 106` queries, at most `gatesW n p r` elementary gates and at most `qubitsW n p r` wires,
@@ -733,8 +733,8 @@ noncomputable abbrev gatesWR : ℕ :=
     (26 * Prm.J n + 106) *
       (2 * (19 * (3 * OW.KM n p r + (OW.jW n + 3 + OW.locW n p)) + 7 + OW.KM n p r))
 
-/-- **The circuit of Appendix H.4 in elementary gates with queries of `OW.oracleBitWire`, with
-the reference of the grid transforms prepared once** (H.4, "Fourier phase from a reusable
+/-- **The circuit of Appendix H.2 in elementary gates with queries of `OW.oracleBitWire`, with
+the reference of the grid transforms prepared once** (H.2, "Fourier phase from a reusable
 register"): as `refined_wire_compiled`, with at most `gatesWR n p r` elementary gates. -/
 theorem refined_wire_compiled_ref :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)

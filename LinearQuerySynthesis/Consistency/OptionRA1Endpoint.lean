@@ -16,12 +16,12 @@ import LinearQuerySynthesis.Consistency.DeterministicGeneration.NewDH.JoinNewDH_
 import LinearQuerySynthesis.Consistency.DeterministicGeneration.NewDH.JoinReadyThree
 
 /-!
-# Unified lookup-based Theorem A.1 endpoint (all `n ≥ 0`, including `n = 0`)
+# Unified lookup-based endpoint with weaker bounds (all `n ≥ 0`, including `n = 0`)
 
 The Appendix A input model specifies `n ≥ 1` (`N = 2^n`), whereas the expressions in
-Theorem A.1 (`O(n + 1)` queries and `(n + 1)[1 + p + log(n + 1)][n + log(2 + p + log(n + 1))]`
+the weaker bounds (`O(n + 1)` queries and `(n + 1)[1 + p + log(n + 1)][n + log(2 + p + log(n + 1))]`
 qubits) are well-defined for every `n : ℕ`, including `n = 0`. Here we establish the
-complete unified lookup-based Theorem A.1 endpoint on the exact same elementary
+complete unified lookup-based endpoint with weaker bounds on the exact same elementary
 quantum circuit `os` (built from `{H, T, T†, CNOT}` with no rotation-synthesis hypothesis),
 the exact same Boolean circuit `D = WireD.oracleCircD ...`, and the exact same fixed
 deep-embedded indexed bit-cost machine `P : IBC.Prog`, valid for **every `n, p : ℕ`
@@ -33,7 +33,7 @@ deep-embedded indexed bit-cost machine `P : IBC.Prog`, valid for **every `n, p :
 * `Refined.WireD.oracleCircD_table_all_n` and `Refined.BitEval.evalA2_bound_oracleCircD_all_n`:
   the gate-count bound `O(S_A2)` and single-bit indexed evaluation bound `O(S_A2 v_A2)` for
   every `n, p : ℕ` (extending `BitEval.width_le_SA2` to `n = 0`).
-* `Refined.RS.thm_main_optionR_unified`: unified lookup-based Theorem A.1 endpoint for all
+* `Refined.RS.thm_main_optionR_unified`: unified lookup-based endpoint with weaker bounds for all
   `n, p : ℕ` under the operator-norm input promise `‖Uin - U‖ ≤ Prm.tolW n p`, combining
   all three quantum accuracy guarantees, query count, elementary gate bound, `QA1` qubit
   bound, address-buffer embedding disjoint from the response wire, indexed machine
@@ -58,7 +58,7 @@ open scoped Matrix Matrix.Norms.L2Operator Kronecker
 
 namespace LinearQuerySynthesis
 
-/-! ### Arithmetic bridges from Theorem A.2 parameters to Theorem A.1 and fixed-`p` bounds -/
+/-! ### Arithmetic bridges from Theorem A.1 parameters to `QA1` and fixed-`p` bounds -/
 
 namespace IBC
 
@@ -336,7 +336,7 @@ namespace RS
 open Matrix SLC Elem PrepX PrepG PrepGW CoefG Bin WireA RandomSubcubic
 
 /-- All-`n` (including `n = 0`) quantum circuit and channel accuracy guarantees wired directly
-to `WireD.oracleCircD`, with Theorem A.1 query, elementary-gate, `QA1` qubit, and address-buffer
+to `WireD.oracleCircD`, with the weaker query, elementary-gate, `QA1` qubit, and address-buffer
 bounds. -/
 theorem refined_wire_sharp_channel_addr_D_all_n (n p : ℕ) :
     ∃ (W A : Type) (_ : Fintype W) (_ : DecidableEq W) (_ : Fintype A) (_ : DecidableEq A)
@@ -539,9 +539,9 @@ theorem refined_wire_sharp_channel_addr_D_all_n (n p : ℕ) :
   rw [e3] at h
   exact h
 
-/-! ### Unified public lookup-based Theorem A.1 endpoints -/
+/-! ### Unified public lookup-based endpoint with weaker bounds -/
 
-/-- **Unified lookup-based Theorem A.1 endpoint (all `n, p : ℕ`, including `n = 0`, under the
+/-- **Unified lookup-based endpoint with weaker bounds (all `n, p : ℕ`, including `n = 0`, under the
 operator-norm promise `‖Uin - U‖ ≤ Prm.tolW n p`)**:
 one fixed deep-embedded indexed bit-cost machine `P : IBC.Prog` emitting the serialized Boolean
 oracle `D.gates`, one existentially chosen target-independent elementary `{H, T, T†, CNOT}`
@@ -549,7 +549,7 @@ quantum circuit `os` per `(n, p)` (requiring no rotation-synthesis hypothesis; u
 polynomial-time `IBC` generation of the quantum gate list jointly wired to `WireD.oracleCircD`
 is proved in `UniformDBridge.lean` by `Refined.RS.GenA2.thm_main_gen_D`), and one Boolean
 circuit `D = WireD.oracleCircD ...` satisfying the existential quantum clauses and classical
-`IBC` oracle writer of Theorem A.1 simultaneously:
+`IBC` writer bounds listed below:
 * `O(n + 1)` queries (`3×` for the clean/joint variant), `O((n + p + 1)^3)` elementary gates,
   `O(QA1 n p)` total qubits, and address buffer of `OW.width ≤ O(QA1 n p)` wires disjoint from
   the response wire;
@@ -639,7 +639,7 @@ theorem thm_main_optionR_unified :
       _ = (4 * Keval) * ((2 ^ n) ^ 4 * (n + p + 1) ^ 4) := by ring
   · exact hG.trans (Nat.mul_le_mul_left Ksz (IBC.SA2_le_A1 n p))
 
-/-- **Unified lookup-based Theorem A.1 endpoint at the `τ / (2N)` coordinate input promise
+/-- **Unified lookup-based endpoint with weaker bounds at the `τ / (2N)` coordinate input promise
 (all `n, p : ℕ`, including `n = 0`)**: every clause of `thm_main_optionR_unified` holds
 for every dyadic input `Uin` whose real and imaginary coordinates each approximate `U`
 within `Prm.tauMs n p / (2 * 2^n)`. -/
@@ -791,7 +791,7 @@ theorem thm_main_optionR_fixed_p :
           Nat.mul_le_mul_left Ksz (IBC.SA2_le_fixed_p n p)
       _ = Ksz * (p + 1) ^ 3 * ((2 ^ n) ^ 3 * (n + 1) ^ 2) := by ring
 
-/-- **`1 ≤ n` lookup-based Theorem A.1 wrapper directly from `queried_generator_for_every_operator_input`**:
+/-- **`1 ≤ n` lookup-based wrapper for the weaker bounds directly from `queried_generator_for_every_operator_input`**:
 matches the Appendix A input model (`n ≥ 1`) directly on top of the existing
 `Refined.RS.queried_generator_for_every_operator_input` declaration. -/
 theorem thm_main_optionR_of_queried_generator :

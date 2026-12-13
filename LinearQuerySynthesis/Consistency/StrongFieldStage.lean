@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.Consistency.FieldGcd
 import LinearQuerySynthesis.Consistency.LargeFractionRows
 
-/-! # Appendices H.2, H.5: stronger forms of the gcd test and the stage dimensions -/
+/-! # Appendices H.5 and H.3: stronger forms of the gcd test and the stage dimensions -/
 
 /-!
 * `Refined.GF2.gcdTest_iff_strong`, `gcdTest_eq_irrTest_strong`: no `f ≠ 0`, which follows from

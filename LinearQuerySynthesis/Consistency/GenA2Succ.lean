@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.GenA2Spec
 
-/-! # Theorem A.2, explicit chain: one stage -/
+/-! # Theorem A.1, explicit chain: one stage -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker
@@ -26,7 +26,7 @@ variable {J L nR K₁ q Kh r β : ℕ} {F : PrepFam (CoefW.KW q Kh r β) (2 ^ q)
   {hd0 : 1 ≤ d₀} {s : ℕ → ℕ}
   {RR : (s k : ℕ) → BGrid L nR × (Fin (L + 1) × Fin k) → Recs (TgR L s (Fin k))}
 
-/-- **One stage of Appendix H.4 in elementary gates, explicitly** (`levelSpecXEI_succ` for given
+/-- **One stage of Appendix H.2 in elementary gates, explicitly** (`levelSpecXEI_succ` for given
 witnesses): from level `i` with circuits `eCh`, `eo`, the stage register with the explicit stage
 circuits `Explicit.stOpsX … ab tg ci eCh` and `Explicit.stOpsXO … tg ci eo` satisfies the level
 specification `i + 1` with the package's errors and counts. -/

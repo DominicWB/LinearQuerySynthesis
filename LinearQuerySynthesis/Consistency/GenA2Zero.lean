@@ -1,6 +1,6 @@
 import LinearQuerySynthesis.Consistency.GenA2Spec
 
-/-! # Theorem A.2, explicit chain: the terminal level -/
+/-! # Theorem A.1, explicit chain: the terminal level -/
 
 
 open scoped Matrix Matrix.Norms.L2Operator Kronecker

@@ -9,7 +9,7 @@ import LinearQuerySynthesis.Refined.TrmW4
 import LinearQuerySynthesis.Refined.TrmW5
 import LinearQuerySynthesis.Refined.CmpW
 
-/-! # Theorem A.2, explicit chain: explicit-definition circuit forms with computed coefficients -/
+/-! # Theorem A.1, explicit chain: explicit-definition circuit forms with computed coefficients -/
 
 namespace LinearQuerySynthesis
 

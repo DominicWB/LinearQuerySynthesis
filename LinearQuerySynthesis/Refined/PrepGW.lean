@@ -13,7 +13,7 @@ import LinearQuerySynthesis.Refined.LinAct
 The words `CoefW.cwW` of the wire oracle are the binary record part (`l` and `d` in `q + 1` bits
 each, `k` in `β` bits) followed by the gate fields of `CoefR.cwC` (the width in `Kh` bits and the
 four signed coefficient fields). With the parameters `ppW` (record part `KR q β`, width field `Kh`,
-the coefficient fields as the angle part) the preparation register of Theorem A.1 holds these words
+the coefficient fields as the angle part) the preparation register of the equal-register construction holds these words
 on its record wires, `(ppW …).KW = CoefW.KW q Kh r β` by definition, and its width field is the
 width field of the wire words (`pHW_eq`). The gates of the preparation that act on the label,
 record and padding words, the offset and the flag of that register are therefore those of

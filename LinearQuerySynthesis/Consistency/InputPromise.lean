@@ -1,7 +1,7 @@
 import LinearQuerySynthesis.CircuitSynthesis
 import LinearQuerySynthesis.Consistency.InputPromiseCore
 
-/-! # Theorem A.1: the input promise as an operator-norm tolerance (Boolean circuit and endpoints) -/
+/-! # Equal-register synthesis: the input promise as an operator-norm tolerance (Boolean circuit and endpoints) -/
 
 /-!
 Every endpoint of the package assumes the supplied matrix within `2^{-800(n+p+1)}` of the unitary

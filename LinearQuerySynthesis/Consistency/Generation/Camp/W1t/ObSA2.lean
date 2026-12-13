@@ -5,19 +5,19 @@ import LinearQuerySynthesis.Refined.WireRowZ
 set_option autoImplicit false
 
 /-!
-# `ob progRBX ≤ C · S_{A.2}` and the traffic term of the row stage at the budget
+# `ob progRBX ≤ C · S_{A.1}` and the traffic term of the row stage at the budget
 
 For the cut environment `envWRBb n p (rCh n p)` (the row-stage `SRB` environment used in
-`W12h.genA2_time_oracleCircB_of` / `W12k.genA2_time_oracleCircB_of_RB`), with `N = 2^n`, `P = n + p + 1`, `S_{A.2} = N² (N + p) P²`:
+`W12h.genA2_time_oracleCircB_of` / `W12k.genA2_time_oracleCircB_of_RB`), with `N = 2^n`, `P = n + p + 1`, `S_{A.1} = N² (N + p) P²`:
 
 * `dec_arith`: the decoder part, `J · (L+1)(3000 (A+1)³(m+1)³ + 400 (A+1)(m+1)⁴ + 1300 s (A+1)²(m+1)²)
  ≤ 15400 c N³ (L+1)²` from `A ≤ min(N, L)`, `s ≤ N`, `J (m+1)⁴ ≤ c N` (`levBX_ob_le4` form);
 * `row_arith`, `coef_arith`: the row template and the coefficient blocks are `O((N P)²)` per level;
-* **`progRBX_ob_SA2`**: `ob progRBX (envWRBb n p (rCh n p)) [] ≤ 9246469086026815186 · S_{A.2}` (explicit constant);
+* **`progRBX_ob_SA2`**: `ob progRBX (envWRBb n p (rCh n p)) [] ≤ 9246469086026815186 · S_{A.1}` (explicit constant);
 * `WWrS_leP`: the word length of the stage is `O(P²)`;
-* **`progRBX_traffic_le`**: `(ob + W + 1) · cB T_b ≤ C · (S_{A.2} P²)` with `W = WWrS n p (rCh n p)` (the
+* **`progRBX_traffic_le`**: `(ob + W + 1) · cB T_b ≤ C · (S_{A.1} P²)` with `W = WWrS n p (rCh n p)` (the
  traffic term of `stepsCost` for the row stage `SRB`), i.e. at most `C · Bd` for the budget
- `Bd = S_{A.2} (n + p + 1)²`; `progRBX_ob_cB_le`: the same for `ob · cB T_b` alone.
+ `Bd = S_{A.1} (n + p + 1)²`; `progRBX_ob_cB_le`: the same for `ob · cB T_b` alone.
 -/
 
 namespace LinearQuerySynthesis
@@ -145,9 +145,9 @@ theorem final_arith {N P Q J K1 q dec L R c1 c2 : ℕ} (hN : 1 ≤ N) (hP : 1 �
   rw [e]
   omega
 
-/-! ### The count of the row stage against `S_{A.2}` -/
+/-! ### The count of the row stage against `S_{A.1}` -/
 
-/--  **`ob progRBX ≤ C · S_{A.2}`** in the environment of the row stage, with an explicit constant. -/
+/--  **`ob progRBX ≤ C · S_{A.1}`** in the environment of the row stage, with an explicit constant. -/
 theorem progRBX_ob_SA2 (n p : ℕ) :
     progRBX.ob (envWRBb n p (RS.rCh n p)) [] ≤ 9246469086026815186 * IBC.SA2 n p := by
   have h := progRBX_ob_le (envWRBb n p (RS.rCh n p)) (tnB11 n p (RS.rCh n p)) (tnB12 n p (RS.rCh n p))
@@ -209,7 +209,7 @@ theorem WWrS_leP (n p : ℕ) : WireRS.WWrS n p (RS.rCh n p) ≤ 69793283584 * (n
   unfold WireRS.WWrS
   omega
 
-/-- `S_{A.2} ≥ (n + p + 1)²`. -/
+/-- `S_{A.1} ≥ (n + p + 1)²`. -/
 theorem P2_le_SA2 (n p : ℕ) : (n + p + 1) ^ 2 ≤ IBC.SA2 n p := by
   unfold IBC.SA2
   have hN : 1 ≤ 2 ^ n := Nat.one_le_two_pow
@@ -217,7 +217,7 @@ theorem P2_le_SA2 (n p : ℕ) : (n + p + 1) ^ 2 ≤ IBC.SA2 n p := by
     _ ≤ (2 ^ n) ^ 2 * (2 ^ n + p) * (n + p + 1) ^ 2 :=
       Nat.mul_le_mul_right _ (Nat.mul_le_mul (Nat.one_le_pow _ _ hN) (by omega))
 
-/--  **The traffic term of the row stage at the budget**: `ob · cB T_b ≤ C · S_{A.2} (n + p + 1)²`. -/
+/--  **The traffic term of the row stage at the budget**: `ob · cB T_b ≤ C · S_{A.1} (n + p + 1)²`. -/
 theorem progRBX_ob_cB_le (n p : ℕ) :
     progRBX.ob (envWRBb n p (RS.rCh n p)) [] * cB (Prm.Tb n p) ≤
       (9246469086026815186 * (4 * (4000 * 1 + 1) ^ 2)) * (IBC.SA2 n p * (n + p + 1) ^ 2) := by
@@ -230,7 +230,7 @@ theorem progRBX_ob_cB_le (n p : ℕ) :
 
 /--
  **The traffic term of `stepsCost` for the row stage `SRB`** (template `progRBX`, the environment):
-`(ob + W + 1) · cB T_b ≤ C · S_{A.2} (n + p + 1)²`, i.e. `≤ C · Bd` at the budget `Bd = S_{A.2} (n + p + 1)²`.
+`(ob + W + 1) · cB T_b ≤ C · S_{A.1} (n + p + 1)²`, i.e. `≤ C · Bd` at the budget `Bd = S_{A.1} (n + p + 1)²`.
 -/
 theorem progRBX_traffic_le (n p : ℕ) {Uin} :
     (progRBX.ob (envWRBb n p (RS.rCh n p)) [] + IBC.W1m.SRB.W n p Uin + 1) * cB (Prm.Tb n p) ≤
@@ -248,7 +248,7 @@ theorem progRBX_traffic_le (n p : ℕ) {Uin} :
         (4 * (4000 * 1 + 1) ^ 2 * (n + p + 1) ^ 2) := Nat.mul_le_mul hs h2
     _ = _ := by ring
 
-/-- The existential form: `∃ C, ob · cB T_b ≤ C · Bd` for `Bd = S_{A.2} (n + p + 1)²`, with the word length. -/
+/-- The existential form: `∃ C, ob · cB T_b ≤ C · Bd` for `Bd = S_{A.1} (n + p + 1)²`, with the word length. -/
 theorem progRBX_traffic_Bd : ∃ C : ℕ, ∀ (n p : ℕ) Uin,
     (progRBX.ob (envWRBb n p (RS.rCh n p)) [] + IBC.W1m.SRB.W n p Uin + 1) * cB (Prm.Tb n p) ≤
       C * (IBC.SA2 n p * (n + p + 1) ^ 2) :=

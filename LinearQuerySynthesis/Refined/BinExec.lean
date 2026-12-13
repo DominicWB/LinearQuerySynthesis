@@ -13,7 +13,7 @@ The mathematical dyadic evaluator specification for the refined recursion (`qTre
 and instantiated by `PrmB.qEval` in `Refined/BinMain.lean`; both are `noncomputable` specifications whose
 execution and bit-cost bounds belong to the generated Boolean circuits): from a Gaussian-rational matrix it defines the
 whole evaluator output of `Refined.Bin.EvalTree`, with the row permutation of every stage supplied
-by a selector (`Exec.RowSelector`, for instance the one-pass selector of Lemma H.1).
+by a selector (`Exec.RowSelector`, for instance the one-pass selector of Lemma B.1).
 
 * `pairB`, `chiB_eq_pow`: every character of the binary grid is a power of
   `ζ = exp(2πi/2^{e_*})`, since `e_u ≤ e_*` (`eu_le_estar`); `phaseQB`, **`phaseQB_err`**: the
@@ -24,7 +24,7 @@ by a selector (`Exec.RowSelector`, for instance the one-pass selector of Lemma H
   masses `1/m`, phases `0`) meet the stage tolerance.
 * `childQB`, **`reduceStepB_of_blkD`**: the rounded child matrix at a point of the binary grid,
   with the feedback system solved by the fixed-point Cholesky decomposition of its normal
-  equations (`CholE.feedbackC`, Appendix H.5).
+  equations (`CholE.feedbackC`, Appendix H.3).
 * `qOutB`, `qTreeB`, **`qTreeB_good`**: the evaluator, and the tolerances `Good` for every unitary
   within `τ₀ 17^{-i}` of the supplied matrix along a valid stage schedule satisfying the phase-approximation,
   precision, and column/terminal record-budget hypotheses, at every phase point of every stage.
@@ -496,7 +496,7 @@ variable {k s L : ℕ} {𝔽 : Type*} [Field 𝔽] [DecidableEq 𝔽] {nR : ℕ}
 /-- **The rounded child matrix on the binary grid** of a supplied matrix `V'` with row
 permutation `π` at the point `z`, to accuracy `2^{-t}`: the phases `phaseQB`, the feedback system
 `(I - D'Z̃)Ω = C'` solved through its normal equations by the fixed-point Cholesky decomposition at
-`cholBits` fraction bits, and the update `A' + B'Z̃X` rounded at `stepBits` bits (Appendix H.5). -/
+`cholBits` fraction bits, and the update `A' + B'Z̃X` rounded at `stepBits` bits (Appendix H.3). -/
 noncomputable def childQB (V' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) QC) (π : Equiv.Perm (Fin k ⊕ Fin s))
     (Kc : Code 𝔽 s nR) (t : ℕ) (z : BGrid L nR) : QArr k k :=
   let W := sumArr (permRowsQ π V')

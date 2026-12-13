@@ -11,7 +11,7 @@ In the cut environment `envWRBb n p (rCh n p)`, per level the flagged constants 
 coefficient blocks `O(q + β)` (`Q = n + p + 1`, `L, q, β ≤ c Q`, `m ≤ n + 1`, `s, k_L ≤ N`). Over the `J ≤ 180 n`
 levels and the three prefix words:
 
-* **`progRBX_cnt_np`**: `xpC fR (envWRBb n p (rCh n p)) [] progRBX ≤ 11000000 · N² (N + p) v_{A.2}²`.
+* **`progRBX_cnt_np`**: `xpC fR (envWRBb n p (rCh n p)) [] progRBX ≤ 11000000 · N² (N + p) v_{A.1}²`.
 -/
 
 namespace LinearQuerySynthesis
@@ -90,7 +90,7 @@ theorem blkB_le {i : ℕ} (hi : i < Prm.J n) :
 
 
 set_option maxHeartbeats 2000000 in
-/-- **The flagged constants of the row stage**: `xpC fR … ≤ 11000000 · N² (N + p) v_{A.2}²`. -/
+/-- **The flagged constants of the row stage**: `xpC fR … ≤ 11000000 · N² (N + p) v_{A.1}²`. -/
 theorem progRBX_cnt_np :
     xpC fR (envWRBb n p (RS.rCh n p)) [] progRBX ≤ 11000000 * ((2 ^ n) ^ 2 * (2 ^ n + p) * vA2 n p ^ 2) := by
   have h1 := progRBX_cnt (envWRBb n p (RS.rCh n p))

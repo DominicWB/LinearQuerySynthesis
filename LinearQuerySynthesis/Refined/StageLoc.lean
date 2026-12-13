@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.StageCoef
 
 /-!
-# Local reflections in a stage (Appendix H.4)
+# Local reflections in a stage (Appendix H.2)
 
 The amplification rounds of `stageCX` reflect about the ports `portInX` and `portOutX`, which
 also hold the whole child register at its clean value. Compiled literally, the reflections of

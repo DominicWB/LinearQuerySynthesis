@@ -40,7 +40,7 @@ end Prm
 
 section Main
 
-/-- `oracle_synthesis_exEval` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. `uniformroundoff`): from `oracle_synthesis_exEval_w`. -/
+/-- `oracle_synthesis_exEval` with the manuscript's promise `‖U_in - U‖ ≤ τ`, `τ = 16^{-(J+1)} e_mat` (Eq. (E.49)): from `oracle_synthesis_exEval_w`. -/
 theorem oracle_synthesis_exEval_tau (n p : ℕ) :
     ∃ (A Wk : Type) (_ : Fintype A) (_ : DecidableEq A) (_ : Fintype Wk) (_ : DecidableEq Wk)
       (w₀ : Wk) (eR : (A × ZMod 2) × Unit ≃ Fin (2 ^ n) × Wk) (C : OCirc A Unit)

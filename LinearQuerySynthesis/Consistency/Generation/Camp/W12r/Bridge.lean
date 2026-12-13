@@ -3,7 +3,7 @@ import LinearQuerySynthesis.Consistency.Generation.Camp.W12r.Off
 
 set_option autoImplicit false
 
-/-! # `ChOffW` premise at the index width `vA2` (Theorem A.2) -/
+/-! # `ChOffW` premise at the index width `vA2` (Theorem A.1) -/
 
 namespace LinearQuerySynthesis
 

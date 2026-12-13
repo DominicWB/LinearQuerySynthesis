@@ -6,7 +6,7 @@ import LinearQuerySynthesis.Evaluator
 import LinearQuerySynthesis.MainTheorem
 
 /-!
-# Theorem A.1 for any evaluator meeting the tolerances
+# Equal-register synthesis for any evaluator meeting the tolerances
 
 The parameters of the construction are fixed explicitly in terms of `n` and `p` (`Prm`): the
 number of stages `J`, the truncation `L`, the prime `P` (the least prime in `(N + L, 2(N + L)]`),
@@ -23,7 +23,7 @@ All the natural-number parameters are computable. `PrmOK n p` collects the facts
   `2^{-p}` of `U`.
 * **`exEval_goodTop`**: the evaluator of `oracle_synthesis` (exact arithmetic on a supplied matrix)
   meets the tolerances when the entries are within `2^{-800(n+p+1)}`, so
-  `oracle_synthesis_exEval` recovers Theorem A.1 through `oracle_synthesis_good`.
+  `oracle_synthesis_exEval` recovers the equal-register result through `oracle_synthesis_good`.
 -/
 
 open scoped Matrix Matrix.Norms.L2Operator
@@ -594,7 +594,7 @@ end Prm
 
 section Main
 
-/-- **Theorem A.1 for any evaluator meeting the tolerances**. For every `n` and `p`
+/-- **Equal-register synthesis for any evaluator meeting the tolerances**. For every `n` and `p`
 there is one oracle circuit `C` (fixed gates, at most `4680 n + 106` Boolean queries, register and
 addresses in `464500 (n + 1) ℓ (n + ⌈log₂(ℓ + 1)⌉)` bits), a splitting of its register into the
 data register and a workspace with clean state `w₀`, and a map `F` from evaluator outputs to
@@ -668,7 +668,7 @@ theorem exEval_goodTop (n p : ℕ) (U : unitaryGroup (Fin (2 ^ n)) ℂ)
     (fun i hi => (Nat.add_le_add_right (h.hDmax i hi) _).trans h.hK') h.hQ h.hBB (Prm.J n) le_rfl
     _ hUt _ hnorm'
 
-/-- **Theorem A.1 through the evaluator interface**: the circuit of `oracle_synthesis_good` with the
+/-- **Equal-register synthesis through the evaluator interface**: the circuit of `oracle_synthesis_good` with the
 oracle `F (exEval U')` of the exact evaluator works for every unitary `U` and every supplied `U'`
 with entries within `2^{-800(n+p+1)}`. -/
 theorem oracle_synthesis_exEval (n p : ℕ) :

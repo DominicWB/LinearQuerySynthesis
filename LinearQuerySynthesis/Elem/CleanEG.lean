@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Elem.MainEG
 
 /-!
-# Theorem A.1 in elementary gates: clean isometry and joint channel with one traversal
+# Equal-register synthesis in elementary gates: clean isometry and joint channel with one traversal
 
 `thm11_elementary_bit_block` exports, for the elementary circuit with its queries answered by the
 address adapter followed by the compiled circuit `Prm.bitCirc U_in`, the isometry `V` of the
@@ -101,7 +101,7 @@ theorem rz_words (hRz : RzSynth) : ∃ (c : ℝ) (k : ℕ), 0 ≤ c ∧ ∀ n p 
 
 /-! ### One traversal at the precision parameter `2p` -/
 
-/-- **Theorem A.1 in elementary gates: clean isometry and joint channel, one traversal, compiled at
+/-- **Equal-register synthesis in elementary gates: clean isometry and joint channel, one traversal, compiled at
 precision `2p`.** Under `RzSynth` there are `c ≥ 0` and `k` such that for every `n` and `p`, with
 the rotation words of the parameters `(n, 2p)` (length at most `⌈c (4n + 10p + 65)^k⌉`): the
 elementary circuit, data wires and address adapter of `thm11_elementary_bit_block` at `(n, 2p)`

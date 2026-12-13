@@ -1,6 +1,6 @@
 /-
 Template: `Refined/SelRange.lean` (`SelC.slot_ok`, `SelC.selProg_allIn`). Every subexpression of an
-entry other than a division is bounded by `bndE Mv` (worst case the second test of Eq. (H.13),
+entry other than a division is bounded by `bndE Mv` (worst case the second test of Eq. (H.28),
 `369 Mv²`, and the sums, `1 + 2 s Mv²`), hence by `LTb s Mv = (2 s + 400) Mv²`. The variables read
 by each entry are bounded through `lfV_le`: every index an entry reads is shown directly to lie
 below `oC m s + 3 m` (section `Ix`), so this unit does not use the P2 statement `lfProg_ok`. The
@@ -9,7 +9,7 @@ divisor `15 D ≥ 15`. Helpers live in the namespace `LFC.P4R`.
 -/
 import LinearQuerySynthesis.Consistency.LargeFractionP4Val
 
-/-! # Appendix H.2: every entry of the scan program is in range -/
+/-! # Appendix H.5: every entry of the scan program is in range -/
 
 set_option autoImplicit false
 
@@ -579,7 +579,7 @@ variable {ρ : Type*} {m s c b W B : ℕ} {X : Matrix ρ (Fin s) QC} {rows : Lis
 
 /-- **Every entry is in range and every division is defined.** `hBP`: the offset `B` makes the
 dividends of the floor quotients nonnegative (`15 B D ≥ Rb D + 7 Pb`, using `D ≥ 2^{b+2c}`);
-`hWM`: the word holds `(2s + 400) Mv²`. Both are discharged for `offB`, `lfW` in the H.2
+`hWM`: the word holds `(2s + 400) Mv²`. Both are discharged for `offB`, `lfW` in the H.5
 instance. -/
 theorem lfProg_allIn (H : LFBounds m s c b X rows x) (hm : m ≤ 16 * s)
     (hBP : Rb s b * 2 ^ (b + 2 * c) + 7 * Pb s c b ≤ 15 * B * 2 ^ (b + 2 * c))

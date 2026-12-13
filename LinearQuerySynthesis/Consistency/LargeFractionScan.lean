@@ -1,7 +1,7 @@
 /- Definitions and lemmas for `LinearQuerySynthesis.Consistency.LargeFractionScan` (`quadM`, `lfM`, `lfPot`, `lfM_nonneg`, `quadM_nonneg`, `rtr_upd_mul`, ...). -/
 import LinearQuerySynthesis.Exec.OnePass
 
-/-! ## Appendix H.2: the larger-fraction scan and its potential argument -/
+/-! ## Appendix H.5: the larger-fraction scan and its potential argument -/
 
 open scoped Matrix Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
@@ -27,7 +27,7 @@ noncomputable def quadM (C M : Matrix σ σ ℂ) (r : Matrix Unit σ ℂ) : ℝ 
 noncomputable def lfM (G : Matrix σ σ ℂ) : Matrix σ σ ℂ :=
   (1 / 1024 : ℝ) • (1 : Matrix σ σ ℂ) + (7 / 64 : ℝ) • G
 
-/-- **The potential of H.2**, `F = A + (m₀ - j) a - Tr[R(cI + vG)]` with `a = 63/512`; `rem` is the
+/-- **The potential of H.5**, `F = A + (m₀ - j) a - Tr[R(cI + vG)]` with `a = 63/512`; `rem` is the
 number `m₀ - j` of rows still to be scanned. -/
 noncomputable def lfPot (C G : Matrix σ σ ℂ) (a : ℕ) (rem : ℝ) : ℝ :=
   a + rem * (63 / 512) - rtr (C * lfM G)
@@ -134,7 +134,7 @@ section Exec
 variable {ρ : Type*} {s : ℕ}
 
 /-- The state of the scan: the stored inverse `R`, the remaining-Gram matrix `G_j` ("we now keep
-one extra `s × s` matrix", opening paragraph of Appendix H.2) and the accepted rows in order. -/
+one extra `s × s` matrix", opening paragraph of Appendix H.5) and the accepted rows in order. -/
 structure LFState (ρ : Type*) (s : ℕ) where
   R : Matrix (Fin s) (Fin s) QC
   G : Matrix (Fin s) (Fin s) QC
@@ -151,7 +151,7 @@ def lfT (R G' : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) : ℚ :=
   ((r * R * ((QC.ofQ (1 / 1024) • (1 : Matrix (Fin s) (Fin s) QC) + QC.ofQ (7 / 64) • G') *
     (R * rᴴ))) () ()).re
 
-/-- **The test of Eq. (H.13) (`eq:largefraction-test`)**: "Accept precisely when `D₋ > β` and
+/-- **The test of Eq. (H.28) (`eq:largefraction-test`)**: "Accept precisely when `D₋ > β` and
 `y†(cI + ωG_{j+1})y ≤ D₊D₋`", `β = 1/64`. -/
 def lfAccept (R G' : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) : Bool :=
   decide (1 / 64 < lfDm R r) && decide (lfT R G' r ≤ lfDp R r * lfDm R r)
@@ -159,13 +159,13 @@ def lfAccept (R G' : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) : B
 /-- `σ = α - 1 = -7/8` on acceptance, `σ = α = 1/8` on rejection. -/
 def lfSg (a : Bool) : ℚ := if a then -7 / 8 else 1 / 8
 
-/-- The exact update of Eq. (H.2) (`eq:stream-update`), `R - σ y y†/(1 + σ l)`. -/
+/-- The exact update of Eq. (B.4) (`eq:stream-update`), `R - σ y y†/(1 + σ l)`. -/
 def lfPre (R : Matrix (Fin s) (Fin s) QC) (r : Matrix Unit (Fin s) QC) (a : Bool) :
     Matrix (Fin s) (Fin s) QC :=
   R - QC.ofQ (lfSg a / (1 + lfSg a * opL R r)) • ((R * rᴴ) * (R * rᴴ)ᴴ)
 
-/-- **One step of the scan** on row `i`: "form `G_{j+1} = G_j - xx†`", decide by Eq. (H.13), update
-by Eq. (H.2), round Hermitian to `b` bits and shift down by `2sh` ("the same downward matrix
+/-- **One step of the scan** on row `i`: "form `G_{j+1} = G_j - xx†`", decide by Eq. (H.28), update
+by Eq. (B.4), round Hermitian to `b` bits and shift down by `2sh` ("the same downward matrix
 rounding as above"). -/
 def lfStep (b : ℕ) (X : Matrix ρ (Fin s) QC) (st : LFState ρ s) (i : ρ) : LFState ρ s :=
   let r := qrow X i
@@ -256,7 +256,7 @@ section Invariant
 variable {ρ : Type*} [Fintype ρ] [DecidableEq ρ] {s : ℕ}
 
 /-- The target `B(P, A) = b₀ I + α Σ_{i∈P} x_i x_i† - Σ_{i∈A} x_i x_i†`, `b₀ = 15/128`,
-`α = 1/8` (Eq. (H.1) with the constants of Section H.2). -/
+`α = 1/8` (Eq. (B.2) with the constants of Appendix H.5). -/
 noncomputable def lfB (Y : Matrix ρ (Fin s) ℂ) (P A : Finset ρ) : Matrix (Fin s) (Fin s) ℂ :=
   (15 / 128 : ℝ) • (1 : Matrix (Fin s) (Fin s) ℂ) + (1 / 8 : ℝ) • rowGram Y P - rowGram Y A
 
@@ -333,7 +333,7 @@ theorem lfInv_step {b : ℕ} {X : Matrix ρ (Fin s) QC} (hX : ‖cm X‖ ≤ 1) 
     abel
   have hG'0 : 0 ≤ G' := by rw [hG'eq]; exact sub_nonneg.2 (rowGram_le_one hX _)
   have hGnew : cm (lfStep b X st i).G = G' := by rw [lfStep_G]
-  -- the test of Eq. (H.13) in exact form
+  -- the test of Eq. (H.28) in exact form
   set t := quadM C (lfM G') rc with htdef
   obtain ⟨a, hadef⟩ : ∃ a, lfAccept st.R (st.G - (qrow X i)ᴴ * qrow X i) (qrow X i) = a :=
     ⟨_, rfl⟩
@@ -473,7 +473,7 @@ section Spec
 
 variable {ρ : Type*} [Fintype ρ] [DecidableEq ρ] {s : ℕ}
 
-/-- **The remaining-Gram matrix is exact**: `G_j = I - Σ_{i ≤ j} x_i x_i†` (before Eq. (H.13)). -/
+/-- **The remaining-Gram matrix is exact**: `G_j = I - Σ_{i ≤ j} x_i x_i†` (before Eq. (H.28)). -/
 theorem lfScan_G (b : ℕ) (X : Matrix ρ (Fin s) QC) (rows : List ρ) (hnd : rows.Nodup) :
     cm (lfScan b X rows).G = 1 - rowGram (cm X) rows.toFinset := by
   revert hnd

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import LinearQuerySynthesis.Refined.TrmW4
 
 /-!
-# The terminal of Appendix H.4 in elementary gates: the assembly and the terminal level
+# The terminal of Appendix H.2 in elementary gates: the assembly and the terminal level
 
 The terminal `termCX` with the preparation of `IvB.famXW` in elementary gates: the column
 preparation (exact), the adjoint uniform row (`d - 1` gadget rotations), the attenuation (one
